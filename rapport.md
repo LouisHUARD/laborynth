@@ -42,7 +42,7 @@ Scénario alternatifs :
 
 #### Afficher progression
 
-ystème : Jeu de labyrinthes Labo-rynth   
+Système : Jeu de labyrinthes Labo-rynth   
 Cas d'utilisation : Afficher progression
 
 Acteur principal : Utilisateur  
@@ -60,7 +60,7 @@ Scénario nominal :
 
 #### Lancer mode progression
 
-ystème : Jeu de labyrinthes Labo-rynth   
+Système : Jeu de labyrinthes Labo-rynth   
 Cas d'utilisation : Lancer mode progression
 
 Acteur principal : Utilisateur  
