@@ -1,19 +1,28 @@
 package modele.gestionPartie;
+
+import modele.generationLabyrinthe.Difficulty;
+import modele.generationLabyrinthe.FullAleaLabyrinthe;
+import modele.generationLabyrinthe.GenLabyrinthe;
+
 public class Labyrinthe {
     private boolean[][] maze;
     private int bestSteps;
-
+    private GenLabyrinthe generation;
     private final Case DEPART, ARRIVEE;
     private Case joueur;
+    private Difficulty difficulty;
 
-    public Labyrinthe(int lengthX,int lengthY, Case depart, Case arrivee){
+    public Labyrinthe(int lengthX,int lengthY, Case depart, Case arrivee, int type, Difficulty diff){
+        switch(type){
+            case 1 : this.generation=new FullAleaLabyrinthe(lengthX,lengthY,depart,arrivee,diff.getProbabilityWall());
+        }
         this.maze = new boolean[lengthX][lengthY];
         this.DEPART=depart;
         this.joueur=depart;
         this.ARRIVEE=arrivee;
 
     }
-    public move(Case c){
+    public void move(Case c){
         this.joueur.setCoords(c.getX(),c.getY());
     }
 

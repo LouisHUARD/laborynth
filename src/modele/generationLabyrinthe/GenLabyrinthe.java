@@ -14,4 +14,6 @@ public abstract class GenLabyrinthe {
 
     public abstract boolean isValid();
 
+    public Case getDepart(){return depart;}
+    public Case getArrivee(){return arrivee;}
 }
