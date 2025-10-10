@@ -16,4 +16,5 @@ public abstract class GenLabyrinthe {
 
     public Case getDepart(){return depart;}
     public Case getArrivee(){return arrivee;}
+    public abstract boolean[][] generateMaze(int lengthX,int lengthY, Case depart, Case arrivee, double p);
 }

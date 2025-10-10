@@ -1,10 +1,16 @@
 package modele.gestionPartie;
+
+import java.util.Objects;
+
 public class Case {
     private int x,y;
-
+    private static int ordreCount=1;
+    private int ordre;
     public Case(int x, int y){
         this.x=x;
         this.y=y;
+        ordre=Case.ordreCount;
+        Case.ordreCount++;
     }
     public int getX(){return x;}
     public int getY(){return y;}
@@ -21,5 +27,8 @@ public class Case {
         return other.getX()==this.x && other.getY()==y;
     }
 
-
+    @Override
+    public int hashCode() {
+        return Objects.hash(ordre);
+    }
 }
