@@ -1,5 +1,7 @@
-<project xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
-    <modelVersion>4.0.0</modelVersion>
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xmlns="http://maven.apache.org/POM/4.0.0"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+<modelVersion>4.0.0</modelVersion>
     <groupId>fr.univlille.sae302</groupId>
     <artifactId>Labyrinthes</artifactId>
     <version>1.0</version>
@@ -47,7 +49,7 @@
                         -->
                         <id>default-cli</id>
                         <configuration>
-                            <mainClass>fr.univlille.sae302.App</mainClass>
+                            <mainClass>App</mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>
                             <jlinkImageName>app</jlinkImageName>
