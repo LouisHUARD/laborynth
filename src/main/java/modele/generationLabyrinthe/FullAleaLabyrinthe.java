@@ -6,6 +6,9 @@ import java.util.Random;
 
 public class FullAleaLabyrinthe extends GenLabyrinthe{
     public FullAleaLabyrinthe(int lengthX, int lengthY, Case depart, Case arrivee, double p){
+        this.lengthX=lengthX;
+        this.lengthY=lengthY;
+        initialize();
         this.resultGen= generateMaze(lengthX,lengthY,depart,arrivee,p);
         ValidationPropagation vp= new ValidationPropagation(this);
         while(!vp.isValid()){
@@ -20,10 +23,9 @@ public class FullAleaLabyrinthe extends GenLabyrinthe{
         boolean[][] gen =  new boolean[lengthX+2][lengthY+2];
         for(int x=0;x< resultGen.length;x++){
             for(int y=0;y<resultGen[0].length;y++){
-                if(x==0||y==0){this.resultGen[x][y]=true;}
-                if(depart.coordsMatch(x,y)||arrivee.coordsMatch(x,y)){this.resultGen[x][y]=false;}
-                else if(rd.nextInt()<p){this.resultGen[x][y]=true;}
-                else{this.resultGen[x][y]=false;}
+
+                if(depart.coordsMatch(x,y)||arrivee.coordsMatch(x,y)){gen[x][y]=false;}
+                else gen[x][y]= rd.nextInt() < 0.2;
             }
         }
 

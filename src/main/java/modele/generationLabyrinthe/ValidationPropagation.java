@@ -20,13 +20,10 @@ public class ValidationPropagation {
         voisins= new ArrayList<>();
         bestSteps=0;
         int lengthControl=0;
-        while(chemin.size()!=lengthControl && !chemin.contains(gl.getArrivee())){
+        while(lengthControl!=chemin.size() && !chemin.contains(gl.getArrivee())){
             lengthControl=chemin.size();
             for(Case c : chemin){
-                voisins= getVoisins(c);
-                for(Case v : voisins){
-                    if(chemin.add(v)){lengthControl++;}
-                }
+                chemin.addAll(this.getVoisins(c));
             }
             bestSteps++;
         }
@@ -51,6 +48,7 @@ public class ValidationPropagation {
     }
 
     public boolean isValid(){return this.valid;}
+    public int getBestSteps(){return this.bestSteps;}
 
 
 }

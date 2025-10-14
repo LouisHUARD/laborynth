@@ -5,6 +5,9 @@ import modele.ModeleLabyrinthe;
 import modele.generationLabyrinthe.Difficulty;
 import modele.generationLabyrinthe.FullAleaLabyrinthe;
 import modele.generationLabyrinthe.GenLabyrinthe;
+import vue.Vue;
+
+import java.util.ArrayList;
 
 public class Labyrinthe implements ModeleLabyrinthe {
     private boolean[][] maze;
@@ -13,15 +16,31 @@ public class Labyrinthe implements ModeleLabyrinthe {
     private final Case DEPART, ARRIVEE;
     private Case joueur;
     private Difficulty difficulty;
+    private ArrayList<Vue> observers;
 
     public Labyrinthe(int lengthX,int lengthY, Case depart, Case arrivee, int type, Difficulty diff){
         switch(type){
             case 1 : this.generation=new FullAleaLabyrinthe(lengthX,lengthY,depart,arrivee,diff.getProbabilityWall());
         }
-        this.maze = new boolean[lengthX][lengthY];
+        this.maze = new boolean[this.generation.getResult().length+2][this.generation.getResult()[0].length+2];
+        for(int x=1; x<maze.length-1; x++){
+            for(int y=1; y<maze[0].length-1;y++){
+                    this.maze[x][y]=this.generation.getResult()[x-1][y-1];
+            }
+        }
+        for(int x=0; x<this.maze.length;x++){
+            this.maze[x][0]=true;
+            this.maze[x][this.maze.length-1]=true;
+        }
+        for(int y=0; y<this.maze.length;y++){
+            this.maze[0][y]=true;
+            this.maze[this.maze[0].length-1][y]=true;
+        }
         this.DEPART=depart;
         this.joueur=depart;
         this.ARRIVEE=arrivee;
+        this.observers= new ArrayList<>();
+        this.bestSteps=generation.getBestSteps();
 
     }
     public void move(Case c){
@@ -33,10 +52,14 @@ public class Labyrinthe implements ModeleLabyrinthe {
         String res="";
         for(int x=0; x<maze.length;x++){
             for(int y=0;y<maze[0].length;y++){
-                if(maze[x][y]==false){
+                if(!maze[x][y]){
                     if(joueur.getX()==x && joueur.getY()==y){
                         res+='P';
-                    }else{
+                    }else if(ARRIVEE.getX()==x && ARRIVEE.getY()==y){
+                        res+='A';
+                    }else if(DEPART.getX()==x && DEPART.getY()==y){
+                    res+='D';
+                }else{
                         res+=" ";
                     }
                 }else{
@@ -59,6 +82,11 @@ public class Labyrinthe implements ModeleLabyrinthe {
         }
     }
 
+    /**
+     * TODO
+     * @param d
+     * @return
+     */
     @Override
     public boolean movePlayer(Direction d) {
         int x=this.joueur.getX();
@@ -80,12 +108,12 @@ public class Labyrinthe implements ModeleLabyrinthe {
 
     @Override
     public boolean mazeOver() {
-        return false;
+        return (this.getPlayerX()==this.ARRIVEE.getX()&&(this.getPlayerY()==this.ARRIVEE.getY()));
     }
 
     @Override
     public boolean[][] getMaze() {
-        return new boolean[0][];
+        return this.maze;
     }
 
     @Override
@@ -96,5 +124,18 @@ public class Labyrinthe implements ModeleLabyrinthe {
     @Override
     public int getPlayerY() {
         return this.joueur.getY();
+    }
+
+    @Override
+    public void notifyObservers() {
+         for(Vue v : observers){
+             v.update();
+         }
+    }
+    public boolean addObserver(Vue v){
+        return this.observers.add(v);
+    }
+    public boolean removeObserver(Vue v){
+        return this.observers.remove(v);
     }
 }

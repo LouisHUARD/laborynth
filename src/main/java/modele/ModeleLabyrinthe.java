@@ -11,4 +11,6 @@ public interface ModeleLabyrinthe {
     public boolean[][] getMaze();
     public int getPlayerX();
     public int getPlayerY();
+
+    void notifyObservers();
 }
