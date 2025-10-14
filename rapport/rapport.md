@@ -7,11 +7,11 @@ HOAYLERTS Noah
 
 HUARD Louis  
 A fait le diagramme de cas d'utilisation et les fiches descriptives "Afficher progression"/"Lancer mode progression"/"Déplacer joueur"   
-A participé à la création du diagramme UML (V1)
-LECLERCQ Enzo
+A participé à la création du diagramme UML (V1)  
+LECLERCQ Enzo  
 A fait la fiche descriptive "Charger profil"
-A participé à la création du diagramme UML (V2)
-SAUVE Jérôme
+A participé à la création du diagramme UML (V2)  
+SAUVE Jérôme  
 A fait le prototype basse fidélité 
 A participé à la création du diagramme UML. (V1,V2)
 
