@@ -5,12 +5,17 @@ skinparam packageStyle node
 scale 750 width
 package Modele <<Node>> as P1{
   class "Main" as C1
+      class "Joueur" as C2
+      class "Progression" as C3
+      class "Étape" as C4
+      enum "Medal" as C5
   enum "direction" as c13
   'Potentiellement pas dans l'analyse'
   class "Labyrinthe" as C6
   class "Case" as C7
   enum " Difficulty" as C8
   interface "LabyrintheModele" as C9
+
 }
 
 'Class-P2'
@@ -22,10 +27,6 @@ package Vue <<Node>> as P2 {
     Interface "LabyrintheVue" as C11
     }
   package Menus <<Node>> {
-    class "Joueur" as C2
-    class "Progression" as C3
-    class "Étape" as C4
-    enum "Medal" as C5
   }
 }
 
@@ -48,11 +49,12 @@ P3 --> "1" P1 : - model
 C6 --> "3" C7 : -CASE_DÉPART\n -CASE_ARRIVÉE\n -posJoueur
 C6 --> "1" C8 : - difficulty
 C6 ..> C9
-
-'Relation-P2'
 C2 --> "1" C3 : - Progression
 C3 --> "5..*" C4 : - étapes
 C4 --> "3" C5 : - resultats
+
+'Relation-P2'
+
 
 'Relation-P3'
 
@@ -64,20 +66,21 @@ C7 : - x : int
 C7 : - y : int
 C8 : - wallPercentage : int
 C8 : EASY {20},\nMEDIUM\{40},\nHARD {60}
-
-'Attribut-P2'
 C2 : - nom : String
 C2 : - derniereConnection : Date
 C4 : - numÉtape : int
 C5 : Gold \nSilver \nBronze
+
+'Attribut-P2'
+
 c13 : UP,\nDOWN,\nLEFT,\nRIGHT
 
 'Attribut-P3'
 
 'Méthodes-P1'
 C1 : + deplacerJoueur(int x, int y): boolean
-C1 : + genererLabyrinthe(Difficulty d) : Labyrinthe
-C1 : + lancePartieLibre() : Labyrinthe
+C1 : + genererLabyrinthe(Difficulty d, int hauteur, int largeur) : Labyrinthe
+C1 : + lancerPartieLibre() : Labyrinthe
 C1 : + lancerPartieProgression(Joueur j, int numeroEtape, int numeroDefi) : Labyrinthe
 C1 : + creerJoueur(String nom) : Joueur
 C1 : + chargerJoueur(File saveFile, int saisie) : Joueur
