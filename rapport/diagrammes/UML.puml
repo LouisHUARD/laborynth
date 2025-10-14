@@ -1,0 +1,107 @@
+@startuml
+skinparam packageStyle node
+
+'Class-P1'
+scale 750 width
+package Modele <<Node>> as P1{
+  class "Main" as C1
+      class "Joueur" as C2
+      class "Progression" as C3
+      class "Étape" as C4
+      enum "Medal" as C5
+  enum "direction" as c13
+  'Potentiellement pas dans l'analyse'
+  class "Labyrinthe" as C6
+  class "Case" as C7
+  enum " Difficulty" as C8
+  interface "LabyrintheModele" as C9
+
+}
+
+'Class-P2'
+scale 750 width
+package Vue <<Node>> as P2 {
+  scale 750 width
+  package "AffichageLabyrinthe" <<Node>> {
+    class "LabyrintheVueOmni" as C12
+    Interface "LabyrintheVue" as C11
+    }
+  package Menus <<Node>> {
+  }
+}
+
+'Class-P3'
+scale 750 width
+package Controlleur <<Cloud>> as P3{
+  interface "LabyrintheControlleur" as C10
+  interface "MenusControlleur" as C14
+}
+
+class "StageManager" as C15
+
+'Relation-Package'
+P1 --> P2 : # observer
+P1 ..> P2 : Notifyobserver
+P2 --> "1" P3 : - controller
+P3 --> "1" P1 : - model
+
+'Relation-P1'
+C6 --> "3" C7 : -CASE_DÉPART\n -CASE_ARRIVÉE\n -posJoueur
+C6 --> "1" C8 : - difficulty
+C6 ..> C9
+C2 --> "1" C3 : - Progression
+C3 --> "5..*" C4 : - étapes
+C4 --> "3" C5 : - resultats
+
+'Relation-P2'
+
+
+'Relation-P3'
+
+
+'Attribut-P1'
+C6 : - bestSteps : int
+C6 : - maze : boolean[][]
+C7 : - x : int
+C7 : - y : int
+C8 : - wallPercentage : int
+C8 : EASY {20},\nMEDIUM\{40},\nHARD {60}
+C2 : - nom : String
+C2 : - derniereConnection : Date
+C4 : - numÉtape : int
+C5 : Gold \nSilver \nBronze
+
+'Attribut-P2'
+
+c13 : UP,\nDOWN,\nLEFT,\nRIGHT
+
+'Attribut-P3'
+
+'Méthodes-P1'
+C1 : + deplacerJoueur(int x, int y): boolean
+C1 : + genererLabyrinthe(Difficulty d, int hauteur, int largeur) : Labyrinthe
+C1 : + lancerPartieLibre() : Labyrinthe
+C1 : + lancerPartieProgression(Joueur j, int numeroEtape, int numeroDefi) : Labyrinthe
+C1 : + creerJoueur(String nom) : Joueur
+C1 : + chargerJoueur(File saveFile, int saisie) : Joueur
+C1 : + afficherProgression(Joueur j) : String
+C6 : + {static} generationLabyrinth(int numEtape, Difficulty difficulty): boolean[][]
+C9 : + add(LabyrintheVue observer): boolean
+C9 : + remove(LabyrintheVue observer) : boolean
+C9 : + notifyObservers() : void
+C9 : + notifyObservers(int x, int y) : void
+C9 : + add("LabyrintheVue observer) : boolean
+
+'Méthodes-P2'
+C11 : + update(boolean[][] maze) : void
+
+'Méthodes-P3'
+
+
+'C9 --> C11 : # observers
+'C11 --> "1" C10 : - controller
+'C10 --> "1" C9 : - model
+'C12 ..> C11
+'C9 ..> C11 : notifyObservers()
+
+@enduml
