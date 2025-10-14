@@ -10,32 +10,42 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
+import modele.ModeleLabyrinthe;
 
 
-
-public class VueLabyrinthe extends Stage implements Vue {
+public class VueLabyrinthe extends Scene implements Vue {
 
     protected ControlleurLabyrinthe controlleur;
+    protected ModeleLabyrinthe modele;
+
     private Rectangle[][] maze;
 
     private GridPane mazeGrid;
 
     private Rectangle joueur;
     public VueLabyrinthe(
-//        ModeleLabyrinte modele
+        ModeleLabyrinthe modele
         ){
+        super(new VBox());
+        VBox conteneurPrincipal=(VBox) this.getRoot(); //???
 
-        VBox conteneurPrincipal=new VBox();
+        this.controlleur=new ControlleurLabyrinthe(modele);
+        this.modele=modele;
 
-        GridPane gp=this.createGridPane();
+        this.maze=this.drawMaze(20);
+
+        GridPane gp=this.createGridPane(this.maze);
         gp.setMinWidth(100);
         gp.setMinHeight(100);
         GridPane buttons=new GridPane();
-        Button up=new Button("↑");
-//        up.setOnAction(()->controlleur.up);
-        Button left=new Button("←");
-        Button down=new Button("↓");
-        Button right=new Button("→");
+        Button up=new Button("U");
+        up.setOnAction((e)->controlleur.movedUp());
+        Button left=new Button("L");
+        left.setOnAction((e)->controlleur.movedLeft());
+        Button down=new Button("D");
+        down.setOnAction((e)->controlleur.movedDown());
+        Button right=new Button("R");
+        right.setOnAction((e)->controlleur.movedRight());
         //Grid
         buttons.add(up,1,0,1,1);
         buttons.add(left,0,1,1,1);
@@ -43,14 +53,16 @@ public class VueLabyrinthe extends Stage implements Vue {
         buttons.add(right,2,1,1,1);
 
         conteneurPrincipal.getChildren().addAll(gp,buttons);
-        this.setScene(new Scene(conteneurPrincipal));
-        this.show();
+
+        this.redrawPlayer(0,0);
+
+
     }
 
     public Rectangle[][] drawMaze(int size){
 
 //        boolean[][] realMaze=modele.getMaze();
-        boolean[][] realMaze={{true,true,true},{false,true,false},{false,false,false}};
+        boolean[][] realMaze={{false,false,false,false,false},{false,true,false,true,true},{true,false,false,false,true}};
 
         Rectangle[][] maze=new Rectangle[realMaze.length][realMaze[0].length];
 
@@ -66,43 +78,36 @@ public class VueLabyrinthe extends Stage implements Vue {
                 }
                 maze[line][col]=rect;
             }
-            this.drawPlayer(this.modele.getJoueur());
         }
-
-//        this.joueur=maze[modele.getXJoueur][modele.getYJoueur];
-        this.joueur=maze[0][1];
         return maze;
     }
 
-    public GridPane createGridPane(){
-        Rectangle[][] rects=this.drawMaze(30);
+    public GridPane createGridPane(Rectangle[][] maze){
         GridPane gp=new GridPane();
-        for(int lin=0; lin<rects.length; lin++){
-            for(int col=0; col<rects[0].length; col++){
-                gp.add(rects[lin][col],col,lin);
+        for(int lin=0; lin<maze.length; lin++){
+            for(int col=0; col<maze[0].length; col++){
+                gp.add(maze[lin][col],col,lin);
             }
         }
         return gp;
     }
 
-    public void drawPlayer(int x, int y){
+    public void redrawPlayer(int x, int y){
         if(this.joueur!=null){
             this.joueur.setFill(Color.WHITE);
         }
         this.joueur=this.maze[x][y];
         this.joueur.setFill(Color.RED);
     }
-    public void drawPlayer(Case caseJoueur){
-        this.drawPlayer(caseJoueur.getX(),caseJoueur.getY());
-    }
-//    public void drawPlayer(double x, double y){
-//        GraphicsContext gc=this.maze.getGraphicsContext2D();
-//        gc.setFill(Color.RED);
-//        gc.fillRect(x*,y);
+
+
+//    public void drawPlayer(Case caseJoueur){
+//        this.drawPlayer(caseJoueur.getX(),caseJoueur.getY());
 //    }
 
-    @Override
-    public void update() {
 
+    @Override
+    public void update() { //A chaque mouvement
+        this.redrawPlayer(this.modele.getPlayerX(),this.modele.getPlayerY());
     }
 }
