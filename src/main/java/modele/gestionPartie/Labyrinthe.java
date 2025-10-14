@@ -2,6 +2,7 @@ package modele.gestionPartie;
 
 import modele.Direction;
 import modele.ModeleLabyrinthe;
+import modele.MoveException;
 import modele.generationLabyrinthe.Difficulty;
 import modele.generationLabyrinthe.FullAleaLabyrinthe;
 import modele.generationLabyrinthe.GenLabyrinthe;
@@ -17,6 +18,9 @@ public class Labyrinthe implements ModeleLabyrinthe {
     private Case joueur;
     private Difficulty difficulty;
     private ArrayList<Vue> observers;
+
+
+
 
     public Labyrinthe(int lengthX,int lengthY, Case depart, Case arrivee, int type, Difficulty diff){
         switch(type){
@@ -73,12 +77,13 @@ public class Labyrinthe implements ModeleLabyrinthe {
     //Louis
     @Override
     public boolean movePlayer(int x, int y) {
-        if(maze[x][y]){
-            return false;
-        }else{
+        try {
+            this.checkMove(x, y);
             this.joueur.setCoords(x,y);
             this.notifyObservers();
             return true;
+        }catch (MoveException e){
+            return false;
         }
     }
 
@@ -106,6 +111,38 @@ public class Labyrinthe implements ModeleLabyrinthe {
         }
     }
 
+    //TODO : Voir si il est nécessaire de vérifier la proximité
+    /**
+     * Vérifie qu'une case soit : réelle, pas un mur, accessible (?)
+//     * @param oldX Ligne de l'ancienne case
+//     * @param oldY Colonne de l'ancienne case
+     * @param newX
+     * @param newY
+     * @throws MoveException
+     */
+    public void checkMove(
+//            int oldX, int oldY,
+            int newX, int newY) throws MoveException {
+        if(!this.validCoords(newX, newY)){
+            throw new MoveException("Coordonnées invalides");
+        }
+        if(!this.isWall(newX, newY)){
+            throw new MoveException("Déplacement dans un mur");
+        }
+//        if(
+//        ( [ABS(oldX-newX>1]||[ABS(oldY-newY)>1] )
+//        ){
+//
+//        }
+    }
+
+    public boolean validCoords(int x, int y){
+        return x>=0 && x<maze.length && y>=0  && y<maze[0].length;
+    }
+    public boolean validCoords(int[] coords){
+        return this.validCoords(coords[0],coords[1]);
+    }
+
     @Override
     public boolean mazeOver() {
         return (this.getPlayerX()==this.ARRIVEE.getX()&&(this.getPlayerY()==this.ARRIVEE.getY()));
@@ -124,6 +161,37 @@ public class Labyrinthe implements ModeleLabyrinthe {
     @Override
     public int getPlayerY() {
         return this.joueur.getY();
+    }
+
+    public boolean isExit(int x, int y){
+        return x==this.ARRIVEE.getX() && y==this.ARRIVEE.getY();
+    }
+    public boolean isExit(int[] coords){
+        return this.isExit(coords[0],coords[1]);
+    }
+
+    /**
+     *
+     * @param x Ligne de la cellule
+     * @param y Colonne de la cellule
+     * @return Si la cellule est un mur, alors return true
+     */
+    public boolean isWall(int x, int y){
+        return this.maze[x][y];
+    }
+    public boolean isWall(int[] coord){
+        return this.maze[coord[0]][coord[1]];
+    }
+
+    public int[] getEntranceCoords(){
+        return this.DEPART.getCoords();
+    }
+    public int[] getExitCoords(){
+        return this.ARRIVEE.getCoords();
+    }
+
+    public void setMaze(boolean[][] maze) {
+        this.maze = maze;
     }
 
     @Override
