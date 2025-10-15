@@ -31,4 +31,8 @@ public class Case {
     public int hashCode() {
         return Objects.hash(ordre);
     }
+
+    public int[] getCoords(){
+        return new int[]{this.x,this.y};
+    }
 }
