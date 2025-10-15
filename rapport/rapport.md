@@ -3,15 +3,22 @@
 ## Equipe et organisation du travail
 
 ### J3 :  
-HOAYLERTS Noah
 
-HUARD Louis  
+#### HOYLAERTS Noah  
+A retranscris l'UML (V3) avec PlantUML  
+A rédigé le rapport
+
+#### HUARD Louis  
 A fait le diagramme de cas d'utilisation et les fiches descriptives "Afficher progression"/"Lancer mode progression"/"Déplacer joueur"   
 A participé à la création du diagramme UML (V1)  
-LECLERCQ Enzo  
+A participé à la correction de l'UML (V3)  
+A participé à la rédaction du rapport  
+
+#### LECLERCQ Enzo  
 A fait la fiche descriptive "Charger profil"
 A participé à la création du diagramme UML (V2)  
-SAUVE Jérôme  
+
+#### SAUVE Jérôme  
 A fait le prototype basse fidélité 
 A participé à la création du diagramme UML. (V1,V2)
 
@@ -138,5 +145,28 @@ A l'étape 1, le joueur essaye de déplacer son pion dans une case occupée dans
 ![Version 1 du diagramme rendue sur Moodle](./img/UML_V1.png)
 #### Version 2
 ![Version 2 du diagramme révisée avant entretien avec la professeure](./img/UML_V2.png)
+
 #### Version 3
 ![Version 3 du diagramme prenant en compte les recommandations de notre professeure](./img/UML_V3.png)
+
+##### Commentaire UML
+Lors de la présentation de notre version 2, notre UML souffrait de deux problèmes principaux : 
+* La méthode de lancement d'une partie en mode progression n'était pas assez précise
+dans ses paramètres. Il était difficile de comprendre que le joueur avait le choix entre revenir sur une étape validée (pour
+  faire un défi non fait, améliorer un défi réussi, etc.), ou tenter une nouvelle étape. En effet, le choix de l'étape et du défi étaient manquants
+* Le labyrinthe étant encapsulé par le joueur, il y avait un lien trop fort entre les deux classes. Une partie libre n'a
+pas besoin d'un Joueur, et lors de la sérialisation du joueur, il ne faut absolument pas sérialiser un ou des labyrinthes.
+
+Pour pallier à ces problèmes, nous avons effectué les modifications principales suivantes :
+* Séparation complète du Joueur et du Labyrinthe. Ainsi, la sérialisation ne concerne que le Joueur et ses accomplissements de défis, et les Labyrinthes n'ont pas besoin d'un Joueur pour être réalisés.
+* Modification de la signature de lancerPartieModeProgression pour y incorporer le choix d'étape et de défi. La validité du choix
+sera gérée en interne.
+
+Nous avons aussi apporté d'autres changements finaux :
+* Ajout d'une énumération Direction. Nous avons réalisé que permettre à la case du Labyrinthe d'être déplacée
+vers une case quelconque posait quelque peu problème : en effet, il était envisageable de "sauter" par-dessus des cases du tableau.
+Avec l'ajout d'une Direction, nous pouvons nous assurer que le mouvement est contrôlé (au maximum à une case de distance, évidemment elle-même valide)
+* Ajout de méthodes dans Labyrinthe pour mieux expliciter son comportement. Notamment, même si les cases posJoueur et CASE_ARRIVEE permettent de déterminer
+si la partie était finie, l'explicitation de ce comportement reste bienvenue, d'où "estTermine()".
+* Ventilation de la génération du labyrinthe dans une autre classe. Il paraît plus logique que le Labyrinthe ne se génère pas lui-même (de par la complexité de la création des murs) et que ce soit plutôt le résultat d'une autre classe.
+* Nous avons aussi ajouté deux encapsulations allant de main vers Joueur et Labyrinthe. Elles permettent au main de se souvenir du choix actif.

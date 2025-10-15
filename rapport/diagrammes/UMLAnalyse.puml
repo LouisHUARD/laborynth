@@ -1,7 +1,5 @@
 @startuml
 
-'Suppr autre paquet et direction'
-
 'Class-P1'
 scale 750 width
 class "Main" as C1
@@ -13,6 +11,8 @@ class "Labyrinthe" as C6
 class "Case" as C7
 enum "Difficulty" as C8
 class "Generation Labyrinthe" as C10
+enum "Direction" as C11
+
 
 'Relation-P1'
 C6 --> "3" C7 : -CASE_DÉPART\n -CASE_ARRIVÉE\n -posJoueur
@@ -22,6 +22,8 @@ C3 --> "5..*" C4 : - étapes
 C4 --> "3" C5 : - resultats
 C1 --> "1" C2 : - joueurActif
 C1 --> "1" C6 : - labyrintheActif
+C6 .right.> C11
+
 
 'Attribut-P1'
 C6 : - bestSteps : int
@@ -34,10 +36,12 @@ C2 : - nom : String
 C2 : - derniereConnection : Date
 C2 : - {static} final PATH : String
 C4 : - numÉtape : int
-C5 : Gold \nSilver \nBronze
+C5 : Gold,\nSilver,\nBronze
+C11 : UP,\nDOWN,\nLEFT,\nRIGHT
+
 
 'Méthodes-P1'
-C1 : + deplacerJoueur(int x, int y): boolean
+C1 : + deplacerJoueur(Direction d): boolean
 C1 : + genererLabyrinthe(Difficulty d, int hauteur, int largeur) : Labyrinthe
 C1 : + lancerPartieLibre() : Labyrinthe
 C1 : + lancerPartieProgression(Joueur j, int numeroEtape, int numeroDefi) : Labyrinthe
@@ -45,6 +49,7 @@ C1 : + creerJoueur(String nom) : Joueur
 C1 : + chargerJoueur(File saveFile, int saisie) : Joueur
 C1 : + afficherProgression(Joueur j) : String
 C10 : + {static} Generation Labyrinthe (int numEtape, Difficulty difficulty) : Labyrinthe
-C6 : + deplacerCaseJoueur(int x, int y): boolean
+C6 : + deplacerCaseJoueur(Direction d): boolean
+C6 : + estTermine() : boolean
 
 @enduml
