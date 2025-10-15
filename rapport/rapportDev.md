@@ -14,8 +14,8 @@ HOYLAERTS Noah
 * Fera : reconstruction de l'UML à l'aide de PlantUML, reprise des fonctions de test 
 
 SAUVE Jérôme
-* A fait : Modele du jeu
-* Fera : Amélioration du code 
+* A fait : Modele du jeu ( Labyrinthe, génération de Labyrinthe)
+* Fera : Continuité du Modèle 
 
 LECLERCQ Enzo
 * A fait : Reconstruction de l'UML, ajout du pattern MVC a l'UML
@@ -24,7 +24,7 @@ LECLERCQ Enzo
 ## Semaine 2
 
 HUARD Louis
-* A fait : Création des interface
+* A fait : Création des interface,
 * Fera : 
 
 HOYLAERTS Noah
