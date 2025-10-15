@@ -1,3 +1,5 @@
+package modele.generationLabyrinthe;
+
 import modele.Direction;
 import modele.generationLabyrinthe.Difficulty;
 import modele.gestionPartie.Case;
@@ -7,7 +9,7 @@ import java.util.Scanner;
 
 public class UseLabyrinthe {
     public static void main(String[] args){
-        Labyrinthe lab = new Labyrinthe(30,30, new Case(5,5), new Case(15,15),1, Difficulty.EASY);
+        Labyrinthe lab = new Labyrinthe(30,30, new Case(5,5), new Case(15,15),1, Difficulty.HARD);
         Scanner sc = new Scanner(System.in);
 
         String rep;

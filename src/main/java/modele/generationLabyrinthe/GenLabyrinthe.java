@@ -8,17 +8,11 @@ public abstract class GenLabyrinthe {
     private int bestSteps;
     protected int lengthX,lengthY;
     public boolean[][] getResult(){return this.resultGen;}
-    public void initialize(){
-        this.resultGen= new boolean[lengthX+2][lengthY+2];
-        for(boolean[] lig: resultGen){
-            for(boolean col : lig){col=false;}
-        }
-    }
-
-    public abstract boolean isValid();
+    public abstract void initialize();
 
     public Case getDepart(){return depart;}
     public Case getArrivee(){return arrivee;}
     public abstract boolean[][] generateMaze(int lengthX,int lengthY, Case depart, Case arrivee, double p);
     public int getBestSteps(){return this.bestSteps;}
+    public void setBestSteps(int bestSteps){this.bestSteps=bestSteps;}
 }

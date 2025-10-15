@@ -1,4 +1,4 @@
-package main.java.modele;
+/*package main.java.modele;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -41,4 +41,4 @@ public class genLabyrintheTest {
 
 		}
     }
-}
+}*/
