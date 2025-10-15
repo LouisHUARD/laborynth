@@ -1,4 +1,4 @@
-package modele.generationLabyrinthe;
+/*package modele.generationLabyrinthe;
 
 import modele.gestionPartie.Labyrinthe;
 
@@ -6,7 +6,7 @@ public class LabyrintheFactory {
     /**
      *
      * @return
-     */
+     *//*
     public static Labyrinthe getFullAleaLabyrinthe(){
         return new Labyrinthe();
     }
@@ -14,9 +14,10 @@ public class LabyrintheFactory {
     /**
      *
      * @return
-     */
+     *//*
     public static Labyrinthe getAreaProceduralLabyrinthe(){
         return new Labyrinthe();
     }
 
 }
+*/

@@ -16,4 +16,11 @@ public abstract class GenLabyrinthe {
     public abstract boolean[][] generateMaze(int lengthX,int lengthY, Case depart, Case arrivee, double p);
     public int getBestSteps(){return this.bestSteps;}
     public void setBestSteps(int bestSteps){this.bestSteps=bestSteps;}
+
+    public int getLengthX() {
+        return this.lengthX;
+    }
+    public int getLengthY() {
+        return this.lengthY;
+    }
 }

@@ -9,12 +9,13 @@ public class FullAleaLabyrinthe extends GenLabyrinthe{
     public FullAleaLabyrinthe(int lengthX, int lengthY, Case depart, Case arrivee, double p){
         this.lengthX=lengthX;
         this.lengthY=lengthY;
-        this.
+
         initialize();
         int vp;
         do{
             this.resultGen= generateMaze(lengthX,lengthY,depart,arrivee,p);
             vp= ValidationLabyrinthe.ValidationPropagation(this);
+            System.out.println("Génération échouée");
         }while(vp==0);
         setBestSteps(vp);
     }

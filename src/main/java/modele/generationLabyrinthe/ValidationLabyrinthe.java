@@ -2,31 +2,48 @@ package modele.generationLabyrinthe;
 
 import modele.gestionPartie.Case;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 public class ValidationLabyrinthe {
 
     public static int ValidationPropagation(GenLabyrinthe gl){
+        boolean[][] trace =  new boolean[gl.getLengthX()][gl.getLengthY()];
+        boolean[][] tmp =  new boolean[gl.getLengthX()][gl.getLengthY()];
+        for(boolean[] row : trace){
+            for(boolean col : row){
+                col=false;
+            }
+        }
+        trace[gl.getDepart().getX()][gl.getDepart().getY()] = true;
 
-        Set<Case> chemin= new HashSet<>();
+        while(!trace[gl.getDepart().getX()][gl.getDepart().getY()] && !Arrays.deepEquals(trace,tmp)){
+            tmp=trace;
+            for(int x=0;x<tmp.length;x++){
+                for(int y=0; y<tmp[0].length){
+            }
+        }
+        /*Set<Case> chemin= new HashSet<>();
         chemin.add(gl.getDepart());
         List<Case> voisins= new ArrayList<>();
         int bestSteps=0;
-        int lengthControl=0;
-        while(lengthControl!=chemin.size() && !chemin.contains(gl.getArrivee())){
-            lengthControl=chemin.size();
+        int lengthControl=-1;
+        while(lengthControl!=0 && !chemin.contains(gl.getArrivee())){
+            lengthControl=0;
+
             for(Case c : chemin){
-                chemin.addAll(ValidationLabyrinthe.getVoisins(gl,c));
+                voisins= ValidationLabyrinthe.getVoisins(gl,c);
+                for(Case v : voisins) {
+                    if (chemin.add(c)) {
+                        lengthControl++;
+                    }
+                }
             }
             bestSteps++;
         }
 
         if(chemin.contains(gl.getArrivee())){
             return bestSteps;
-        }
+        }*/
         return 0;
     }
 
