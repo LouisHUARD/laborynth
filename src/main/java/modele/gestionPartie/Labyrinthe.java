@@ -9,13 +9,12 @@ import modele.generationLabyrinthe.GenLabyrinthe;
 import vue.Vue;
 
 import java.util.ArrayList;
-import java.util.Random;
 
 public class Labyrinthe implements ModeleLabyrinthe {
     private boolean[][] maze;
     private int bestSteps;
     private GenLabyrinthe generation;
-    private Case DEPART, ARRIVEE;
+    private final Case DEPART, ARRIVEE;
     private Case joueur;
     private Difficulty difficulty;
     private ArrayList<Vue> observers;
@@ -48,11 +47,6 @@ public class Labyrinthe implements ModeleLabyrinthe {
         this.bestSteps=generation.getBestSteps();
 
     }
-    public Labyrinthe(int lengthX, int lengthY, int type, Difficulty diff){
-        Random rd = new Random();
-
-        new Labyrinthe(lengthX,lengthY,new Case(rd.nextInt(lengthX),rd.nextInt(lengthY)),new Case(rd.nextInt(lengthX),rd.nextInt(lengthY)),type,diff);
-    }
     public void move(Case c){
         this.joueur.setCoords(c.getX(),c.getY());
     }
@@ -63,17 +57,17 @@ public class Labyrinthe implements ModeleLabyrinthe {
         for(int x=0; x<maze.length;x++){
             for(int y=0;y<maze[0].length;y++){
                 if(!maze[x][y]){
-                    if(DEPART.getX()==x && DEPART.getY()==y){
-                        res+='D';
+                    if(joueur.getX()==x && joueur.getY()==y){
+                        res+='P';
                     }else if(ARRIVEE.getX()==x && ARRIVEE.getY()==y){
                         res+='A';
-                    }else if(joueur.getX()==x && joueur.getY()==y){
-                    res+='P';
-                    }else{
+                    }else if(DEPART.getX()==x && DEPART.getY()==y){
+                    res+='D';
+                }else{
                         res+=" ";
                     }
                 }else{
-                    res+="■";
+                    res+="X";
                 }
             }res+='\n';
         }
