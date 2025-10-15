@@ -75,8 +75,8 @@ public class Labyrinthe implements ModeleLabyrinthe {
     }
 
     //Louis
-    @Override
-    public boolean movePlayer(int x, int y) {
+    //@Override
+    private boolean movePlayer(int x, int y) {
         try {
             this.checkMove(x, y);
             this.joueur.setCoords(x,y);
