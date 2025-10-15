@@ -3,7 +3,7 @@ package modele.generationLabyrinthe;
 import javafx.scene.control.Cell;
 import modele.generationLabyrinthe.Case;
 import modele.gestionPartie.Labyrinthe;
-import modele.gestionPartie.LabyrintheACases;
+//import modele.gestionPartie.LabyrintheACases;
 
 import java.util.*;
 
@@ -118,7 +118,7 @@ public class GenerationTP {
         }
 
         laby.setMaze(maze);
-    };
+    }
 
     public List<Case> getOnePath(Labyrinthe laby){
         Stack<Case> path=new Stack<>();

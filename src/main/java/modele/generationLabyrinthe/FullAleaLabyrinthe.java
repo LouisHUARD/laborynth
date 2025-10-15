@@ -4,36 +4,54 @@ import modele.gestionPartie.Case;
 
 import java.util.Random;
 
+
 public class FullAleaLabyrinthe extends GenLabyrinthe{
     public FullAleaLabyrinthe(int lengthX, int lengthY, Case depart, Case arrivee, double p){
         this.lengthX=lengthX;
         this.lengthY=lengthY;
+        this.
         initialize();
-        this.resultGen= generateMaze(lengthX,lengthY,depart,arrivee,p);
-        ValidationPropagation vp= new ValidationPropagation(this);
-        while(!vp.isValid()){
+        int vp;
+        do{
             this.resultGen= generateMaze(lengthX,lengthY,depart,arrivee,p);
-        }
+            vp= ValidationLabyrinthe.ValidationPropagation(this);
+        }while(vp==0);
+        setBestSteps(vp);
     }
 
+    /**
+     *
+     * @param lengthX
+     * @param lengthY
+     * @param depart
+     * @param arrivee
+     * @param p
+     * @return
+     */
     @Override
     public boolean[][] generateMaze(int lengthX,int lengthY, Case depart, Case arrivee, double p) {
         Random rd = new Random();
 
         boolean[][] gen =  new boolean[lengthX+2][lengthY+2];
+        Case c;
         for(int x=0;x< resultGen.length;x++){
             for(int y=0;y<resultGen[0].length;y++){
-
-                if(depart.coordsMatch(x,y)||arrivee.coordsMatch(x,y)){gen[x][y]=false;}
-                else gen[x][y]= rd.nextInt() < 0.2;
+                c = new Case(x,y);
+                if(depart.equals(c)||arrivee.equals(c)){gen[x][y]=false;}
+                else gen[x][y]= rd.nextFloat() < p;
             }
         }
 
         return gen;
     }
 
-    public boolean isValid(){
-        return false;
+    @Override
+    public void initialize(){
+            this.resultGen= new boolean[lengthX][lengthY];
+            for(boolean[] lig: resultGen){
+                for(boolean col : lig){col=false;}
+            }
     }
+
 
 }

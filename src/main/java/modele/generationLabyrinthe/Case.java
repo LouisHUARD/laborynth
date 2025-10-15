@@ -38,10 +38,7 @@ public class Case {
         return new int[] {x,y};
     }
 
-    @Override
-    public String toString() {
-        return this.type.toString();
-    }
+
 
     @Override
     public boolean equals(Object o) {
@@ -50,8 +47,5 @@ public class Case {
         return x == aCase.x && y == aCase.y;
     }
 
-    @Override
-    public int hashCode() {
-        return Objects.hash(x, y);
-    }
+
 }
