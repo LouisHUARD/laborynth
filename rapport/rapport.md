@@ -134,6 +134,8 @@ A l'étape 1, le joueur essaye de déplacer son pion dans une case occupée dans
 ![Fenêtre Labyrinthe - l'utilisateur sélectionne une flèche lui permettant de se déplacer sur la droite.](./img/4-1.png)
 ![Fenêtre Labyrinthe - l'utilisateur, s'étant déplacé à droite, sélectionne une flèche lui permettant de se déplacer vers le haut.](./img/4-2.png)
 ![Fenêtre Labyrinthe - la destination n'étant pas accessible, la position du joueur reste inchangée.](./img/4-3.png)
+![Fenêtre Labyrinthe - à une case d'arriver à la sortie du labyrinthe, l'utilisateur fait la pas concluant son parcours.](./img/4-4.png)
+![Fenêtre Labyrinthe - Le labyrinthe terminé, l'utilisateur se voit attribuer une médaille selon sa performance durant ce défi, et a la possibilité d'être rediriger vers la sélection d'étape.](./img/4-5.png)
 
 
 
