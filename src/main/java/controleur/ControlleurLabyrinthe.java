@@ -1,16 +1,15 @@
 package controleur;
 
-import modele.Direction;
-import modele.ModeleLabyrinthe;
-import vue.VueLabyrinthe;
+import modele.gestionPartie.Direction;
+import modele.gestionPartie.LabyrintheGenerique;
 
 public class ControlleurLabyrinthe {
 
-    protected ModeleLabyrinthe modele;
+    protected LabyrintheGenerique modele;
 
     public ControlleurLabyrinthe
         (
-            ModeleLabyrinthe modele
+            LabyrintheGenerique modele
         ){
         this.modele=modele;
     }

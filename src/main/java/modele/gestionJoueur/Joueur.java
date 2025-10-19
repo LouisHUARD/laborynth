@@ -8,7 +8,7 @@ import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.time.LocalDate;
 
-import modele.generationLabyrinthe.Difficulty;
+import modele.gestionPartie.Difficulty;
 
 public class Joueur implements Serializable{
     private final static String PATH = "./ressources";

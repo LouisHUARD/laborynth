@@ -1,4 +1,4 @@
-package modele.generationLabyrinthe;
+package modele.gestionPartie;
 
 public enum Difficulty {
     EASY(0.2),MEDIUM(0.3),HARD(0.5);

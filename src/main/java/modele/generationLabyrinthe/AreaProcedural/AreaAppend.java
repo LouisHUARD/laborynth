@@ -1,6 +1,5 @@
 package modele.generationLabyrinthe.AreaProcedural;
 
-import modele.generationLabyrinthe.AreaProceduralLabyrinth;
 import modele.gestionPartie.Case;
 
 public abstract class AreaAppend extends AreaProceduralLabyrinth{

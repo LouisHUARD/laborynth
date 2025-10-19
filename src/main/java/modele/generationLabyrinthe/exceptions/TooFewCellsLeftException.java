@@ -1,4 +1,4 @@
-package modele.generationLabyrinthe;
+package modele.generationLabyrinthe.exceptions;
 
 public class TooFewCellsLeftException extends Exception{
     public TooFewCellsLeftException(){

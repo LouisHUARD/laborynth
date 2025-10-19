@@ -1,14 +1,26 @@
 import javafx.application.Application;
 import javafx.stage.Stage;
+import modele.generationLabyrinthe.LabyrintheType;
+import modele.generationLabyrinthe.MazeFactory;
+import modele.generationLabyrinthe.SimpleMazeFactory;
+import modele.gestionPartie.Difficulty;
 import modele.gestionPartie.Labyrinthe;
-import vue.VueLabyrinthe;
+import modele.gestionPartie.LabyrintheGenerique;
+import vue.VueLabyrintheBase;
+import modele.generationLabyrinthe.MazeGeneratorPathFirstWallsLast;
 
 public class App extends Application {
 
     @Override
     public void start(Stage primaryStage) {
-        //VueLabyrinthe vue = new VueLabyrinthe(new Labyrinthe());
-        //primaryStage.setScene(vue);
+        SimpleMazeFactory mazeFactory = new SimpleMazeFactory();
+        Labyrinthe lab= (Labyrinthe) mazeFactory.makeMaze(5,5,Difficulty.MEDIUM,new MazeGeneratorPathFirstWallsLast(), LabyrintheType.BASIQUE);
+        MazeGeneratorPathFirstWallsLast mg=new MazeGeneratorPathFirstWallsLast();
+        mg.fillMazeStructure(lab);
+        VueLabyrintheBase vue = new VueLabyrintheBase(lab);
+        lab.addObserver(vue);
+
+        primaryStage.setScene(vue);
         primaryStage.show();
     }
 }

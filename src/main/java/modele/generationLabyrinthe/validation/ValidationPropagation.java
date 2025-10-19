@@ -1,5 +1,6 @@
-package modele.generationLabyrinthe;
+package modele.generationLabyrinthe.validation;
 
+import modele.generationLabyrinthe.GenLabyrinthe;
 import modele.gestionPartie.Case;
 
 import java.util.ArrayList;

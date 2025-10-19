@@ -1,5 +1,5 @@
 package vue;
 
-public class VueMenu {
+public interface VueMenu {
 
 }

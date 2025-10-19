@@ -4,7 +4,7 @@ import modele.gestionPartie.Case;
 import modele.gestionPartie.Labyrinthe;
 
 public abstract class GenLabyrinthe {
-    boolean[][] resultGen;
+    protected  boolean[][] resultGen;
     private Case depart,arrivee;
     private int bestSteps;
     protected int lengthX,lengthY;

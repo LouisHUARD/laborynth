@@ -1,4 +1,4 @@
-package modele;
+package modele.gestionPartie.exceptions;
 
 public class MoveException extends Exception {
     public MoveException() {

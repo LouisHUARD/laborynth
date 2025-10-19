@@ -1,6 +1,5 @@
 import java.util.Random;
 
-import modele.generationLabyrinthe.*;
 import modele.gestionPartie.*;
 import modele.gestionJoueur.*;
 
@@ -14,7 +13,8 @@ public class GameMaster {
     private static Labyrinthe actuel;
 
     public Labyrinthe lancePartieLibre(int l, int h, Difficulty d){
-        return new Labyrinthe(h, l, new Case(0, 0), new Case(l, h), 1, d);
+        return new Labyrinthe(l,h,d);
+//        return new Labyrinthe(h, l, new Case(0, 0), new Case(l, h), 1, d);
     }
 
     public Labyrinthe lancerPartieProgression(Joueur j, int numeroEtape, int numeroDefi){
@@ -38,8 +38,8 @@ public class GameMaster {
             default -> Difficulty.HARD;
         };
 
-        return new Labyrinthe(h, l, new Case(0, 0), new Case(l, h), 1, d);
-
+//        return new Labyrinthe(h, l, new Case(0, 0), new Case(l, h), 1, d);
+        return new Labyrinthe(h,l,d);
 
     }
 
