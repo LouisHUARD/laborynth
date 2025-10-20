@@ -32,10 +32,32 @@ public class Joueur implements Serializable{
 
 
     /**
-     * Retourne la difficulté actuelle à laquelle les labyrinthe devraient être générés.
+     * @return un tableaux des trois médailles de l'étape
      */
-    public Difficulty geDifficulty(){
-        return null;
+    public Medal[] getMedalEtape(Etape etape){
+            Medal[] medal = new Medal[3];
+            for(int i = 0; i <3; i++){
+                medal[i] = etape.getMedal(i);
+            }
+            return medal;
+    }
+
+
+    /**
+     * @return le nombre d'etape valide
+     * Une étape est considérée comme valide lorsqu'au moins un des trois labyrinthe possède une médaille non nulle.
+     */
+    public int dispoEtape(){
+        int nb = 0;
+        for(Etape e : this.progression){
+            for(int i = 0; i < 3; i++ ){
+                if(e.getMedal(i)!=null){
+                    nb++;
+                    break;
+                }
+            }
+        }
+        return nb;
     }
 
 
@@ -86,5 +108,4 @@ public class Joueur implements Serializable{
         }
     }
 
- 
 }
