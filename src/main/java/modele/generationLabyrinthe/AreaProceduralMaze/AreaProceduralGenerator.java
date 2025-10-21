@@ -1,12 +1,11 @@
-package modele.generationLabyrinthe.AreaProcedural;
+package modele.generationLabyrinthe.AreaProceduralMaze;
 
-import modele.generationLabyrinthe.GenLabyrinthe;
 import modele.gestionPartie.Case;
 
-public abstract class AreaProceduralLabyrinth extends GenLabyrinthe {
+public abstract class AreaProceduralGenerator extends GenLabyrinthe {
     protected boolean[][] spacesLeft;
 
-    public AreaProceduralLabyrinth(int lengthX, int lengthY){
+    public AreaProceduralGenerator(int lengthX, int lengthY){
         this.lengthX=lengthX;
         this.lengthY=lengthY;
         initialize();
@@ -14,7 +13,7 @@ public abstract class AreaProceduralLabyrinth extends GenLabyrinthe {
 
         }
     }
-    public AreaProceduralLabyrinth(boolean[][] gen, boolean[][] spaces){
+    public AreaProceduralGenerator(boolean[][] gen, boolean[][] spaces){
         this.resultGen=gen;
         this.spacesLeft=spaces;
         if(hasSpaceLeft()){

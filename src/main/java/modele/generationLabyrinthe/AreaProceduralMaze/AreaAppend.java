@@ -1,11 +1,11 @@
-package modele.generationLabyrinthe.AreaProcedural;
+package modele.generationLabyrinthe.AreaProceduralMaze;
 
 import modele.gestionPartie.Case;
 
-public abstract class AreaAppend extends AreaProceduralLabyrinth{
-    private AreaProceduralLabyrinth lab;
+public abstract class AreaAppend extends AreaProceduralGenerator {
+    private AreaProceduralGenerator lab;
 
-    public AreaAppend(AreaProceduralLabyrinth lab, Area a, Case topLeftPoint){
+    public AreaAppend(AreaProceduralGenerator lab, Area a, Case topLeftPoint){
         super(lab.getResult(),lab.getSpaces());
         this.insert(a,topLeftPoint);
     }

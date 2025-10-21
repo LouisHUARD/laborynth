@@ -1,4 +1,4 @@
-package modele.generationLabyrinthe.AreaProcedural;
+package modele.generationLabyrinthe.AreaProceduralMaze;
 
 import java.util.ArrayList;
 
