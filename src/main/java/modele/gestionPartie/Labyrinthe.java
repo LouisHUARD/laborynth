@@ -8,10 +8,7 @@ import modele.gestionJoueur.Medal;
 import modele.gestionPartie.exceptions.MoveException;
 import vue.VueLabyrinthe;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Queue;
-import java.util.Set;
+import java.util.*;
 
 public class Labyrinthe implements LabyrintheGenerique, LabyrintheRectangle {
     private boolean[][] maze;
@@ -22,9 +19,10 @@ public class Labyrinthe implements LabyrintheGenerique, LabyrintheRectangle {
     private Difficulty difficulty;
     private ArrayList<VueLabyrinthe> observers;
 
-    private ParcoursLargeur parcoursLargeur;
+    private ArrayList<Case> oneBestPath;
     private Queue<Case> pathTaken;
     private Medal medal;
+    private int bestSteps; //à enlever lorsque getPathFromStart fonctionnera bien
     /**
      *
      * @param maze Structure du labyrinthe : un true equivaut a un mur
@@ -42,7 +40,10 @@ public class Labyrinthe implements LabyrintheGenerique, LabyrintheRectangle {
         this.difficulty = difficulty;
         this.observers = observers;
         this.medal=Medal.GOLD;
-        this.parcoursLargeur=new ParcoursLargeur(this,DEPART);
+        this.pathTaken = new LinkedList<>();
+        ParcoursLargeur pl =  new ParcoursLargeur(this,DEPART);
+        this.bestSteps = pl.getDistance(ARRIVEE);
+        //this.oneBestPath = pl.getPathFromStart(ARRIVEE);
     }
 
     /**
@@ -64,6 +65,10 @@ public class Labyrinthe implements LabyrintheGenerique, LabyrintheRectangle {
         this.difficulty=difficulty;
 
         this.observers=new ArrayList<>();
+        this.medal=Medal.GOLD;
+        this.pathTaken = new LinkedList<>();
+        ParcoursLargeur pl =  new ParcoursLargeur(this,DEPART);
+        this.oneBestPath = pl.getPathFromStart(ARRIVEE);
     }
 
 
@@ -164,7 +169,7 @@ public class Labyrinthe implements LabyrintheGenerique, LabyrintheRectangle {
             Case target = new Case(x,y);
             if(pathTaken.contains(target)){this.medal=Medal.BRONZE;}
             this.pathTaken.add(new Case(x,y));
-            if(pathTaken.size()>1 && this.medal.equals(Medal.GOLD)){this.medal=Medal.BRONZE;}
+            if(pathTaken.size()>this.bestSteps && this.medal.equals(Medal.GOLD)){this.medal=Medal.SILVER;}
             this.notifyObserversMove();
             if(mazeOver()){
                 this.notifyObserversWin();
@@ -278,7 +283,10 @@ public class Labyrinthe implements LabyrintheGenerique, LabyrintheRectangle {
     public Medal getMedalValue(){
         return this.medal;
     }
-    public int getBestSteps(){return this.parcoursLargeur.getDistance(ARRIVEE);}
+    /*public ArrayList<Case> getOneBestPath() {
+        return this.oneBestPath;
+    }*/
+    public int getBestSteps(){return this.bestSteps;}
 
     public void setMaze(boolean[][] maze) {
         this.maze = maze;

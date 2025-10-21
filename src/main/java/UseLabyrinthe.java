@@ -1,5 +1,8 @@
-import modele.Direction;
-import modele.generationLabyrinthe.Difficulty;
+package modele.generationLabyrinthe;
+
+import modele.generationLabyrinthe.parcours.ParcoursLargeur;
+import modele.gestionPartie.Direction;
+import modele.gestionPartie.Difficulty;
 import modele.gestionPartie.Case;
 import modele.gestionPartie.Labyrinthe;
 
@@ -7,14 +10,23 @@ import java.util.Scanner;
 
 public class UseLabyrinthe {
     public static void main(String[] args){
-        Labyrinthe lab = new Labyrinthe(30,30, new Case(5,5), new Case(15,15),1, Difficulty.EASY);
+        SimpleMazeFactory mazeFactory = new SimpleMazeFactory();
+        Labyrinthe lab= (Labyrinthe) mazeFactory.makeMaze(5,5,Difficulty.MEDIUM,new MazeGeneratorPathFirstWallsLast(), LabyrintheType.BASIQUE);
         Scanner sc = new Scanner(System.in);
-
+        ParcoursLargeur pl= new ParcoursLargeur(lab,new Case(lab.getEntranceCoords()));
+        String dist="";
+        for(int[] lig : pl.getDistances()){
+            for(int i : lig){
+                dist+=""+i+'\t';
+            }
+            dist+='\n';
+        }
+        System.out.println(dist);
         String rep;
         int step = 0;
         while(!lab.mazeOver()){
             System.out.println(lab.toStringTerminal());
-            System.out.println("Choisissez direction Z(UP) Q(LEFT) S(DOWN) D(RIGHT)");
+            System.out.println("Choisissez direction Z(UP) Q(LEFT) S(DOWN) D(RIGHT) /"+lab.getBestSteps()+"pas nécessaires");
             rep = sc.next();
             switch(rep.toLowerCase()){
                 case "z" :
@@ -37,5 +49,6 @@ public class UseLabyrinthe {
         }
         sc.close();
         System.out.println(step+" pas pour arriver");
+        System.out.println("Médaille : "+lab.getMedalValue().name()+"obtenue");
     }
 }
