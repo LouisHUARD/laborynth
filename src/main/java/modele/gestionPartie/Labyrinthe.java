@@ -3,10 +3,15 @@ package modele.gestionPartie;
 //import modele.generationLabyrinthe.algoGene.FullAleaLabyrinthe;
 //import modele.generationLabyrinthe.algoGene.GenLabyrinthe;
 import modele.generationLabyrinthe.LabyrintheRectangle;
+import modele.generationLabyrinthe.parcours.ParcoursLargeur;
+import modele.gestionJoueur.Medal;
 import modele.gestionPartie.exceptions.MoveException;
 import vue.VueLabyrinthe;
 
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Queue;
+import java.util.Set;
 
 public class Labyrinthe implements LabyrintheGenerique, LabyrintheRectangle {
     private boolean[][] maze;
@@ -17,6 +22,7 @@ public class Labyrinthe implements LabyrintheGenerique, LabyrintheRectangle {
     private Difficulty difficulty;
     private ArrayList<VueLabyrinthe> observers;
 
+    private Queue<Case> pathTaken;
     /**
      *
      * @param maze Structure du labyrinthe : un true equivaut a un mur
@@ -151,6 +157,7 @@ public class Labyrinthe implements LabyrintheGenerique, LabyrintheRectangle {
         try {
             this.checkMove(x, y);
             this.joueur.setCoords(x,y);
+            this.pathTaken.add(new Case(x,y));
             this.notifyObserversMove();
             if(mazeOver()){
                 this.notifyObserversWin();
@@ -282,5 +289,20 @@ public class Labyrinthe implements LabyrintheGenerique, LabyrintheRectangle {
     }
     public boolean removeObserver(VueLabyrinthe v){
         return this.observers.remove(v);
+    }
+
+    public Medal getMedalValue(){
+        if(mazeOver()){
+            ParcoursLargeur bfs =  new ParcoursLargeur(this,this.DEPART);
+            if(pathTaken.size()==bfs.getDistance(ARRIVEE)){return Medal.GOLD;}
+            Set<Case> noBackTrackContol = new HashSet<Case>();
+            boolean backTracked = false;
+            while(!pathTaken.isEmpty()&&!backTracked){
+                backTracked = noBackTrackContol.add(pathTaken.poll());
+            }
+            if(backTracked){return Medal.SILVER;}
+            return Medal.BRONZE;
+        }
+        return null;
     }
 }
