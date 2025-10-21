@@ -15,14 +15,16 @@ import java.util.Set;
 
 public class Labyrinthe implements LabyrintheGenerique, LabyrintheRectangle {
     private boolean[][] maze;
-    private int bestSteps;
+
 //    private GenLabyrinthe generation;
     private final Case DEPART, ARRIVEE;
     private Case joueur;
     private Difficulty difficulty;
     private ArrayList<VueLabyrinthe> observers;
 
+    private ParcoursLargeur parcoursLargeur;
     private Queue<Case> pathTaken;
+    private Medal medal;
     /**
      *
      * @param maze Structure du labyrinthe : un true equivaut a un mur
@@ -39,6 +41,8 @@ public class Labyrinthe implements LabyrintheGenerique, LabyrintheRectangle {
         this.joueur = joueur;
         this.difficulty = difficulty;
         this.observers = observers;
+        this.medal=Medal.GOLD;
+        this.parcoursLargeur=new ParcoursLargeur(this,DEPART);
     }
 
     /**
@@ -157,7 +161,10 @@ public class Labyrinthe implements LabyrintheGenerique, LabyrintheRectangle {
         try {
             this.checkMove(x, y);
             this.joueur.setCoords(x,y);
+            Case target = new Case(x,y);
+            if(pathTaken.contains(target)){this.medal=Medal.BRONZE;}
             this.pathTaken.add(new Case(x,y));
+            if(pathTaken.size()>1 && this.medal.equals(Medal.GOLD)){this.medal=Medal.BRONZE;}
             this.notifyObserversMove();
             if(mazeOver()){
                 this.notifyObserversWin();
@@ -268,6 +275,10 @@ public class Labyrinthe implements LabyrintheGenerique, LabyrintheRectangle {
     public int[] getExitCoords(){
         return this.ARRIVEE.getCoords();
     }
+    public Medal getMedalValue(){
+        return this.medal;
+    }
+    public int getBestSteps(){return this.parcoursLargeur.getDistance(ARRIVEE);}
 
     public void setMaze(boolean[][] maze) {
         this.maze = maze;
@@ -291,18 +302,4 @@ public class Labyrinthe implements LabyrintheGenerique, LabyrintheRectangle {
         return this.observers.remove(v);
     }
 
-    public Medal getMedalValue(){
-        if(mazeOver()){
-            ParcoursLargeur bfs =  new ParcoursLargeur(this,this.DEPART);
-            if(pathTaken.size()==bfs.getDistance(ARRIVEE)){return Medal.GOLD;}
-            Set<Case> noBackTrackContol = new HashSet<Case>();
-            boolean backTracked = false;
-            while(!pathTaken.isEmpty()&&!backTracked){
-                backTracked = noBackTrackContol.add(pathTaken.poll());
-            }
-            if(backTracked){return Medal.SILVER;}
-            return Medal.BRONZE;
-        }
-        return null;
-    }
 }
