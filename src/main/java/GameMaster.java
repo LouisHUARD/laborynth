@@ -13,7 +13,7 @@ public class GameMaster {
     private static final int L = 10;
 
     private SimpleMazeFactory smf;
-    private static Joueur j;
+    private Joueur j;
     private static Labyrinthe actuel;
 
     private int etape;
@@ -27,12 +27,12 @@ public class GameMaster {
     }
 
     public void attributeMedal(Medal m){
-        if(GameMaster.j.getMedal(this.etape,this.defi).getLEVEL() < m.getLEVEL()){
-            j.setMedal(etape,defi,m);
+        if(this.j.getMedal(this.etape,this.defi).getLEVEL() < m.getLEVEL()){
+            this.j.setMedal(etape,defi,m);
         }
     }
 
-    public Labyrinthe lancerPartieProgression(Joueur j, int numeroEtape, int numeroDefi){
+    public Labyrinthe lancerLabyrintheProgression(int numeroEtape, int numeroDefi){
 
         //Augmentation progressive (et aléatoire) de la taille des labyrinthes en fonction de la progression du joueur
         Random randomNumbers = new Random();
@@ -60,13 +60,15 @@ public class GameMaster {
 
     }
 
+
+
     public boolean checkIfCanEtape(int numEtape){
         return numEtape <= j.dispoEtape();
     }
 
     public void loadJoueur(String nom){
         try {
-            GameMaster.j=Joueur.Load(nom);
+            this.j=Joueur.Load(nom);
         }catch (FileNotFoundException e) {
             System.err.println("Ce joueur n'existe pas");
         }catch (ClassNotFoundException e){

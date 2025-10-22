@@ -53,6 +53,8 @@ public interface LabyrintheGenerique {
      */
     public int getPlayerY();
 
+    public void setExit(int x, int y);
+    public void setEntrance(int x, int y);
     public int getExitX();
     public int getExitY();
     public int getEntranceX();
