@@ -8,6 +8,9 @@ import modele.gestionPartie.Labyrinthe;
 import modele.gestionPartie.LabyrintheGenerique;
 import vue.VueLabyrintheBase;
 import modele.generationLabyrinthe.MazeGeneratorPathFirstWallsLast;
+import vue.menuLibree;
+import vue.menuSelectionEtape;
+import vue.selectionEtape;
 
 public class App extends Application {
 
