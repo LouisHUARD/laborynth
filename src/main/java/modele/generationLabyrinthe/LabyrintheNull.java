@@ -1,5 +1,7 @@
 package modele.generationLabyrinthe;
 
+import modele.gestionJoueur.Medal;
+import modele.gestionPartie.Case;
 import modele.gestionPartie.Difficulty;
 import modele.gestionPartie.Direction;
 import modele.gestionPartie.LabyrintheGenerique;
@@ -22,6 +24,11 @@ public class LabyrintheNull implements LabyrintheGenerique {
     }
 
     @Override
+    public boolean setWall(int x, int y) {
+        return false;
+    }
+
+    @Override
     public boolean isExit(int x, int y) {
         return false;
     }
@@ -32,38 +39,39 @@ public class LabyrintheNull implements LabyrintheGenerique {
     }
 
     @Override
-    public int getPlayerX() {
-        return 0;
+    public Case getPlayer() {
+        return null;
     }
 
     @Override
-    public int getPlayerY() {
-        return 0;
+    public Case getEntrance() {
+        return null;
     }
 
     @Override
-    public int getExitX() {
-        return 0;
+    public Case getExit() {
+        return null;
     }
 
-    @Override
-    public int getExitY() {
-        return 0;
-    }
-
-    @Override
-    public int getEntranceX() {
-        return 0;
-    }
-
-    @Override
-    public int getEntranceY() {
-        return 0;
-    }
 
     @Override
     public Difficulty getDifficulty() {
         return null;
+    }
+
+    @Override
+    public Medal getMedal() {
+        return null;
+    }
+
+    @Override
+    public int getWidth() {
+        return 0;
+    }
+
+    @Override
+    public int getHeight() {
+        return 0;
     }
 
     @Override

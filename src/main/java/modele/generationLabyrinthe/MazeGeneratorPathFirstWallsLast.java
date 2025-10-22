@@ -14,7 +14,7 @@ import java.util.List;
 public class MazeGeneratorPathFirstWallsLast implements MazeGenerator {
 
     @Override
-    public void fillMazeStructure(LabyrintheRectangle labyrinthe) {
+    public void fillMazeStructure(LabyrintheGenerique labyrinthe) {
         boolean valide=false;
         while (!valide) {
             try {

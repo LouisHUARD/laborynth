@@ -95,16 +95,6 @@ public class Labyrinthe implements LabyrintheGenerique, LabyrintheRectangle {
         return this.maze;
     }
 
-    @Override
-    public int getPlayerX() {
-        return this.joueur.getX();
-    }
-
-    @Override
-    public int getPlayerY() {
-        return this.joueur.getY();
-    }
-
     public Difficulty getDifficulty() {
         return difficulty;
     }
@@ -210,13 +200,21 @@ public class Labyrinthe implements LabyrintheGenerique, LabyrintheRectangle {
 //        }
     }
 
+    @Override
     public boolean isWithinMaze(int x, int y){
         return x>=0 && x<maze.length && y>=0  && y<maze[0].length;
     }
 
     @Override
+    public Case getPlayer() {
+        return this.joueur;
+    }
+
+
+
+    @Override
     public boolean mazeOver() {
-        return (this.getPlayerX()==this.ARRIVEE.getX()&&(this.getPlayerY()==this.ARRIVEE.getY()));
+        return (this.getPlayer().getX()==this.ARRIVEE.getX()&&(this.getPlayer().getY()==this.ARRIVEE.getY()));
     }
 
 
@@ -234,32 +232,38 @@ public class Labyrinthe implements LabyrintheGenerique, LabyrintheRectangle {
     public boolean isWall(int x, int y){
         return this.maze[x][y];
     }
+
+    @Override
+    public boolean setWall(int x, int y) {
+        if(!this.maze[x][y]) {
+            this.maze[x][y] = true;
+            return true;
+        }else {
+            return false;
+        }
+    }
+
     public boolean isWall(Case c){return this.isWall(c.getX(),c.getY());}
 
     @Override
-    public int getExitX() {
-        return this.ARRIVEE.getX();
-    }
-    @Override
-    public int getExitY() {
-        return this.ARRIVEE.getY();
-    }
-    public int getEntranceX(){
-        return this.DEPART.getX();
-    }
-    public int getEntranceY(){
-        return this.DEPART.getY();
-    }
-
-
     public Case getExit(){return this.ARRIVEE;}
+    @Override
     public Case getEntrance(){return this.DEPART;}
-    public int[] getExitCoords(){
-        return this.ARRIVEE.getCoords();
-    }
-    public Medal getMedalValue(){
+    @Override
+    public Medal getMedal(){
         return this.medal;
     }
+
+    @Override
+    public int getWidth() {
+        return this.maze[0].length;
+    }
+
+    @Override
+    public int getHeight() {
+        return this.maze.length;
+    }
+
     /*public ArrayList<Case> getOneBestPath() {
         return this.oneBestPath;
     }*/

@@ -29,8 +29,8 @@ public class menuPrincipal {
     public VBox menuPrinci() {
         VBox contentment = new VBox(0);
         Label labo = new Label("Labo-Rynth");
-        Image img = new Image(Objects.requireNonNull(getClass().getResource("/Star.jpg")).toExternalForm());
-        ImageView imgv = new ImageView(img);
+//        Image img = new Image(Objects.requireNonNull(getClass().getResource("/Star.jpg")).toExternalForm());
+//        ImageView imgv = new ImageView(img);
         Button btnLibre = new Button("Lancer Partie : Libre");
         Button btnPro = new Button("Lancer Partie : Progression");
         Label profil = new Label("Aucun profil chargé");
@@ -38,7 +38,7 @@ public class menuPrincipal {
         profil.setContentDisplay(ContentDisplay.TOP);
         Button btnCharge = new Button("Charger Profil");
         Button btnCreer = new Button("Créer Profil");
-        contentment.getChildren().addAll(labo,imgv,btnLibre,btnPro,profil,btnCharge,btnCreer);
+        contentment.getChildren().addAll(labo,btnLibre,btnPro,profil,btnCharge,btnCreer);
         return contentment;
     }
 

@@ -88,7 +88,7 @@ public class ParcoursProfondeur {
 
         List<Case> finalPath=new ArrayList<>();
 
-        Case entrance=new Case(laby.getEntranceX(),laby.getEntranceY());
+        Case entrance=new Case(laby.getEntrance().getX(),laby.getEntrance().getY());
         path.add(entrance);
         this.markCell(entrance);
 
