@@ -1,5 +1,3 @@
-import modele.generationLabyrinthe.LabyrintheNull;
-import modele.generationLabyrinthe.LabyrintheRectangle;
 import modele.generationLabyrinthe.parcours.ParcoursLargeur;
 import modele.gestionPartie.Case;
 import modele.gestionPartie.Difficulty;
@@ -37,8 +35,8 @@ public class ParcoursLargeurTest {
     @BeforeEach
     void setUp() {
         maze = new boolean[][]{
-                {false, false, false, false, false},
-                {false, true,  true,  true,  false},
+                {false, false, false, true, false},
+                {false, true,  true,  true,  true},
                 {false, false, false, true,  false},
                 {false, true,  false, false, false},
                 {false, false, false, false, false}
@@ -61,7 +59,7 @@ public class ParcoursLargeurTest {
         // Quelques valeurs connues (calculées à la main sur la grille)
         assertEquals(1, distances[0][1]);
         assertEquals(2, distances[0][2]);
-        assertEquals(3, distances[0][3]);
+        assertEquals(-1, distances[0][3]);
         assertEquals(8, distances[4][4]); // distance finale attendue
     }
 
@@ -72,6 +70,8 @@ public class ParcoursLargeurTest {
 
         assertTrue(bfs.isCaseReachable(arrivee), "L'arrivée devrait être atteignable");
         assertFalse(bfs.isCaseReachable(new Case(1, 2)), "La case (1,2) est un mur, donc inatteignable");
+        assertFalse(bfs.isCaseReachable(new Case(0, 3)), "La case (1,2) est un mur, donc inatteignable");
+
     }
 
     @Test
@@ -103,4 +103,6 @@ public class ParcoursLargeurTest {
         assertTrue(neighbors22.contains(new Case(3, 2)));
         assertEquals(2, neighbors22.size());
     }
+
+
 }

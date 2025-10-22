@@ -105,8 +105,19 @@ public class Labyrinthe implements LabyrintheGenerique, LabyrintheRectangle {
         return this.joueur.getY();
     }
 
+
     public Difficulty getDifficulty() {
         return difficulty;
+    }
+
+    @Override
+    public int getWidth() {
+        return this.maze[0].length;
+    }
+
+    @Override
+    public int getHeight() {
+        return this.maze.length;
     }
 
     public String toStringTerminal(){
@@ -147,9 +158,8 @@ public class Labyrinthe implements LabyrintheGenerique, LabyrintheRectangle {
             this.checkMove(x, y);
             this.joueur.setCoords(x,y);
             Case target = new Case(x,y);
-            if(pathTaken.contains(target)){this.medal=Medal.BRONZE;}
+            if(this.medal.equals(Medal.GOLD)&&pathTaken.contains(target)){this.medal=Medal.BRONZE;}
             this.pathTaken.add(new Case(x,y));
-            if(pathTaken.size()>this.bestSteps && this.medal.equals(Medal.GOLD)){this.medal=Medal.SILVER;}
             this.notifyObserversMove();
             if(mazeOver()){
                 this.notifyObserversWin();
@@ -234,6 +244,16 @@ public class Labyrinthe implements LabyrintheGenerique, LabyrintheRectangle {
     public boolean isWall(int x, int y){
         return this.maze[x][y];
     }
+
+    @Override
+    public boolean setWall(int x, int y) {
+       if(!isWithinMaze(x,y)){
+           throw new IllegalArgumentException();
+       }
+        this.maze[x][y]=true;
+       return true;
+    }
+
     public boolean isWall(Case c){return this.isWall(c.getX(),c.getY());}
 
     @Override
@@ -258,6 +278,12 @@ public class Labyrinthe implements LabyrintheGenerique, LabyrintheRectangle {
         return this.ARRIVEE.getCoords();
     }
     public Medal getMedalValue(){
+        if(this.medal.equals(Medal.GOLD)) {
+            ParcoursLargeur bfs = new ParcoursLargeur(this, DEPART);
+            if (this.pathTaken.size() > bfs.getPathFromStart(ARRIVEE).size()) {
+                this.medal = Medal.SILVER;
+            }
+        }
         return this.medal;
     }
     /*public ArrayList<Case> getOneBestPath() {
@@ -286,5 +312,6 @@ public class Labyrinthe implements LabyrintheGenerique, LabyrintheRectangle {
     public boolean removeObserver(VueLabyrinthe v){
         return this.observers.remove(v);
     }
+
 
 }

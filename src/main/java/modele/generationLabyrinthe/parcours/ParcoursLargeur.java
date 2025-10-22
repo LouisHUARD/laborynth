@@ -4,6 +4,7 @@ import modele.generationLabyrinthe.exceptions.UnreachablePlaceException;
 import modele.gestionPartie.Case;
 import modele.gestionPartie.Labyrinthe;
 import modele.generationLabyrinthe.LabyrintheRectangle;
+import modele.gestionPartie.LabyrintheGenerique;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -13,41 +14,17 @@ import java.util.stream.Collectors;
 
 public class ParcoursLargeur {
     int[][] distances;
+    LabyrintheGenerique labyrinthe;
     boolean[][] maze;
     int rows,cols;
 
 
-    public ParcoursLargeur(Labyrinthe lab, Case depart) {
-        maze=lab.getMaze();
-        rows=maze.length;
-        cols=maze[0].length;
-        distances=new int[maze.length][maze[0].length];
-        for(int i=0;i<maze.length;i++){
-            for(int j=0;j<maze[0].length;j++){
-                distances[i][j]=-1;
-            }
-        }
-        if (!isInBounds(depart.getX(),depart.getY())) {
-            throw new IllegalArgumentException("Depart hors bornes: " + depart);
-        }
-        if (maze[depart.getX()][depart.getY()]) {
-            throw new IllegalArgumentException("Depart est un mur: " + depart);
-        }
-        distances[depart.getX()][depart.getY()]=0;
-
-        Queue<Case> queue = new LinkedList<>();
-        queue.add(depart);
-        ArrayList<Case> neighs=new ArrayList<>();
-        while (!queue.isEmpty()) {
-            Case c = queue.poll();
-            neighs=getNeighbors(c);
-            for (Case n : neighs) {
-                if(distances[n.getX()][n.getY()]==-1){
-                    distances[n.getX()][n.getY()]=distances[c.getX()][c.getY()]+1;
-                    queue.add(n);
-                }
-            }
-        }
+    public ParcoursLargeur(LabyrintheGenerique lab, Case depart) {
+        this.labyrinthe = lab;
+        maze=getMaze();
+        rows=lab.getWidth();
+        cols=lab.getHeight();
+        computeBFS();
     }
 
     public void setDistanceValue(Case c, int value){
@@ -112,13 +89,54 @@ public class ParcoursLargeur {
 
         int[] limits = new int[]{0};
 
-        if(isInBounds(c.getX(),c.getY()+1)&& !maze[c.getX()][c.getY()+1]){neighbors.add(new Case(c.getX(),c.getY()+1));}
-        if(isInBounds(c.getX()+1,c.getY())&& !maze[c.getX()+1][c.getY()]){neighbors.add(new Case(c.getX()+1,c.getY()));}
-        if(isInBounds(c.getX(),c.getY()-1)&& !maze[c.getX()][c.getY()-1]){neighbors.add(new Case(c.getX(),c.getY()-1));}
-        if(isInBounds(c.getX()-1,c.getY())&& !maze[c.getX()-1][c.getY()]){neighbors.add(new Case(c.getX()-1,c.getY()));}
+        if(isInBounds(c.getX(),c.getY()+1)&& !getMaze()[c.getX()][c.getY()+1]){neighbors.add(new Case(c.getX(),c.getY()+1));}
+        if(isInBounds(c.getX()+1,c.getY())&& !getMaze()[c.getX()+1][c.getY()]){neighbors.add(new Case(c.getX()+1,c.getY()));}
+        if(isInBounds(c.getX(),c.getY()-1)&& !getMaze()[c.getX()][c.getY()-1]){neighbors.add(new Case(c.getX(),c.getY()-1));}
+        if(isInBounds(c.getX()-1,c.getY())&& !getMaze()[c.getX()-1][c.getY()]){neighbors.add(new Case(c.getX()-1,c.getY()));}
 
 
         return neighbors;
+    }
+    public void computeBFS(){
+        Case depart=new Case(labyrinthe.getEntranceX(),labyrinthe.getEntranceY());
+        Case arrivee=new Case(labyrinthe.getExitX(),labyrinthe.getExitY());
+        distances=new int[rows][cols];
+
+        for(int i=0;i<rows;i++){
+            for(int j=0;j<cols;j++){
+                distances[i][j]=-1;
+            }
+        }
+        if (!isInBounds(depart.getX(),depart.getY())) {
+            throw new IllegalArgumentException("Depart hors bornes: " + depart);
+        }
+        if (getMaze()[depart.getX()][depart.getY()]) {
+            throw new IllegalArgumentException("Depart est un mur: " + depart);
+        }
+        distances[depart.getX()][depart.getY()]=0;
+
+        Queue<Case> queue = new LinkedList<>();
+        queue.add(depart);
+        ArrayList<Case> neighs=new ArrayList<>();
+        while (!queue.isEmpty()) {
+            Case c = queue.poll();
+            neighs=getNeighbors(c);
+            for (Case n : neighs) {
+                if(distances[n.getX()][n.getY()]==-1){
+                    distances[n.getX()][n.getY()]=distances[c.getX()][c.getY()]+1;
+                    queue.add(n);
+                }
+            }
+        }
+    }
+    public boolean[][] getMaze(){
+        boolean[][] maze=new boolean[rows][cols];
+        for(int i=0;i<rows;i++){
+            for(int j=0;j<cols;j++){
+                maze[i][j]= labyrinthe.isWall(i,j);
+            }
+        }
+        return maze;
     }
 
 }

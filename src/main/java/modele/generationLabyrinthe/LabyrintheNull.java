@@ -65,7 +65,6 @@ public class LabyrintheNull implements LabyrintheGenerique {
     public Difficulty getDifficulty() {
         return null;
     }
-
     @Override
     public void notifyObserversMove() {
 
