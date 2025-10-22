@@ -2,9 +2,7 @@ package modele.generationLabyrinthe.DiggedMaze;
 
 import modele.generationLabyrinthe.LabyrintheRectangle;
 import modele.generationLabyrinthe.MazeGenerator;
-import modele.gestionPartie.Case;
-import modele.gestionPartie.Difficulty;
-import modele.gestionPartie.Direction;
+import modele.gestionPartie.*;
 import modele.gestionPartie.exceptions.MoveException;
 
 import java.util.ArrayList;
@@ -45,7 +43,7 @@ public class DiggedMazeGenerator implements MazeGenerator {
     }
 
     @Override
-    public void fillMazeStructure(LabyrintheRectangle labyrinthe) {
+    public void fillMazeStructure(LabyrintheGenerique labyrinthe) {
         List<Case> mainPath= new ArrayList<>();
         for(boolean[] row: maze){
             for(boolean column: row){

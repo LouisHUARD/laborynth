@@ -3,6 +3,8 @@ package modele.generationLabyrinthe.DiggedMaze;
 import modele.generationLabyrinthe.LabyrintheRectangle;
 import modele.gestionPartie.Case;
 import modele.gestionPartie.Direction;
+import modele.gestionPartie.Labyrinthe;
+import modele.gestionPartie.LabyrintheGenerique;
 import modele.gestionPartie.exceptions.MoveException;
 
 import java.util.Random;
@@ -33,11 +35,11 @@ public class DiggerBot {
         }
     }
 
-    public boolean isInBounds(int x, int y, LabyrintheRectangle lab){
-        return x>=0 && y>=0 && x<lab.getMaze()[0].length && y<lab.getMaze().length;
+    public boolean isInBounds(int x, int y, LabyrintheGenerique lab){
+        return x>=0 && y>=0 && x<lab.getWidth() && y<lab.getHeight();
     }
     public boolean canDigMore(){ return this.timeToLive>0;}
-    public void dig(LabyrintheRectangle lab) throws MoveException{
+    public void dig(LabyrintheGenerique lab) throws MoveException{
         if(canDigMore()){
             int x = localisation.getX();
             int y = localisation.getY();
