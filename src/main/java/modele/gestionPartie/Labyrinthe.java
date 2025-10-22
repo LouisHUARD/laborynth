@@ -95,16 +95,6 @@ public class Labyrinthe implements LabyrintheGenerique, LabyrintheRectangle {
         return this.maze;
     }
 
-    @Override
-    public int getPlayerX() {
-        return this.joueur.getX();
-    }
-
-    @Override
-    public int getPlayerY() {
-        return this.joueur.getY();
-    }
-
 
     public Difficulty getDifficulty() {
         return difficulty;

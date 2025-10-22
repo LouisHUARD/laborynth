@@ -14,8 +14,8 @@ public class FullAleaGenerator implements MazeGenerator{
     public void fillMazeStructure(LabyrintheGenerique labyrinthe) {
 
         boolean[][] maze=generateNewMaze(labyrinthe);
-        Case depart= new Case(labyrinthe.getEntranceX(),labyrinthe.getEntranceY());
-        Case arrivee = new Case(labyrinthe.getExitX(), labyrinthe.getExitY());
+        Case depart= new Case(labyrinthe.getEntrance().getX(),labyrinthe.getEntrance().getY());
+        Case arrivee = new Case(labyrinthe.getExit().getX(), labyrinthe.getExit().getY());
         ParcoursProfondeur dfs = new ParcoursProfondeur(labyrinthe);
         do{
             generateNewMaze(labyrinthe);
@@ -81,8 +81,8 @@ public class FullAleaGenerator implements MazeGenerator{
         int cols = labyrinthe.getWidth();
         boolean[][] newMaze=  new boolean[rows][cols];
         Case c;
-        Case depart= new Case(labyrinthe.getEntranceX(),labyrinthe.getEntranceY());
-        Case arrivee = new Case(labyrinthe.getExitX(), labyrinthe.getExitY());
+        Case depart= new Case(labyrinthe.getEntrance().getX(),labyrinthe.getEntrance().getY());
+        Case arrivee = new Case(labyrinthe.getExit().getX(), labyrinthe.getExit().getY());
 
         for(int x=0;x< rows;x++){
             for(int y=0;y<cols;y++){

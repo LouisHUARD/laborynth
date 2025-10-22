@@ -98,8 +98,8 @@ public class ParcoursLargeur {
         return neighbors;
     }
     public void computeBFS(){
-        Case depart=new Case(labyrinthe.getEntranceX(),labyrinthe.getEntranceY());
-        Case arrivee=new Case(labyrinthe.getExitX(),labyrinthe.getExitY());
+        Case depart=new Case(labyrinthe.getEntrance().getX(),labyrinthe.getEntrance().getY());
+        Case arrivee=new Case(labyrinthe.getExit().getX(),labyrinthe.getExit().getY());
         distances=new int[rows][cols];
 
         for(int i=0;i<rows;i++){

@@ -10,7 +10,7 @@ import java.util.Scanner;
 public class UseLabyrinthe {
     public static void main(String[] args){
         SimpleMazeFactory mazeFactory = new SimpleMazeFactory();
-        Labyrinthe lab= (Labyrinthe) mazeFactory.makeMaze(5,5,Difficulty.MEDIUM,new MazeGeneratorPathFirstWallsLast(), LabyrintheType.BASIQUE);
+        Labyrinthe lab= (Labyrinthe) mazeFactory.makeMaze(10,10,Difficulty.MEDIUM,new FullAleaGenerator(), LabyrintheType.BASIQUE);
         Scanner sc = new Scanner(System.in);
         ParcoursLargeur pl= new ParcoursLargeur(lab,lab.getEntrance());
         String dist="";
