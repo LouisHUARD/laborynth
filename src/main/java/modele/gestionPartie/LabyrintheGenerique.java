@@ -25,6 +25,8 @@ public interface LabyrintheGenerique {
      */
     public boolean isWall(int x, int y);
 
+    public boolean setWall(int x, int y);
+
     /**
      * Verifie si la case est la sortie
      * @param x Ligne de la case
@@ -60,6 +62,9 @@ public interface LabyrintheGenerique {
     public int getEntranceX();
     public int getEntranceY();
     public Difficulty getDifficulty();
+
+    public int getWidth();
+    public int getHeight();
 
     /**
      * Utilise pour le MVC : permet de notifier l'interface graphique

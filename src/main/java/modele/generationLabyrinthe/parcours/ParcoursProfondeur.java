@@ -3,6 +3,7 @@ package modele.generationLabyrinthe.parcours;
 import modele.generationLabyrinthe.LabyrintheRectangle;
 import modele.gestionPartie.Labyrinthe;
 import modele.gestionPartie.Case;
+import modele.gestionPartie.LabyrintheGenerique;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -19,7 +20,7 @@ public class ParcoursProfondeur {
     public ParcoursProfondeur(int width, int height){
         this.markedMap = new boolean[width][height];
     }
-    public ParcoursProfondeur(LabyrintheRectangle labyrinthe) {this(labyrinthe.getMaze().length,labyrinthe.getMaze()[0].length);}
+    public ParcoursProfondeur(LabyrintheGenerique labyrinthe) {this(labyrinthe.getWidth(),labyrinthe.getHeight());}
     /**
      * Marque la cellule pour la generation du labyrinthe
      * @param x Ligne de la cellule
@@ -51,7 +52,7 @@ public class ParcoursProfondeur {
      * @param laby Labyrinthe dans lequel on cherche le voisin
      * @return Un voisin valide de la case, c'est-à-dire une case qui est dans le tableau, qui est non marquee. On ne vÃ©rifie pas que la case n'est pas un mur pour ne pas ralentir l'algorithme
      */
-    public Case getCaseVoisine(Case targetCell, LabyrintheRectangle laby){
+    public Case getCaseVoisine(Case targetCell, LabyrintheGenerique laby){
         int oldX=targetCell.getX();
         int oldY=targetCell.getY();
 
@@ -82,7 +83,7 @@ public class ParcoursProfondeur {
 
 
     //Problème ? getCase voisine réutilise les voisins déjà vérifiés => Le chemin peut donc inclure des retours en arrière, mais peut être extrêment long
-    public List<Case> getOnePath(LabyrintheRectangle laby){
+    public List<Case> getOnePath(LabyrintheGenerique laby){
         Stack<Case> path=new Stack<>();
 
         List<Case> finalPath=new ArrayList<>();
