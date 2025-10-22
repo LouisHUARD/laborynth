@@ -13,7 +13,7 @@ public class GameMaster {
     private static final int L = 10;
 
     private SimpleMazeFactory smf;
-    private Joueur j;
+    private Joueur joueur;
     private static Labyrinthe actuel;
 
     private int etape;
@@ -21,17 +21,35 @@ public class GameMaster {
 
     private static boolean modeProgression;
 
+    /**
+     * génère un labyrinthe "Libre" en fonction des paramètres choisis
+     * @param l la largeur du labyrinthe
+     * @param h la hauteur du labyrinthe
+     * @param d la difficulté du labyrinthe
+     * @return le labyrinthe généré en fonction des paramètres
+     */
     public Labyrinthe lancePartieLibre(int l, int h, Difficulty d){
         return new Labyrinthe(l,h,d);
 //        return new Labyrinthe(h, l, new Case(0, 0), new Case(l, h), 1, d);
     }
 
+    /**
+     * Attribue la médaille si et seulement si le joueur à amélioré son score
+     * @param m la médaille à attribuer
+     */
     public void attributeMedal(Medal m){
-        if(this.j.getMedal(this.etape,this.defi).getLEVEL() < m.getLEVEL()){
-            this.j.setMedal(etape,defi,m);
+        if(joueur.getMedal(this.etape,this.defi).getLEVEL() < m.getLEVEL()){
+            joueur.setMedal(etape,defi,m);
         }
+        joueur.save();
     }
 
+    /**
+     * Lance un labyrinthe en fonction d'une progression précise
+     * @param numeroEtape le numéro de l'étape du joueur
+     * @param numeroDefi le numéro du défi du joueur
+     * @return le labyrinthe généré correspondant
+     */
     public Labyrinthe lancerLabyrintheProgression(int numeroEtape, int numeroDefi){
 
         //Augmentation progressive (et aléatoire) de la taille des labyrinthes en fonction de la progression du joueur
@@ -61,14 +79,30 @@ public class GameMaster {
     }
 
 
-
+    /**
+     * Permet s'il est possible de faire une étape selon les règles établies par le sujet
+     * @param numEtape
+     * @return un boolean, true si possible false sinon
+     */
     public boolean checkIfCanEtape(int numEtape){
-        return numEtape <= j.dispoEtape();
+        return numEtape <= joueur.dispoEtape();
     }
 
+    /**
+     * créé un nouveau joueur à partir d'un nom et l'attribue à la classe
+     * @param nom
+     */
+    public void createJoueur(String nom){
+        joueur = new Joueur(nom);
+    }
+
+    /**
+     * Permet de charger un joueur et de l'attribuer à la classe
+     * @param nom Le nom du joueur à charger
+     */
     public void loadJoueur(String nom){
         try {
-            this.j=Joueur.Load(nom);
+            this.joueur=Joueur.Load(nom);
         }catch (FileNotFoundException e) {
             System.err.println("Ce joueur n'existe pas");
         }catch (ClassNotFoundException e){
