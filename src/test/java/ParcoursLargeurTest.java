@@ -1,5 +1,3 @@
-/*package modele.generationLabyrinthe.algosValidation;
-
 import modele.generationLabyrinthe.LabyrintheNull;
 import modele.generationLabyrinthe.LabyrintheRectangle;
 import modele.generationLabyrinthe.parcours.ParcoursLargeur;
@@ -35,7 +33,7 @@ public class ParcoursLargeurTest {
      * 4 F F F F F
      *
      * Chemin le plus court entre (0,0) et (4,4) = longueur 8
-     *//*
+     */
     @BeforeEach
     void setUp() {
         maze = new boolean[][]{
@@ -105,4 +103,4 @@ public class ParcoursLargeurTest {
         assertTrue(neighbors22.contains(new Case(3, 2)));
         assertEquals(2, neighbors22.size());
     }
-}*/
+}

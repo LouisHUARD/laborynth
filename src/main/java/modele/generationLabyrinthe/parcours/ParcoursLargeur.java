@@ -112,10 +112,10 @@ public class ParcoursLargeur {
 
         int[] limits = new int[]{0};
 
-        if(isInBounds(c.getX(),c.getY()+1)&& !maze[c.getX()][c.getY()+1]&&distances[c.getX()][c.getY()+1]==-1){neighbors.add(new Case(c.getX(),c.getY()+1));}
-        if(isInBounds(c.getX()+1,c.getY())&& !maze[c.getX()+1][c.getY()]&&distances[c.getX()+1][c.getY()]==-1){neighbors.add(new Case(c.getX()+1,c.getY()));}
-        if(isInBounds(c.getX(),c.getY()-1)&& !maze[c.getX()][c.getY()-1]&&distances[c.getX()][c.getY()-1]==-1){neighbors.add(new Case(c.getX(),c.getY()-1));}
-        if(isInBounds(c.getX()-1,c.getY())&& !maze[c.getX()-1][c.getY()]&&distances[c.getX()-1][c.getY()]==-1){neighbors.add(new Case(c.getX()-1,c.getY()));}
+        if(isInBounds(c.getX(),c.getY()+1)&& !maze[c.getX()][c.getY()+1]){neighbors.add(new Case(c.getX(),c.getY()+1));}
+        if(isInBounds(c.getX()+1,c.getY())&& !maze[c.getX()+1][c.getY()]){neighbors.add(new Case(c.getX()+1,c.getY()));}
+        if(isInBounds(c.getX(),c.getY()-1)&& !maze[c.getX()][c.getY()-1]){neighbors.add(new Case(c.getX(),c.getY()-1));}
+        if(isInBounds(c.getX()-1,c.getY())&& !maze[c.getX()-1][c.getY()]){neighbors.add(new Case(c.getX()-1,c.getY()));}
 
 
         return neighbors;
