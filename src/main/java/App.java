@@ -16,14 +16,16 @@ public class App extends Application {
 
     @Override
     public void start(Stage primaryStage) {
-        SimpleMazeFactory mazeFactory = new SimpleMazeFactory();
-        Labyrinthe lab= (Labyrinthe) mazeFactory.makeMaze(5,5,Difficulty.MEDIUM,new MazeGeneratorPathFirstWallsLast(), LabyrintheType.BASIQUE);
-        MazeGeneratorPathFirstWallsLast mg=new MazeGeneratorPathFirstWallsLast();
-        mg.fillMazeStructure(lab);
-        VueLabyrintheBase vue = new VueLabyrintheBase(lab);
-        lab.addObserver(vue);
+//        SimpleMazeFactory mazeFactory = new SimpleMazeFactory();
+//        Labyrinthe lab= (Labyrinthe) mazeFactory.makeMaze(10,10,Difficulty.MEDIUM,new MazeGeneratorPathFirstWallsLast(), LabyrintheType.BASIQUE);
+//        MazeGeneratorPathFirstWallsLast mg=new MazeGeneratorPathFirstWallsLast();
+//        mg.fillMazeStructure(lab);
+//        VueLabyrintheBase vue = new VueLabyrintheBase(lab);
+//        lab.addObserver(vue);
 
-        primaryStage.setScene(vue);
+        GameMaster gameMaster = new GameMaster();
+        StageManager stageManager=StageManager.getInstance(primaryStage);
+
         primaryStage.show();
     }
 }

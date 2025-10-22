@@ -1,5 +1,7 @@
 package modele.gestionPartie;
 
+import modele.gestionJoueur.Medal;
+
 public interface LabyrintheGenerique {
 
     /**
@@ -15,7 +17,6 @@ public interface LabyrintheGenerique {
      */
     public boolean mazeOver();
 
-    //Récupération d'infos
 
     /**
      * Verifie si la case est un mur
@@ -44,24 +45,16 @@ public interface LabyrintheGenerique {
     public boolean isWithinMaze(int x, int y);
 
     /**
-     * Retourne la ligne du joueur
-     * @return Ligne du joueur
+     * Récupère la position du joueur sous la forme d'un couple de coordonnees (Case)
+     * @return Case du joueur
      */
-    public int getPlayerX();
+    public Case getPlayer();
 
-    /**
-     * Retourne la colonne du joueur
-     * @return Colonne du joueur
-     */
-    public int getPlayerY();
+    public Case getEntrance();
+    public Case getExit();
 
-    public void setExit(int x, int y);
-    public void setEntrance(int x, int y);
-    public int getExitX();
-    public int getExitY();
-    public int getEntranceX();
-    public int getEntranceY();
     public Difficulty getDifficulty();
+    public Medal getMedal();
 
     public int getWidth();
     public int getHeight();
