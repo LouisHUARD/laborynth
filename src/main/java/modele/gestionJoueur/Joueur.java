@@ -1,29 +1,28 @@
 package modele.gestionJoueur;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
-import java.io.Serializable;
+import java.io.*;
 import java.time.LocalDate;
 
 import modele.gestionPartie.Difficulty;
 
 public class Joueur implements Serializable{
     private final static String PATH = "./ressources";
-    private String nom;
+    private final String NOM;
     private LocalDate derniereConnection;
     private Progression progression;
 
     public Joueur(String nom, Progression progression) {
-        this.nom = nom;
+        this.NOM = nom;
         this.derniereConnection = LocalDate.now();
         this.progression = progression;
     }
 
+    public Joueur(String nom){
+        this(nom, new Progression());
+    }
+
     public String getName(){
-        return this.nom;
+        return this.NOM;
     }
 
     public LocalDate getDernierConnexion(){
@@ -40,6 +39,17 @@ public class Joueur implements Serializable{
                 medal[i] = etape.getMedal(i);
             }
             return medal;
+    }
+
+    public Etape getEtape(int i){
+        return this.progression.getEtape(i);
+    }
+
+    public Medal getMedal(int etape, int defi){
+        return this.progression.getEtape(etape).getMedal(defi);
+    }
+    public void setMedal(int etape, int defi, Medal m){
+        this.progression.getEtape(etape).setMedal(m,defi);
     }
 
 
@@ -91,11 +101,11 @@ public class Joueur implements Serializable{
      *
      * @throws Exception S'il est impossible de charger ce fichier
      */
-    public static Joueur Load() throws Exception{
+    public static Joueur Load(String nom) throws FileNotFoundException,IOException,ClassNotFoundException {
 
         try(ObjectInputStream ois
         = new ObjectInputStream(
-            new FileInputStream(new File(PATH)))) {
+            new FileInputStream(new File(PATH, nom)))) {
 
                 Joueur j = (Joueur)ois.readObject();
 
@@ -103,8 +113,6 @@ public class Joueur implements Serializable{
 
                 return j;
 
-        } catch(Exception e) {
-            throw new Exception(e.getMessage(), e);
         }
     }
 

@@ -15,5 +15,8 @@ public class Etape implements Serializable{
     public Medal getMedal(int i){
         return resulats[i];
     }
+    public void setMedal(Medal m, int i){
+        this.resulats[i]=m;
+    }
 
 }
