@@ -41,8 +41,8 @@ public class Labyrinthe implements LabyrintheGenerique, LabyrintheRectangle {
         this.observers = observers;
         this.medal=Medal.GOLD;
         this.pathTaken = new LinkedList<>();
-        ParcoursLargeur pl =  new ParcoursLargeur(this,DEPART);
-        this.bestSteps = pl.getDistance(ARRIVEE);
+//        ParcoursLargeur pl =  new ParcoursLargeur(this,DEPART);
+//        this.bestSteps = pl.getDistance(ARRIVEE);
         //this.oneBestPath = pl.getPathFromStart(ARRIVEE);
     }
 
@@ -67,8 +67,8 @@ public class Labyrinthe implements LabyrintheGenerique, LabyrintheRectangle {
         this.observers=new ArrayList<>();
         this.medal=Medal.GOLD;
         this.pathTaken = new LinkedList<>();
-        ParcoursLargeur pl =  new ParcoursLargeur(this,DEPART);
-        this.oneBestPath = pl.getPathFromStart(ARRIVEE);
+//        ParcoursLargeur pl =  new ParcoursLargeur(this,DEPART);
+//        this.oneBestPath = pl.getPathFromStart(ARRIVEE);
     }
 
 
@@ -83,33 +83,13 @@ public class Labyrinthe implements LabyrintheGenerique, LabyrintheRectangle {
     }
 
 
+    public void figureOutBestSteps(){
+        ParcoursLargeur pl =  new ParcoursLargeur(this,DEPART);
+        this.oneBestPath=pl.getPathFromStart(this.getExit());
+        this.bestSteps=this.oneBestPath.size();
+    }
 
 
-//    public Labyrinthe(int lengthX,int lengthY, Case depart, Case arrivee, int type, Difficulty diff){
-//        switch(type){
-//            case 1 : this.generation=new FullAleaLabyrinthe(lengthX,lengthY,depart,arrivee,diff.getProbabilityWall());
-//        }
-//        this.maze = new boolean[this.generation.getResult().length+2][this.generation.getResult()[0].length+2];
-//        for(int x=1; x<maze.length-1; x++){
-//            for(int y=1; y<maze[0].length-1;y++){
-//                this.maze[x][y]=this.generation.getResult()[x-1][y-1];
-//            }
-//        }
-//        for(int x=0; x<this.maze.length;x++){
-//            this.maze[x][0]=true;
-//            this.maze[x][this.maze.length-1]=true;
-//        }
-//        for(int y=0; y<this.maze.length;y++){
-//            this.maze[0][y]=true;
-//            this.maze[this.maze[0].length-1][y]=true;
-//        }
-//        this.DEPART=depart;
-//        this.joueur=depart;
-//        this.ARRIVEE=arrivee;
-//        this.observers= new ArrayList<>();
-//        this.bestSteps=generation.getBestSteps();
-//
-//    }
 
     public boolean[][] getMaze() {
         return this.maze;
@@ -233,9 +213,6 @@ public class Labyrinthe implements LabyrintheGenerique, LabyrintheRectangle {
     public boolean isWithinMaze(int x, int y){
         return x>=0 && x<maze.length && y>=0  && y<maze[0].length;
     }
-    public boolean isWithinMaze(int[] coords){
-        return this.isWithinMaze(coords[0],coords[1]);
-    }
 
     @Override
     public boolean mazeOver() {
@@ -274,9 +251,9 @@ public class Labyrinthe implements LabyrintheGenerique, LabyrintheRectangle {
         return this.DEPART.getY();
     }
 
-    public int[] getEntranceCoords(){
-        return this.DEPART.getCoords();
-    }
+
+    public Case getExit(){return this.ARRIVEE;}
+    public Case getEntrance(){return this.DEPART;}
     public int[] getExitCoords(){
         return this.ARRIVEE.getCoords();
     }
