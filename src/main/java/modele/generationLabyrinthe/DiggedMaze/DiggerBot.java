@@ -13,6 +13,7 @@ public class DiggerBot {
     private Direction direction;
     private int timeToLive;
     private Case localisation;
+
     public DiggerBot(double turnRight, double turnLeft, Direction direction, int timeToLive) {
         if(turnRight+turnLeft>1 || turnLeft+turnRight<0){
             throw new IllegalArgumentException();
@@ -73,5 +74,8 @@ public class DiggerBot {
             throw new MoveException();
         }
 
+    }
+    public int[] getLoc(){
+        return new int[]{localisation.getX(),localisation.getY()};
     }
 }
