@@ -11,7 +11,6 @@ import modele.gestionJoueur.Joueur;
 public class VueMenuChargerProfil {
     private Scene scene;
     private ListView<Joueur> listJoueur;
-    // private StageManager stageManager;
 
     public VueMenuChargerProfil() {
         VBox conteneur = creerVueMenuProfil();

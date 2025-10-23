@@ -2,6 +2,7 @@ package modele.gestionPartie;
 
 import modele.gestionJoueur.Medal;
 import vue.VueLabyrinthe;
+import vue.VueLabyrintheGenerique;
 
 import java.util.Observer;
 
@@ -73,8 +74,8 @@ public interface LabyrintheGenerique {
     /**
      * Utilise pour le MVC : permet de notifier l'interface graphique
      */
-    boolean addObserver(VueLabyrinthe o);
-    boolean removeObserver(VueLabyrinthe o);
-    void notifyObserversMove();
+    boolean addObserver(VueLabyrintheGenerique o);
+    boolean removeObserver(VueLabyrintheGenerique o);
+    void notifyObserversMove(int x,int y);
     void notifyObserversWin();
 }

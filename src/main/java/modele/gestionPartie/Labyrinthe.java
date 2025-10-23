@@ -94,6 +94,7 @@ public class Labyrinthe implements LabyrintheGenerique, LabyrintheRectangle {
     public boolean[][] getMaze() {
         return this.maze;
     }
+
     public void flushMaze(boolean value){
         for(boolean[] row : maze){
             Arrays.fill(row,value);
@@ -136,9 +137,6 @@ public class Labyrinthe implements LabyrintheGenerique, LabyrintheRectangle {
         return res;
     }
 
-    public void move(Case c){
-        this.joueur.setCoords(c.getX(),c.getY());
-    }
     //Louis
 
     /**
@@ -154,7 +152,7 @@ public class Labyrinthe implements LabyrintheGenerique, LabyrintheRectangle {
             Case target = new Case(x,y);
             if(this.medal.equals(Medal.GOLD)&&pathTaken.contains(target)){this.medal=Medal.BRONZE;}
             this.pathTaken.add(new Case(x,y));
-            this.notifyObserversMove();
+            this.notifyObserversMove(x, y);
             if(mazeOver()){
                 this.notifyObserversWin();
             }
@@ -236,7 +234,6 @@ public class Labyrinthe implements LabyrintheGenerique, LabyrintheRectangle {
     public boolean isExit(int x, int y){
         return x==this.ARRIVEE.getX() && y==this.ARRIVEE.getY();
     }
-    public boolean isExit(Case c){return this.isExit(c.getX(),c.getY());}
     /**
      *
      * @param x Ligne de la cellule
@@ -257,15 +254,11 @@ public class Labyrinthe implements LabyrintheGenerique, LabyrintheRectangle {
         }
     }
 
-    public boolean isWall(Case c){return this.isWall(c.getX(),c.getY());}
 
     @Override
     public Case getExit(){return this.ARRIVEE;}
     @Override
     public Case getEntrance(){return this.DEPART;}
-    public int[] getExitCoords(){
-        return this.ARRIVEE.getCoords();
-    }
     @Override
     public Medal getMedal(){
         if(this.medal.equals(Medal.GOLD)) {
@@ -286,10 +279,9 @@ public class Labyrinthe implements LabyrintheGenerique, LabyrintheRectangle {
         this.maze = maze;
     }
 
-    @Override
-    public void notifyObserversMove() {
+    public void notifyObserversMove(int x, int y) {
         for(VueLabyrintheGenerique v : observers){
-            v.updateMove(this);
+            v.updateMove(x,y,this);
         }
     }
     public void notifyObserversWin() {

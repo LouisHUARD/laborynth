@@ -1,6 +1,7 @@
 package vue;
 
 import controleur.ControlleurLabyrinthe;
+import game.GameController;
 import javafx.animation.FadeTransition;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -24,10 +25,13 @@ public abstract class VueLabyrinthe implements VueLabyrintheGenerique{
     protected GridPane mazeGrid;
     protected StackPane mazeStack;
 
-    public VueLabyrinthe(LabyrintheGenerique modele){
+    protected GameController gameController;
+
+    public VueLabyrinthe(LabyrintheGenerique modele,GameController gameControlleur){
+        modele.addObserver(this);
         //Partie controleur
         this.controlleur=new ControlleurLabyrinthe(modele);
-
+        this.gameController=gameControlleur;
         //Partie visuelle
 
         //Parent
@@ -117,7 +121,7 @@ public abstract class VueLabyrinthe implements VueLabyrintheGenerique{
         this.mazeGrid.setAlignment(Pos.CENTER);
     }
 
-    public VBox generateVictoryScene(LabyrintheGenerique modele){
+    public VBox generateVictoryScene(LabyrintheGenerique modele, GameController gameController){
         VBox victoryLayer=new VBox();
 
         victoryLayer.setAlignment(Pos.CENTER);
@@ -134,10 +138,11 @@ public abstract class VueLabyrinthe implements VueLabyrintheGenerique{
         stepsDescr.setTextFill(Color.WHITE);
         victoryLabel.setStyle("-fx-font-size : 40px; -fx-text-alignment: center;");
         Button backButton=new Button("Retour");
+        backButton.setOnAction(e->gameController.view().goBack());
         backButton.setTextFill(Color.WHITE);
         backButton.setStyle("-fx-font-size: 20px; -fx-font-weight: bold; -fx-background-color: linear-gradient(to bottom, #00A2ED, #106ebe);");
         backButton.setOnAction((e)->{
-
+            gameController.view().goBack();
         });
         victoryLayer.getChildren().addAll(victoryLabel,stepsDescr,backButton);
         FadeTransition fadeIn = new FadeTransition(Duration.seconds(0.5), victoryLayer);
@@ -149,13 +154,13 @@ public abstract class VueLabyrinthe implements VueLabyrintheGenerique{
     public abstract VBox makeMazeLayer(LabyrintheGenerique modele);
 //    public abstract void redrawPlayer(int x, int y);
     @Override
-    public abstract void updateMove(LabyrintheGenerique modele);
+    public abstract void updateMove(int x, int y,LabyrintheGenerique modele);
 
     @Override
     public void updateWin(LabyrintheGenerique modele) {
         this.joueur.setFill(Color.YELLOW);
         this.mazeScene.setOnKeyPressed(null);
-        this.mazeStack.getChildren().add(this.generateVictoryScene(modele));
+        this.mazeStack.getChildren().add(this.generateVictoryScene(modele,gameController));
     }
 }
 

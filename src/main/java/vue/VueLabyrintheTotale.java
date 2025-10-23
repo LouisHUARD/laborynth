@@ -1,5 +1,6 @@
 package vue;
 import controleur.ControlleurLabyrinthe;
+import game.GameController;
 import javafx.animation.FadeTransition;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -16,28 +17,18 @@ import modele.gestionPartie.LabyrintheGenerique;
 
 public class VueLabyrintheTotale extends VueLabyrinthe {
 
-
-    protected ControlleurLabyrinthe controlleur;
-
-    private Rectangle[][] maze;
-    private Rectangle joueur;
-
-    private GridPane mazeGrid;
     private GridPane buttons;
     private Label affichagePas;
-
-    private StackPane mazeStack;
-
     private int steps;
 
-    public VueLabyrintheTotale(LabyrintheGenerique modele) {
-        super(modele);
+    public VueLabyrintheTotale(LabyrintheGenerique modele, GameController gameController) {
+        super(modele,gameController);
     }
 
 
     @Override
-    public void updateMove(LabyrintheGenerique modele) { //A chaque mouvement
-        this.redrawPlayer(modele.getPlayer().getX(),modele.getPlayer().getY());
+    public void updateMove(int x, int y,LabyrintheGenerique modele) { //A chaque mouvement
+        this.redrawPlayer(x,y);
     }
 
     public Scene getMazeScene() {
@@ -47,13 +38,13 @@ public class VueLabyrintheTotale extends VueLabyrinthe {
 
     public void makeMoveButtons(){
         GridPane buttons=new GridPane();
-        Button up=new Button("U");
+        Button up=new Button("Z");
         up.setOnAction((e)->controlleur.movedUp());
-        Button left=new Button("L");
+        Button left=new Button("Q");
         left.setOnAction((e)->controlleur.movedLeft());
-        Button down=new Button("D");
+        Button down=new Button("S");
         down.setOnAction((e)->controlleur.movedDown());
-        Button right=new Button("R");
+        Button right=new Button("D");
         right.setOnAction((e)->controlleur.movedRight());
         //Grid
         buttons.add(up,1,0,1,1);
@@ -82,7 +73,7 @@ public class VueLabyrintheTotale extends VueLabyrinthe {
         HBox mazeContainer=new HBox();
         mazeContainer.setAlignment(Pos.CENTER);
         this.drawMaze(modele,10);
-        mazeContainer.getChildren().add(this.mazeGrid);
+        mazeContainer.getChildren().add(super.mazeGrid);
         mazeGrid.setStyle("""
             -fx-background-color: #dcdcdc;
             -fx-border-color: #888;

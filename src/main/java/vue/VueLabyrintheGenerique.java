@@ -5,7 +5,7 @@ import modele.gestionPartie.LabyrintheGenerique;
 
 public interface VueLabyrintheGenerique {
     void updateWin(LabyrintheGenerique modele);
-    void updateMove(LabyrintheGenerique modele);
+    void updateMove(int x, int y,LabyrintheGenerique modele);
 
     Scene getMazeScene();
 }

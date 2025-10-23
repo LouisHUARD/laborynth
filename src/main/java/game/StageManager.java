@@ -1,8 +1,10 @@
+package game;
+
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import modele.gestionPartie.Labyrinthe;
+import vue.MenuPrincipal;
 import vue.VueLabyrintheTotale;
-import vue.menuPrincipal;
 
 public class StageManager {
     private static StageManager stageManager;
@@ -13,8 +15,6 @@ public class StageManager {
 
     private StageManager(Stage primaryStage) {
         this.primaryStage=primaryStage;
-        this.currentScene=new menuPrincipal().getScene();
-        this.primaryStage.setScene(this.currentScene);
     }
 
     public void changeScene(Scene scene){
@@ -22,11 +22,15 @@ public class StageManager {
         this.currentScene=scene;
         this.primaryStage.setScene(currentScene);
     }
-
-
-    public Scene createSceneForLabyrinthe(Labyrinthe labyrinthe) {
-        return new VueLabyrintheTotale(labyrinthe).getMazeScene();
+    public void goBack(){
+        if(this.formerScene!=null){
+            this.changeScene(this.formerScene);
+        }else{
+            this.primaryStage.close();
+        }
     }
+
+
 
     public Scene getCurrentScene() {
         return currentScene;
@@ -38,6 +42,12 @@ public class StageManager {
     public static StageManager getInstance(Stage primaryStage) {
         if(stageManager==null){
             stageManager=new StageManager(primaryStage);
+        }
+        return stageManager;
+    }
+    public static StageManager getInstance() {
+        if(stageManager==null){
+            throw new IllegalStateException("StageManager non initialise");
         }
         return stageManager;
     }

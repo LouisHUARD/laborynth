@@ -1,5 +1,6 @@
 package vue;
 
+import game.GameController;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.layout.GridPane;
@@ -22,8 +23,8 @@ public class VueLabyrinthePartielle extends VueLabyrinthe{
 
     private GridPane miniMapGrid;
 
-    public VueLabyrinthePartielle(LabyrintheGenerique modele) {
-        super(modele);
+    public VueLabyrinthePartielle(LabyrintheGenerique modele, GameController gameController) {
+        super(modele, gameController);
     }
 
     @Override
@@ -140,7 +141,7 @@ public class VueLabyrinthePartielle extends VueLabyrinthe{
 
 
 
-    public void updateMove(LabyrintheGenerique modele) {
-        updateMiniMap(modele.getPlayer().getX(),modele.getPlayer().getY(),modele);
+    public void updateMove(int x, int y,LabyrintheGenerique modele) {
+        updateMiniMap(x,y,modele);
     }
 }

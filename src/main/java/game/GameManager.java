@@ -1,25 +1,38 @@
+package game;
+
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.Random;
 
+import modele.generationLabyrinthe.Generators.MazeGenerator;
+import modele.generationLabyrinthe.LabyrintheType;
 import modele.generationLabyrinthe.SimpleMazeFactory;
 import modele.gestionPartie.*;
 import modele.gestionJoueur.*;
 
 
-public class GameMaster {
+public class GameManager {
+
+    private static GameManager gameManager;
 
     private static final int H = 10;
     private static final int L = 10;
 
-    private SimpleMazeFactory smf;
+    private final SimpleMazeFactory SMF=new SimpleMazeFactory();
     private Joueur joueur;
-    private static Labyrinthe actuel;
+    private static LabyrintheGenerique actuel;
 
     private int etape;
     private int defi;
 
     private static boolean modeProgression;
+
+    public Joueur getJoueurActif() {
+        return joueur;
+    }
+    public LabyrintheGenerique getMazeActif() {
+        return actuel;
+    }
 
     /**
      * génère un labyrinthe "Libre" en fonction des paramètres choisis
@@ -28,8 +41,8 @@ public class GameMaster {
      * @param d la difficulté du labyrinthe
      * @return le labyrinthe généré en fonction des paramètres
      */
-    public Labyrinthe lancePartieLibre(int l, int h, Difficulty d){
-        return new Labyrinthe(l,h,d);
+    public LabyrintheGenerique lancePartieLibre(int l, int h, Difficulty d, MazeGenerator generator){
+        return SMF.makeMaze(h,l,d,generator, LabyrintheType.BASIQUE);
 //        return new Labyrinthe(h, l, new Case(0, 0), new Case(l, h), 1, d);
     }
 
@@ -50,7 +63,7 @@ public class GameMaster {
      * @param numeroDefi le numéro du défi du joueur
      * @return le labyrinthe généré correspondant
      */
-    public Labyrinthe lancerLabyrintheProgression(int numeroEtape, int numeroDefi){
+    public LabyrintheGenerique lancerLabyrintheProgression(int numeroEtape, int numeroDefi, MazeGenerator generator){
 
         //Augmentation progressive (et aléatoire) de la taille des labyrinthes en fonction de la progression du joueur
         Random randomNumbers = new Random();
@@ -74,7 +87,7 @@ public class GameMaster {
         this.defi=numeroDefi;
         this.etape=numeroEtape;
 //        return new Labyrinthe(h, l, new Case(0, 0), new Case(l, h), 1, d);
-        return new Labyrinthe(h,l,d);
+        return SMF.makeMaze(h,l,d,generator, LabyrintheType.BASIQUE);
 
     }
 
@@ -112,5 +125,27 @@ public class GameMaster {
         }
     }
 
+    public void setDefi(int defi) {
+        this.defi = defi;
+    }
+
+    public int getDefi() {
+        return defi;
+    }
+
+    public void setEtape(int etape) {
+        this.etape = etape;
+    }
+
+    public int getEtape() {
+        return etape;
+    }
+
+    public static GameManager getInstance(){
+        if(gameManager==null){
+            gameManager=new GameManager();
+        }
+        return gameManager;
+    }
 
 }
