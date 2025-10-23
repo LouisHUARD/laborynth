@@ -1,7 +1,7 @@
 package modele.generationLabyrinthe;
 
+import modele.generationLabyrinthe.Generators.MazeGenerator;
 import modele.gestionPartie.Difficulty;
-import modele.gestionPartie.Labyrinthe;
 import modele.gestionPartie.LabyrintheGenerique;
 
 public abstract class MazeFactory {

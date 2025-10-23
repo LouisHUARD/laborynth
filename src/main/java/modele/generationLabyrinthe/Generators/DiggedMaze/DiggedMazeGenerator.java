@@ -1,7 +1,6 @@
-package modele.generationLabyrinthe.DiggedMaze;
+package modele.generationLabyrinthe.Generators.DiggedMaze;
 
-import modele.generationLabyrinthe.LabyrintheRectangle;
-import modele.generationLabyrinthe.MazeGenerator;
+import modele.generationLabyrinthe.Generators.MazeGenerator;
 import modele.gestionPartie.*;
 import modele.gestionPartie.exceptions.MoveException;
 

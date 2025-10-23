@@ -1,5 +1,6 @@
 package modele.generationLabyrinthe;
 
+import modele.generationLabyrinthe.Generators.FullAleaGenerator;
 import modele.generationLabyrinthe.parcours.ParcoursLargeur;
 import modele.gestionPartie.Direction;
 import modele.gestionPartie.Difficulty;
@@ -10,7 +11,7 @@ import java.util.Scanner;
 public class UseLabyrinthe {
     public static void main(String[] args){
         SimpleMazeFactory mazeFactory = new SimpleMazeFactory();
-        Labyrinthe lab= (Labyrinthe) mazeFactory.makeMaze(10,10,Difficulty.MEDIUM,new FullAleaGenerator(), LabyrintheType.BASIQUE);
+        Labyrinthe lab= (Labyrinthe) mazeFactory.makeMaze(20,10,Difficulty.MEDIUM,new FullAleaGenerator(), LabyrintheType.BASIQUE);
         Scanner sc = new Scanner(System.in);
         ParcoursLargeur pl= new ParcoursLargeur(lab,lab.getEntrance());
         String dist="";

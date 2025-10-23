@@ -34,7 +34,7 @@ public class ParcoursProfondeur {
     }
 
     /**
-     * VÃ©rifie si la cellule est marquÃ©e
+     * VÃ©rifie si la cellule est marquÃ©-+e
      * @param x Ligne de la cellule
      * @param y Colonne de la cellule
      * @return True si marquee

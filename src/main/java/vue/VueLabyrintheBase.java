@@ -31,7 +31,7 @@ public class VueLabyrintheBase implements VueLabyrinthe {
 
     private int steps;
 
-    public VueLabyrintheBase(Labyrinthe modele){
+    public VueLabyrintheBase(LabyrintheGenerique modele){
         //Partie controleur
         this.controlleur=new ControlleurLabyrinthe(modele);
 

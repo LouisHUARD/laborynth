@@ -117,7 +117,7 @@ public class ParcoursLargeur {
     }
 
     /**
-     * Applique l'algorithme de parcours
+     * Applique l'algorithme de parcours en largeur, en partant du
      */
     public void computeBFS(){
         Case depart=new Case(labyrinthe.getEntrance().getX(),labyrinthe.getEntrance().getY());

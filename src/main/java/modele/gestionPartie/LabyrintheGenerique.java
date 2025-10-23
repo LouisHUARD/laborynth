@@ -1,6 +1,9 @@
 package modele.gestionPartie;
 
 import modele.gestionJoueur.Medal;
+import vue.VueLabyrinthe;
+
+import java.util.Observer;
 
 public interface LabyrintheGenerique {
 
@@ -28,6 +31,11 @@ public interface LabyrintheGenerique {
 
     public boolean setWall(int x, int y);
 
+    /**
+     * Réinitialise la structure du labyrinthe, affectant toutes ses cases à une valeur de booléen donnée.
+     * @param value la valeur du booleen à affecter à toute case
+     */
+    public void flushMaze(boolean value);
     /**
      * Verifie si la case est la sortie
      * @param x Ligne de la case
@@ -62,6 +70,8 @@ public interface LabyrintheGenerique {
     /**
      * Utilise pour le MVC : permet de notifier l'interface graphique
      */
+    boolean addObserver(VueLabyrinthe o);
+    boolean removeObserver(VueLabyrinthe o);
     void notifyObserversMove();
     void notifyObserversWin();
 }
