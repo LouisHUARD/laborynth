@@ -22,54 +22,7 @@ public class FullAleaGenerator implements MazeGenerator {
         }while(!dfs.getOnePath(labyrinthe).contains(arrivee));
 
     }
-    /*public FullAlea(int lengthX, int lengthY, Case depart, Case arrivee, double p){
 
-        this.lengthX=lengthX;
-        this.lengthY=lengthY;
-
-        initialize();
-        int vp;
-        do{
-            this.resultGen= fillMazeStructure(lengthX,lengthY,depart,arrivee,p);
-            vp= ValidationLabyrinthe.ValidationPropagation(this);
-            System.out.println("Génération échouée");
-        }while(vp==0);
-        setBestSteps(vp);
-    }
-
-    /**
-     *
-     * @param lengthX
-     * @param lengthY
-     * @param depart
-     * @param arrivee
-     * @param p
-     * @return
-     *//*
-    @Override
-    public boolean[][] generateMaze(int lengthX,int lengthY, Case depart, Case arrivee, double p) {
-        Random rd = new Random();
-
-        boolean[][] gen =  new boolean[lengthX+2][lengthY+2];
-        Case c;
-        for(int x=0;x< resultGen.length;x++){
-            for(int y=0;y<resultGen[0].length;y++){
-                c = new Case(x,y);
-                if(depart.equals(c)||arrivee.equals(c)){gen[x][y]=false;}
-                else gen[x][y]= rd.nextFloat() < p;
-            }
-        }
-
-        return gen;
-    }
-
-    @Override
-    public void initialize(){
-            this.resultGen= new boolean[lengthX][lengthY];
-            for(boolean[] lig: resultGen){
-                for(boolean col : lig){col=false;}
-            }
-    }*/
     private void generateNewMaze(LabyrintheGenerique labyrinthe) {
         Random rd = new Random();
         int rows = labyrinthe.getHeight();
@@ -91,8 +44,8 @@ public class FullAleaGenerator implements MazeGenerator {
     }
 
     private void setMaze(LabyrintheGenerique labyrinthe,boolean[][] maze) {
-        for(int x=0;x< labyrinthe.getWidth();x++){
-            for(int y=0;y< labyrinthe.getHeight();y++){
+        for(int x=0;x< labyrinthe.getHeight();x++){
+            for(int y=0;y< labyrinthe.getWidth();y++){
                 if(maze[x][y]){labyrinthe.setWall(x,y);}
             }
         }

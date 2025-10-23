@@ -6,6 +6,7 @@ import modele.gestionPartie.Difficulty;
 import modele.gestionPartie.Direction;
 import modele.gestionPartie.LabyrintheGenerique;
 import vue.VueLabyrinthe;
+import vue.VueLabyrintheGenerique;
 
 public class LabyrintheNull implements LabyrintheGenerique {
 
@@ -80,12 +81,17 @@ public class LabyrintheNull implements LabyrintheGenerique {
     }
 
     @Override
-    public boolean addObserver(VueLabyrinthe o) {
+    public int getSteps() {
+        return 0;
+    }
+
+    @Override
+    public boolean addObserver(VueLabyrintheGenerique o) {
         return false;
     }
 
     @Override
-    public boolean removeObserver(VueLabyrinthe o) {
+    public boolean removeObserver(VueLabyrintheGenerique o) {
         return false;
     }
 

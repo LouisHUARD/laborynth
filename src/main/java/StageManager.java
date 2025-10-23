@@ -1,8 +1,8 @@
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import modele.gestionPartie.Labyrinthe;
+import vue.MenuPrincipal;
 import vue.VueLabyrintheTotale;
-import vue.menuPrincipal;
 
 public class StageManager {
     private static StageManager stageManager;
@@ -13,7 +13,7 @@ public class StageManager {
 
     private StageManager(Stage primaryStage) {
         this.primaryStage=primaryStage;
-        this.currentScene=new menuPrincipal().getScene();
+        this.currentScene=new MenuPrincipal().getScene();
         this.primaryStage.setScene(this.currentScene);
     }
 

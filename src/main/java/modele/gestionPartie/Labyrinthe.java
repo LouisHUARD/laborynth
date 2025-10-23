@@ -6,11 +6,12 @@ import modele.generationLabyrinthe.LabyrintheRectangle;
 import modele.generationLabyrinthe.parcours.ParcoursLargeur;
 import modele.gestionJoueur.Medal;
 import modele.gestionPartie.exceptions.MoveException;
+import vue.VueLabyrinthe;
 import vue.VueLabyrintheGenerique;
 
 import java.util.*;
 
-public class Labyrinthe implements LabyrintheGenerique, LabyrintheRectangle {
+public class Labyrinthe implements LabyrintheGenerique {
     private boolean[][] maze;
 
 //    private GenLabyrinthe generation;
@@ -48,19 +49,19 @@ public class Labyrinthe implements LabyrintheGenerique, LabyrintheRectangle {
 
     /**
      * Constructeur basique qui fournit un labyrinthe sans murs
-     * @param width Largeur du labyrinthe
-     * @param height Longueur du labyrinthe
+     * @param height Hauteur du labyrinthe, soit le nombre de lignes.
+     * @param width Largeur du labyrinthe, soit le nombre de colonnes.
      * @param xEnt Ligne de l'entrée
      * @param yEnt Colonne de l'entrée
      * @param xExi Ligne de la sortie
      * @param yExi Colonne de la sortie
      * @param difficulty Difficulté du labyrinthe
      */
-    public Labyrinthe(int width, int height, int xEnt, int yEnt, int xExi, int yExi, Difficulty difficulty){
-        this.maze=new boolean[width][height];//Par défaut tout est à false
+    public Labyrinthe(int height, int width, int xEnt, int yEnt, int xExi, int yExi, Difficulty difficulty){
+        this.maze=new boolean[height][width];//Par défaut tout est à false
 
         this.DEPART=new Case(xEnt,yEnt);
-        this.ARRIVEE=new Case(xEnt,yEnt);
+        this.ARRIVEE=new Case(xExi,yExi);
         this.joueur=new Case(xEnt,yEnt);
         this.difficulty=difficulty;
 
@@ -73,13 +74,16 @@ public class Labyrinthe implements LabyrintheGenerique, LabyrintheRectangle {
 
 
     /**
-     * Fournit une instance de labyrinthe avec un labyrinthe
-     * @param width Largeur du labyrinthe
-     * @param height Longueur du labyrinthe
+     * Fournit une instance de labyrinthe avec un labyrinthe.
+     * @param height Hauteur du labyrinthe, soit le nombre de lignes.
+     * @param width Largeur du labyrinthe, soit le nombre de colonnes.
      * @param difficulty Difficulté du labyrinthe
      */
-    public Labyrinthe(int width, int height, Difficulty difficulty){
-        this(new boolean[width][height],new Case(0,0),new Case(width-1,height-1),new Case(0,0),difficulty,new ArrayList<VueLabyrintheGenerique>());
+    public Labyrinthe(int height, int width, Difficulty difficulty){
+        this(new boolean[height][width],new Case(0,0),new Case(height-1,width-1),new Case(0,0),difficulty,new ArrayList<VueLabyrintheGenerique>());
+    }
+    public Labyrinthe(int height, int width, Case depart,Difficulty difficulty){
+        this(height, width,depart.getX(),depart.getY(),Case.pickOtherRandomCase(depart,height,width).getX(),Case.pickOtherRandomCase(depart,height,width).getY(),difficulty);
     }
 
 
@@ -94,6 +98,7 @@ public class Labyrinthe implements LabyrintheGenerique, LabyrintheRectangle {
     public boolean[][] getMaze() {
         return this.maze;
     }
+    @Override
     public void flushMaze(boolean value){
         for(boolean[] row : maze){
             Arrays.fill(row,value);
@@ -230,9 +235,6 @@ public class Labyrinthe implements LabyrintheGenerique, LabyrintheRectangle {
     public boolean mazeOver() {
         return (this.getPlayer().getX()==this.ARRIVEE.getX()&&(this.getPlayer().getY()==this.ARRIVEE.getY()));
     }
-
-
-
     public boolean isExit(int x, int y){
         return x==this.ARRIVEE.getX() && y==this.ARRIVEE.getY();
     }
@@ -266,14 +268,29 @@ public class Labyrinthe implements LabyrintheGenerique, LabyrintheRectangle {
     public int[] getExitCoords(){
         return this.ARRIVEE.getCoords();
     }
-    @Override
-    public Medal getMedal(){
-        if(this.medal.equals(Medal.GOLD)) {
-            ParcoursLargeur bfs = new ParcoursLargeur(this, DEPART);
-            if (this.pathTaken.size() > bfs.getPathFromStart(ARRIVEE).size()) {
-                this.medal = Medal.SILVER;
+
+    public void attributeMedal(){
+        if(mazeOver()){
+            if(this.medal.equals(Medal.GOLD)) {
+                ParcoursLargeur bfs = new ParcoursLargeur(this, DEPART);
+                if (this.pathTaken.size() > bfs.getPathFromStart(ARRIVEE).size()) {
+                    this.medal = Medal.SILVER;
+                }
+
+                Queue<Case> tracesLeft= new LinkedList<>(this.pathTaken);
+                Case pickCase=tracesLeft.poll();
+                Queue<Case> controlStepBack= new LinkedList<>();
+
+                while(!tracesLeft.isEmpty()&&!controlStepBack.contains(pickCase)){
+                    controlStepBack.add(pickCase);
+                    pickCase=tracesLeft.poll();
+                }
+                if(!tracesLeft.isEmpty()){this.medal=Medal.BRONZE;}
+
             }
         }
+    }
+    public Medal getMedal(){
         return this.medal;
     }
 

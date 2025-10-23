@@ -1,6 +1,7 @@
 package modele.gestionPartie;
 
 import java.util.Objects;
+import java.util.Random;
 
 public class Case {
     private int x,y;
@@ -34,6 +35,14 @@ public class Case {
         Case other=(Case)o;
 
         return other.getX()==this.x && other.getY()==y;
+    }
+    public static Case pickOtherRandomCase(Case c, int height, int width){
+        Random rand = new Random();
+        Case arrivee= new Case(rand.nextInt(height),rand.nextInt(width));
+        while(arrivee.equals(c)){
+            arrivee.setCoords(rand.nextInt(height),rand.nextInt(width));
+        }
+        return arrivee;
     }
 
 //    @Override
