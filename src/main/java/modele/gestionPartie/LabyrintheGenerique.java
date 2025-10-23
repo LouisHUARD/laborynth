@@ -59,6 +59,9 @@ public interface LabyrintheGenerique {
     public int getWidth();
     public int getHeight();
 
+    public void flushMaze();
+    public int getSteps();
+
     /**
      * Utilise pour le MVC : permet de notifier l'interface graphique
      */

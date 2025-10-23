@@ -1,11 +1,8 @@
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import modele.gestionPartie.Labyrinthe;
-import vue.VueLabyrintheBase;
+import vue.VueLabyrintheTotale;
 import vue.menuPrincipal;
-
-import java.util.HashMap;
-import java.util.Map;
 
 public class StageManager {
     private static StageManager stageManager;
@@ -28,7 +25,7 @@ public class StageManager {
 
 
     public Scene createSceneForLabyrinthe(Labyrinthe labyrinthe) {
-        return new VueLabyrintheBase(labyrinthe).getMazeScene();
+        return new VueLabyrintheTotale(labyrinthe).getMazeScene();
     }
 
     public Scene getCurrentScene() {

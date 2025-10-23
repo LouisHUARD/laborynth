@@ -6,7 +6,7 @@ import modele.generationLabyrinthe.LabyrintheRectangle;
 import modele.generationLabyrinthe.parcours.ParcoursLargeur;
 import modele.gestionJoueur.Medal;
 import modele.gestionPartie.exceptions.MoveException;
-import vue.VueLabyrinthe;
+import vue.VueLabyrintheGenerique;
 
 import java.util.*;
 
@@ -17,7 +17,7 @@ public class Labyrinthe implements LabyrintheGenerique, LabyrintheRectangle {
     private final Case DEPART, ARRIVEE;
     private Case joueur;
     private Difficulty difficulty;
-    private ArrayList<VueLabyrinthe> observers;
+    private ArrayList<VueLabyrintheGenerique> observers;
 
     private ArrayList<Case> oneBestPath;
     private Queue<Case> pathTaken;
@@ -32,7 +32,7 @@ public class Labyrinthe implements LabyrintheGenerique, LabyrintheRectangle {
      * @param difficulty Difficulte du labyrinthe
      * @param observers Liste des vues abonnées au labyrinthe
      */
-    public Labyrinthe(boolean[][] maze, Case DEPART, Case ARRIVEE, Case joueur, Difficulty difficulty, ArrayList<VueLabyrinthe> observers) {
+    public Labyrinthe(boolean[][] maze, Case DEPART, Case ARRIVEE, Case joueur, Difficulty difficulty, ArrayList<VueLabyrintheGenerique> observers) {
         this.maze = maze;
         this.DEPART = DEPART;
         this.ARRIVEE = ARRIVEE;
@@ -79,7 +79,7 @@ public class Labyrinthe implements LabyrintheGenerique, LabyrintheRectangle {
      * @param difficulty Difficulté du labyrinthe
      */
     public Labyrinthe(int width, int height, Difficulty difficulty){
-        this(new boolean[width][height],new Case(0,0),new Case(width-1,height-1),new Case(0,0),difficulty,new ArrayList<VueLabyrinthe>());
+        this(new boolean[width][height],new Case(0,0),new Case(width-1,height-1),new Case(0,0),difficulty,new ArrayList<VueLabyrintheGenerique>());
     }
 
 
@@ -284,20 +284,30 @@ public class Labyrinthe implements LabyrintheGenerique, LabyrintheRectangle {
 
     @Override
     public void notifyObserversMove() {
-        for(VueLabyrinthe v : observers){
-            v.update(this.joueur.getX(),this.joueur.getY());
+        for(VueLabyrintheGenerique v : observers){
+            v.updateMove(this);
         }
     }
     public void notifyObserversWin() {
-        for(VueLabyrinthe v : observers){
-            v.update();
+        for(VueLabyrintheGenerique v : observers){
+            v.updateWin(this);
         }
     }
-    public boolean addObserver(VueLabyrinthe v){
+
+    public boolean addObserver(VueLabyrintheGenerique v){
         return this.observers.add(v);
     }
-    public boolean removeObserver(VueLabyrinthe v){
+    public boolean removeObserver(VueLabyrintheGenerique v){
         return this.observers.remove(v);
+    }
+
+    public void flushMaze(){
+        this.maze=null;
+    }
+
+    @Override
+    public int getSteps() {
+        return this.pathTaken.size();
     }
 
 }
