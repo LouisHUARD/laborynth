@@ -20,18 +20,23 @@ public class ParcoursProfondeurTest {
     private Case arrivee;
 
     /**
-     * Labyrinthe de test 5x5 :
+     * Labyrinthes de test 5x5 :
+     * Premier labyrinthe, la sortie est accessible
      * F = false (chemin libre)
      * T = true (mur)
-     *
      *   0 1 2 3 4
      * 0 F F F T F
      * 1 F T T T T
      * 2 F F F T F
      * 3 F T F F F
      * 4 F F F F F
-     *
-     * Chemin le plus court entre (0,0) et (4,4) = longueur 8
+     * Deuxième labyrinthe, sortie inaccessible donc non valide
+     *    0 1 2 3 4
+     *  0 F T F F F
+     *  1 F T T F T
+     *  2 F T F F T
+     *  3 F T F T T
+     *  4 F T F F F
      */
     @BeforeEach
     void setUp() {
@@ -55,7 +60,7 @@ public class ParcoursProfondeurTest {
     }
 
     @Test
-    @DisplayName("Vérifie le calcul correct des distances")
+    @DisplayName("Vérifie le marquage correct des cases")
     void testMarkCell() {
         ParcoursProfondeur dfs = new ParcoursProfondeur(lab);
         List<Case> onePath = dfs.getOnePath(lab);
@@ -68,7 +73,7 @@ public class ParcoursProfondeurTest {
 
 
     @Test
-    @DisplayName("Vérifie la reconstruction correcte du chemin")
+    @DisplayName("Vérifie l'existence d'un chemin")
     void testGetOnePath() {
         ParcoursProfondeur dfs = new ParcoursProfondeur(lab);
         List<Case> path = dfs.getOnePath(lab);

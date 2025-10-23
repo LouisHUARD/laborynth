@@ -94,6 +94,9 @@ public class FullAleaGenerator implements MazeGenerator{
 
         return newMaze;
     }
+    private void setMaze(LabyrintheGenerique labyrinthe,boolean[][] maze) {
+
+    }
 
 
 }

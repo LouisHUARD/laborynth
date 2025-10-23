@@ -13,6 +13,10 @@ import java.util.Queue;
 import java.util.stream.Collectors;
 
 public class ParcoursLargeur {
+    /**
+     * Permet de connaître à quelle distance telle case est par rapport à l'entrée.
+     * L'entrée est marquée à 0, les cases inaccessibles et les murs à -1.
+     */
     int[][] distances;
     LabyrintheGenerique labyrinthe;
     boolean[][] maze;
@@ -27,35 +31,43 @@ public class ParcoursLargeur {
         computeBFS();
     }
 
-    public void setDistanceValue(Case c, int value){
-        if (!isInBounds(c.getX(),c.getY())) throw new IndexOutOfBoundsException(c.toString());
-        this.distances[c.getX()][c.getY()]=value;
-    }
-    public void setNeighborsValue(int x, int y, int value){
-
-        int newValue = distances[x][y]+1;
-        ArrayList<Case> neigh=getNeighbors(new Case(x,y));
-        for(Case v : neigh){
-            if(distances[v.getX()][v.getY()]>newValue||distances[v.getX()][v.getY()]==-1){
-                distances[v.getX()][v.getY()]=newValue;
-            }
-        }
-    }
-
-
+    /**
+     *
+     * @return un int[][] des distances de chaque cellule
+     */
     public int [][] getDistances() {
         return distances;
     }
+
+    /**
+     *
+     * @param i Ligne de la cellule
+     * @param j Colonne de la Cellule
+     * @return la distance en nombre de pas du chemin départ → Case(i, j).
+     */
     public int getDistance(int i, int j) {
         return distances[i][j];
     }
     public int getDistance(Case c){return getDistance(c.getX(), c.getY());}
+
+    /**
+     *
+     * @param c la case testée
+     * @return True si la case est accessible depuis le départ.
+     */
     public boolean isCaseReachable(Case c){
         return getDistance(c)!=-1;
     }
     public boolean isInBounds(int x, int y){
         return x>=0 && y>=0 && x<rows && y<cols;
     }
+
+    /**
+     *
+     * @param arrivee la case d'arrivée du chemin à trouver
+     * @return une ArrayList du plus court chemin départ → arrivée, une exception UnreachablePlaceException en cas de case non accessible.
+     *
+     */
     public ArrayList<Case> getPathFromStart(Case arrivee){
         if(!isCaseReachable(arrivee)){
             throw new UnreachablePlaceException("No path can exist to reach this case.");
@@ -84,6 +96,12 @@ public class ParcoursLargeur {
 
         return result;
     }
+
+    /**
+     *
+     * @param c la case dont nous cherchons ses voisins.
+     * @return une liste de Case correspondant aux cases accessibles directement par la Case c.
+     */
     public ArrayList<Case> getNeighbors(Case c){
         ArrayList<Case> neighbors=new ArrayList<>();
 
@@ -97,6 +115,10 @@ public class ParcoursLargeur {
 
         return neighbors;
     }
+
+    /**
+     * Applique l'algorithme de parcours
+     */
     public void computeBFS(){
         Case depart=new Case(labyrinthe.getEntrance().getX(),labyrinthe.getEntrance().getY());
         Case arrivee=new Case(labyrinthe.getExit().getX(),labyrinthe.getExit().getY());

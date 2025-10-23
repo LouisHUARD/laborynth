@@ -1,3 +1,4 @@
+import modele.generationLabyrinthe.exceptions.UnreachablePlaceException;
 import modele.generationLabyrinthe.parcours.ParcoursLargeur;
 import modele.gestionPartie.Case;
 import modele.gestionPartie.Difficulty;
@@ -75,7 +76,7 @@ public class ParcoursLargeurTest {
     }
 
     @Test
-    @DisplayName("Vérifie la reconstruction correcte du chemin")
+    @DisplayName("Vérifie la construction correcte du chemin")
     void testGetPathFromStart() {
         ParcoursLargeur bfs = new ParcoursLargeur(lab, depart);
         ArrayList<Case> path = bfs.getPathFromStart(arrivee);
@@ -84,6 +85,7 @@ public class ParcoursLargeurTest {
         assertEquals(depart, path.get(0), "Le chemin doit commencer par la case de départ");
         assertEquals(arrivee, path.get(path.size() - 1), "Le chemin doit se terminer à la case d'arrivée");
         assertEquals(9, path.size(), "Le chemin doit avoir 9 cases (8 mouvements)");
+        assertThrows(UnreachablePlaceException.class,() ->bfs.getPathFromStart(new Case(0,4)));
     }
 
     @Test
