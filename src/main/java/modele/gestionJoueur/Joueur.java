@@ -34,11 +34,7 @@ public class Joueur implements Serializable{
      * @return un tableaux des trois médailles de l'étape
      */
     public Medal[] getMedalEtape(Etape etape){
-            Medal[] medal = new Medal[3];
-            for(int i = 0; i <3; i++){
-                medal[i] = etape.getMedal(i);
-            }
-            return medal;
+         return etape.getResulats();
     }
 
     public Etape getEtape(int i){

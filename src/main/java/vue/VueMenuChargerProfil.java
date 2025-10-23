@@ -2,35 +2,33 @@ package vue;
 
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.layout.*;
-import javafx.scene.paint.Color;
-import javafx.scene.shape.Rectangle;
 import modele.gestionJoueur.Joueur;
-import modele.gestionPartie.Labyrinthe;
 
-public class Menu {
+
+public class VueMenuChargerProfil {
     private Scene scene;
-    private ListView<Joueur> lists;
+    private ListView<Joueur> listJoueur;
     // private StageManager stageManager;
 
-    public Menu() {
-        VBox conteneur = vueMenu();
+    public VueMenuChargerProfil() {
+        VBox conteneur = creerVueMenuProfil();
         this.scene = new Scene(conteneur, 400, 400);
     }
-    public VBox vueMenu() {
-        VBox contentment = new VBox(20);
+
+    public VBox creerVueMenuProfil() {
+        VBox container = new VBox(20);
         HBox name = new HBox(10);
-        HBox list = new HBox(10);
+        HBox boxListJoueur = new HBox(10);
         Label label = new Label("NOM");
         name.setAlignment(Pos.CENTER_LEFT);
-        lists = new ListView<>();
-        contentment.getChildren().addAll(name, list);
+        listJoueur = new ListView<>();
+        container.getChildren().addAll(name, boxListJoueur);
         name.getChildren().add(label);
-        list.getChildren().add(lists);
-        return contentment;
+        boxListJoueur.getChildren().add(listJoueur);
+        return container;
     }
 
     public Scene getScene() {
