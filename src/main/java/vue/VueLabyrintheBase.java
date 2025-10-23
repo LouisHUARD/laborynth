@@ -1,8 +1,6 @@
 package vue;
 import controleur.ControlleurLabyrinthe;
 import javafx.animation.FadeTransition;
-import javafx.event.ActionEvent;
-import javafx.event.EventType;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -14,8 +12,6 @@ import javafx.scene.shape.Rectangle;
 import javafx.util.Duration;
 import modele.gestionPartie.Labyrinthe;
 import modele.gestionPartie.LabyrintheGenerique;
-
-import java.awt.event.KeyEvent;
 
 
 public class VueLabyrintheBase implements VueLabyrinthe {
