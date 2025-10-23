@@ -1,4 +1,4 @@
-package modele.generationLabyrinthe.DiggedMaze;
+package modele.generationLabyrinthe.Generators.DiggedMaze;
 
 import modele.generationLabyrinthe.LabyrintheRectangle;
 import modele.gestionPartie.Case;

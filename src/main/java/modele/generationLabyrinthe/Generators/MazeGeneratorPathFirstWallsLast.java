@@ -1,9 +1,7 @@
-package modele.generationLabyrinthe;
+package modele.generationLabyrinthe.Generators;
 
-import modele.gestionPartie.Difficulty;
 import modele.generationLabyrinthe.exceptions.TooFewCellsLeftException;
 import modele.generationLabyrinthe.parcours.ParcoursProfondeur;
-import modele.gestionPartie.Labyrinthe;
 import modele.gestionPartie.Case;
 import modele.gestionPartie.LabyrintheGenerique;
 

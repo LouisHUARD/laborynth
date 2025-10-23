@@ -1,6 +1,5 @@
-package modele.generationLabyrinthe;
+package modele.generationLabyrinthe.Generators;
 
-import modele.gestionPartie.Labyrinthe;
 import modele.gestionPartie.LabyrintheGenerique;
 
 public interface MazeGenerator {

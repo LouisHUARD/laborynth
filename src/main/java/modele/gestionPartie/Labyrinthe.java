@@ -94,7 +94,11 @@ public class Labyrinthe implements LabyrintheGenerique, LabyrintheRectangle {
     public boolean[][] getMaze() {
         return this.maze;
     }
-
+    public void flushMaze(boolean value){
+        for(boolean[] row : maze){
+            Arrays.fill(row,value);
+        }
+    }
 
     public Difficulty getDifficulty() {
         return difficulty;
