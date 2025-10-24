@@ -40,7 +40,17 @@ public class VueSelectionEtape {
             scroll.setContent(buttons);
             buttons.setSpacing(10);
             buttons.setAlignment(Pos.CENTER);
-            container.getChildren().add(scroll);
+
+            HBox quitButtonBox=new HBox();
+            quitButtonBox.setAlignment(Pos.CENTER_RIGHT);
+            Button quitButton=new Button("Quitter");
+            quitButton.setOnAction(e->{
+                StageManager.getInstance().changeScene(new MenuPrincipal().getScene());
+            });
+            quitButtonBox.getChildren().add(quitButton);
+
+            container.getChildren().addAll(scroll,quitButtonBox);
+
             return container;
         }
 

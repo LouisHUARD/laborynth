@@ -91,17 +91,17 @@ public class VueSelectionDefi {
                 Button diffButton=new Button(d.name());
                 int nDefi=cpt;
                 diffButton.setOnAction(e->{
-                    int etape=GameManager.getInstance().getDefi();
+                    int etape=GameManager.getInstance().getEtape();
 
                     GameManager.getInstance().setDefi(nDefi);
 
 
                     MazeGenerator generator;
                     switch (etape){
-                        case 1:
+                        case 0:
                             generator=new FullAleaGenerator();
                             break;
-                        case 2:
+                        case 1:
                             generator=new MazeGeneratorPathFirstWallsLast();
                             break;
                         default:
@@ -115,6 +115,7 @@ public class VueSelectionDefi {
                     if(GameManager.getInstance().getEtape()<2){
                         System.out.println("Défi "+(nDefi+1));
                         System.out.println("Etape: "+(GameManager.getInstance().getEtape()+1));
+                        System.out.println("Difficulté : "+lab.getDifficulty().name());
                         StageManager.getInstance().changeScene(new VueLabyrintheTotale(lab).getMazeScene());
                     }else {
                         StageManager.getInstance().changeScene(new VueLabyrinthePartielle(lab).getMazeScene());

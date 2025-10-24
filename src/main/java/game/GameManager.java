@@ -81,8 +81,8 @@ public class GameManager {
                 l=20;
                 break;
             default:
-                h=20;
-                l=20;
+                h=10;
+                l=10;
                 break;
         }
 
@@ -94,7 +94,7 @@ public class GameManager {
         };*/
 
         //Choix normal de la difficulté en fonction de l'étape réussie
-        Difficulty d = switch(numeroEtape) {
+        Difficulty d = switch(numeroDefi) {
             case 0 -> Difficulty.EASY;
             case 1 -> Difficulty.MEDIUM;
             default -> Difficulty.HARD;

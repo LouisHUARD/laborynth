@@ -22,10 +22,8 @@ public class App extends Application {
 
         StageManager.setStage(primaryStage);
 
-        Joueur j=new Joueur("toto");
+        Joueur j=new Joueur("test");
         j.save();
-
-        GameManager.getInstance().loadJoueur("toto");
 
         StageManager.getInstance().changeScene(new MenuPrincipal().getScene());
 

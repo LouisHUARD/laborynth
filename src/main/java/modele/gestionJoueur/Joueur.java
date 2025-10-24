@@ -67,9 +67,10 @@ public class Joueur implements Serializable{
      */
     public int dispoEtape(){
         int nb = 1;
-        for(Etape e : this.progression){
+        for(int cpt=0; cpt<this.progression.length()-1;cpt++){
+            Etape etape = this.progression.getEtape(cpt);
             for(int i = 0; i < 3; i++ ){
-                if(e.getMedal(i)!=null){
+                if(etape.getMedal(i)!=null){
                     nb++;
                     break;
                 }
