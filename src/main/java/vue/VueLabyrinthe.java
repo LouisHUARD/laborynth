@@ -163,8 +163,8 @@ public abstract class VueLabyrinthe implements VueLabyrintheGenerique{
         backButton.setOnAction(e->{
             if(GameManager.getInstance().isModeProgression()){
                 GameManager.getInstance().getJoueurActif().setMedal(GameManager.getInstance().getEtape(), GameManager.getInstance().getDefi(), modele.getMedal());
+                GameManager.getInstance().getJoueurActif().save();
                 StageManager.getInstance().changeScene(new VueSelectionDefi().getScene());
-                System.out.println(GameManager.getInstance().getJoueurActif().getMedalEtape(GameManager.getInstance().getEtape()));
             }else {
                 StageManager.getInstance().changeScene(new MenuLibre().getScene());
             }
