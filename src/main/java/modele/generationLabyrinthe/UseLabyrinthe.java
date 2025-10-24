@@ -11,7 +11,7 @@ import java.util.Scanner;
 public class UseLabyrinthe {
     public static void main(String[] args){
         SimpleMazeFactory mazeFactory = new SimpleMazeFactory();
-        Labyrinthe lab= (Labyrinthe) mazeFactory.makeMaze(20,10,Difficulty.MEDIUM,new FullAleaGenerator(), LabyrintheType.BASIQUE);
+        Labyrinthe lab= (Labyrinthe) mazeFactory.makeMaze(10,20,Difficulty.MEDIUM,new FullAleaGenerator(), LabyrintheType.BASIQUE);
         Scanner sc = new Scanner(System.in);
         ParcoursLargeur pl= new ParcoursLargeur(lab,lab.getEntrance());
         String dist="";
@@ -49,6 +49,7 @@ public class UseLabyrinthe {
         }
         sc.close();
         System.out.println(step+" pas pour arriver");
+        lab.attributeMedal();
         System.out.println("Médaille : "+lab.getMedal().name()+"obtenue");
     }
 }

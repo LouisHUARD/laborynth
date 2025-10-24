@@ -26,8 +26,8 @@ public class ParcoursLargeur {
     public ParcoursLargeur(LabyrintheGenerique lab, Case depart) {
         this.labyrinthe = lab;
         maze=getMaze();
-        rows=lab.getWidth();
-        cols=lab.getHeight();
+        rows=lab.getHeight();
+        cols=lab.getWidth();
         computeBFS();
     }
 
@@ -105,13 +105,10 @@ public class ParcoursLargeur {
     public ArrayList<Case> getNeighbors(Case c){
         ArrayList<Case> neighbors=new ArrayList<>();
 
-        int[] limits = new int[]{0};
-
         if(isInBounds(c.getX(),c.getY()+1)&& !getMaze()[c.getX()][c.getY()+1]){neighbors.add(new Case(c.getX(),c.getY()+1));}
         if(isInBounds(c.getX()+1,c.getY())&& !getMaze()[c.getX()+1][c.getY()]){neighbors.add(new Case(c.getX()+1,c.getY()));}
         if(isInBounds(c.getX(),c.getY()-1)&& !getMaze()[c.getX()][c.getY()-1]){neighbors.add(new Case(c.getX(),c.getY()-1));}
         if(isInBounds(c.getX()-1,c.getY())&& !getMaze()[c.getX()-1][c.getY()]){neighbors.add(new Case(c.getX()-1,c.getY()));}
-
 
         return neighbors;
     }
@@ -151,6 +148,7 @@ public class ParcoursLargeur {
             }
         }
     }
+
     public boolean[][] getMaze(){
         boolean[][] maze=new boolean[rows][cols];
         for(int i=0;i<rows;i++){

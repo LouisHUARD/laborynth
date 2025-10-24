@@ -28,8 +28,8 @@ public class MazeGeneratorPathFirstWallsLast implements MazeGenerator {
     }
 
     public void fillWithWalls(LabyrintheGenerique lab, List<Case> path)throws TooFewCellsLeftException {
-        int width=lab.getWidth();
         int height=lab.getHeight();
+        int width=lab.getWidth();
 
         double wallPercentage=lab.getDifficulty().getProbabilityWall();
 
@@ -43,8 +43,8 @@ public class MazeGeneratorPathFirstWallsLast implements MazeGenerator {
 
         int wallsPlaced=0;
         List<Case> cells=new ArrayList<>();
-        for(int x=0;x<width;x++){
-            for(int y=0;y<height;y++){
+        for(int x=0;x<height;x++){
+            for(int y=0;y<width;y++){
                 cells.add(new Case(x,y));
             }
         }

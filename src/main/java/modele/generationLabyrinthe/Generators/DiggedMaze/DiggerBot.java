@@ -36,7 +36,7 @@ public class DiggerBot {
     }
 
     public boolean isInBounds(int x, int y, LabyrintheGenerique lab){
-        return x>=0 && y>=0 && x<lab.getWidth() && y<lab.getHeight();
+        return x>=0 && y>=0 && x<lab.getHeight() && y<lab.getWidth();
     }
     public boolean canDigMore(){ return this.timeToLive>0;}
     public void dig(LabyrintheGenerique lab) throws MoveException{

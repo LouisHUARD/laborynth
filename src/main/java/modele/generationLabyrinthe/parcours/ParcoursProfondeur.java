@@ -17,10 +17,10 @@ public class ParcoursProfondeur {
     private final boolean[][] markedMap;
 
 
-    public ParcoursProfondeur(int width, int height){
-        this.markedMap = new boolean[width][height];
+    public ParcoursProfondeur(int height,int width){
+        this.markedMap = new boolean[height][width];
     }
-    public ParcoursProfondeur(LabyrintheGenerique labyrinthe) {this(labyrinthe.getWidth(),labyrinthe.getHeight());}
+    public ParcoursProfondeur(LabyrintheGenerique labyrinthe) {this(labyrinthe.getHeight(),labyrinthe.getWidth());}
     /**
      * Marque la cellule pour la generation du labyrinthe
      * @param x Ligne de la cellule

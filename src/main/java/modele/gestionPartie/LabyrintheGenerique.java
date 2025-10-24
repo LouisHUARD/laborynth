@@ -68,7 +68,6 @@ public interface LabyrintheGenerique {
     public int getWidth();
     public int getHeight();
 
-    public void flushMaze();
     public int getSteps();
 
     /**
