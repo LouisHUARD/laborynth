@@ -2,7 +2,6 @@ package modele.gestionPartie;
 
 //import modele.generationLabyrinthe.algoGene.FullAleaLabyrinthe;
 //import modele.generationLabyrinthe.algoGene.GenLabyrinthe;
-import modele.generationLabyrinthe.LabyrintheRectangle;
 import modele.generationLabyrinthe.parcours.ParcoursLargeur;
 import modele.gestionJoueur.Medal;
 import modele.gestionPartie.exceptions.MoveException;

@@ -3,7 +3,6 @@ package modele.generationLabyrinthe.parcours;
 import modele.generationLabyrinthe.exceptions.UnreachablePlaceException;
 import modele.gestionPartie.Case;
 import modele.gestionPartie.Labyrinthe;
-import modele.generationLabyrinthe.LabyrintheRectangle;
 import modele.gestionPartie.LabyrintheGenerique;
 
 import java.util.ArrayList;
