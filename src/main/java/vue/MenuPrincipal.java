@@ -17,6 +17,7 @@ import java.util.Objects;
 
 
 public class MenuPrincipal {
+    public Scene getScene;
     private Scene scene;
 
     public MenuPrincipal() {
@@ -66,6 +67,9 @@ public class MenuPrincipal {
             StageManager.getInstance().changeScene(new VueMenuChargerProfil().getScene());
         });
         Button btnCreer = new Button("Créer Profil");
+        btnCreer.setOnAction(e -> {
+            StageManager.getInstance().changeScene(new VueCreationJoueur().getScene());
+        });
 
         container.setAlignment(Pos.CENTER);
         container.getChildren().addAll(titre,btnLibre,btnProgression,labelProfil,btnCharge,btnCreer);

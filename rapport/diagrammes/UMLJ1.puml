@@ -102,9 +102,6 @@ package "Modèle" as P1 #AED6F1|85C1E9 {
             makeMaze(height : int, width : int, difficulty : Difficulty, generator : MazeGenerator, LabyrintheType : LabyrintheType ) : LabyrintheGenerique
             makeMaze(  height : int, width : int, depart : Case,  difficulty : Difficulty, generator : MazeGenerator, LabyrintheType : LabyrintheType ) : LabyrintheGenerique
         }
-        class "UseLabyrinthe" as UL {
-            + {static} main(args: String[]) : void
-        }
     }
     package "gestionJoueur" as P1-2 #PeachPuff|MistyRose{
         class "Etape" as E {
@@ -277,34 +274,34 @@ class "App" as A {
     + start( primaryStage : Stage) : void
 }
 
+
 VLT -up-|> VL
 VLP -up-|> VL
 VL .up.|> VLG
 
+L -up-|> LG
+LN -up-|> LG
 
-L .up. LG
-LN .up LG
-SMF -- MF
+SMF -up-|> MF
+
 FAG .up.|> MG
-MGPFWL .up MG
-C <-UP L
-D <-UP L
-M <-UP- L
+MGPFWL .up.|> MG
 
-E - M
-J --> P
-P --> E
-'PL --> LG
-'FAG --> C
-'FAG ..> PP
-'FAG --> LG
+L "1" *-- "*" C
+L "1" o-- "1" D
+L "1" o-- "0..1" M
 
+E "1" o-- "3" M
+J "1" *-- "1" P
+P "1" *-- "0..*" E
+
+L "1" o-- "0..*" VLG
+VL "1" o-- "1" CL
+CL "1" o-- "1" LG
 
 P1 -right[#red]-> P2
 P2 <.up[#blue]. P1
 P2 -DOWN-> P3
 P3 -UP-> P1
-
-
 
 @enduml
