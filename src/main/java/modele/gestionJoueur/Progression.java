@@ -15,7 +15,7 @@ public class Progression implements Serializable, Iterable<Etape>{
     }
 
     public Progression(){
-        this(2);
+        this(3);
     }
 
     public Etape getEtape(int i){

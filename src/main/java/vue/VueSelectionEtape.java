@@ -21,6 +21,7 @@ public class VueSelectionEtape {
         public VBox creerVueMenuSelectionLaby(Joueur joueur) {
             VBox container = new VBox(15);
             HBox buttons = new HBox(10);
+            System.out.println(joueur.dispoEtape()+" haha");
             for ( int i = 0; i < joueur.dispoEtape(); i++){
                 Button btnEtape = new Button("Etape " + (i+1));
 
@@ -32,7 +33,7 @@ public class VueSelectionEtape {
 
                 buttons.getChildren().add(btnEtape);
             }
-            Button futureEtape=new Button("Etape "+joueur.dispoEtape());
+            Button futureEtape=new Button("Etape "+(joueur.dispoEtape()+1));
             futureEtape.setDisable(true);
             buttons.getChildren().add(futureEtape);
             ScrollPane scroll = new ScrollPane();

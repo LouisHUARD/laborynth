@@ -13,6 +13,8 @@ import javafx.scene.layout.*;
 import javafx.animation.*;
 import javafx.util.Duration;
 
+import java.util.Objects;
+
 
 public class MenuPrincipal {
     private Scene scene;

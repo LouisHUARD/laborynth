@@ -1,6 +1,7 @@
 package vue;
 
 import controleur.MazeController;
+import game.GameManager;
 import game.StageManager;
 import javafx.animation.FadeTransition;
 import javafx.geometry.Insets;
@@ -45,8 +46,11 @@ public abstract class VueLabyrinthe implements VueLabyrintheGenerique{
         quitButtonBox.setAlignment(Pos.CENTER_RIGHT);
         Button quitButton=new Button("Quitter");
         quitButton.setOnAction(e->{
-            StageManager.getInstance().goBack();
-        });
+            if(GameManager.getInstance().isModeProgression()){
+                StageManager.getInstance().changeScene(new VueSelectionDefi().getScene());
+            }else {
+                StageManager.getInstance().changeScene(new MenuLibre().getScene());
+            }        });
         quitButtonBox.getChildren().add(quitButton);
         mazeLayer.getChildren().addAll(quitButtonBox);
 
@@ -145,13 +149,7 @@ public abstract class VueLabyrinthe implements VueLabyrintheGenerique{
         Label stepsDescr=new Label("Vous avez réussi en "+modele.getSteps()+" pas");
         stepsDescr.setTextFill(Color.WHITE);
         victoryLabel.setStyle("-fx-font-size : 40px; -fx-text-alignment: center;");
-        Button backButton=new Button("Retour");
-        backButton.setOnAction(e->StageManager.getInstance().goBack());
-        backButton.setTextFill(Color.WHITE);
-        backButton.setStyle("-fx-font-size: 20px; -fx-font-weight: bold; -fx-background-color: linear-gradient(to bottom, #00A2ED, #106ebe);");
-        backButton.setOnAction((e)->{
-            StageManager.getInstance().goBack();
-        });
+        Button backButton = getBackButton(modele);
         victoryLayer.getChildren().addAll(victoryLabel,stepsDescr,backButton);
         FadeTransition fadeIn = new FadeTransition(Duration.seconds(0.5), victoryLayer);
         fadeIn.setFromValue(0);
@@ -159,6 +157,23 @@ public abstract class VueLabyrinthe implements VueLabyrintheGenerique{
         fadeIn.play();
         return victoryLayer;
     }
+
+    private Button getBackButton(LabyrintheGenerique modele) {
+        Button backButton=new Button("Retour");
+        backButton.setOnAction(e->{
+            if(GameManager.getInstance().isModeProgression()){
+                GameManager.getInstance().getJoueurActif().setMedal(GameManager.getInstance().getEtape(), GameManager.getInstance().getDefi(), modele.getMedal());
+                StageManager.getInstance().changeScene(new VueSelectionDefi().getScene());
+                System.out.println(GameManager.getInstance().getJoueurActif().getMedalEtape(GameManager.getInstance().getEtape()));
+            }else {
+                StageManager.getInstance().changeScene(new MenuLibre().getScene());
+            }
+        });
+        backButton.setTextFill(Color.WHITE);
+        backButton.setStyle("-fx-font-size: 20px; -fx-font-weight: bold; -fx-background-color: linear-gradient(to bottom, #00A2ED, #106ebe);");
+        return backButton;
+    }
+
     public abstract VBox makeMazeLayer(LabyrintheGenerique modele);
 //    public abstract void redrawPlayer(int x, int y);
     @Override

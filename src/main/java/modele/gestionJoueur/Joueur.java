@@ -10,6 +10,9 @@ public class Joueur implements Serializable{
     private LocalDate derniereConnection;
     private Progression progression;
 
+    private static final long serialVersionUID = 1L;
+
+
     public Joueur(String nom,String password, Progression progression) {
         this.NOM = nom;
         this.password = password;
@@ -40,6 +43,12 @@ public class Joueur implements Serializable{
          return etape.getResulats();
     }
 
+    public Medal[] getMedalEtape(int etapeNumber){
+        return getMedalEtape(this.getEtape(etapeNumber));
+    }
+
+
+
     public Etape getEtape(int i){
         return this.progression.getEtape(i);
     }
@@ -57,7 +66,7 @@ public class Joueur implements Serializable{
      * Une étape est considérée comme valide lorsqu'au moins un des trois labyrinthe possède une médaille non nulle.
      */
     public int dispoEtape(){
-        int nb = 0;
+        int nb = 1;
         for(Etape e : this.progression){
             for(int i = 0; i < 3; i++ ){
                 if(e.getMedal(i)!=null){

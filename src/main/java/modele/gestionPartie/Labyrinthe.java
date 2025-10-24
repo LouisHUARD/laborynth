@@ -156,6 +156,7 @@ public class Labyrinthe implements LabyrintheGenerique {
             this.pathTaken.add(new Case(x,y));
             this.notifyObserversMove(x, y);
             if(mazeOver()){
+                this.attributeMedal();
                 this.notifyObserversWin();
             }
             return true;

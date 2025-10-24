@@ -31,6 +31,10 @@ public class StageManager {
     public Scene getCurrentScene() {
         return currentScene;
     }
+    public Scene getFormerScene() {
+        return formerScene;
+    }
+
     public Stage getPrimaryStage() {
         return primaryStage;
     }

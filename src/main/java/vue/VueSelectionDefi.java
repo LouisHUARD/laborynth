@@ -12,6 +12,7 @@ import javafx.scene.layout.*;
 import modele.generationLabyrinthe.Generators.FullAleaGenerator;
 import modele.generationLabyrinthe.Generators.MazeGenerator;
 import modele.generationLabyrinthe.Generators.MazeGeneratorPathFirstWallsLast;
+import modele.gestionJoueur.Medal;
 import modele.gestionPartie.Difficulty;
 import modele.gestionPartie.LabyrintheGenerique;
 
@@ -25,11 +26,11 @@ public class VueSelectionDefi {
         // private game.StageManager stageManager;
 
         public VueSelectionDefi() {
-            HBox conteneur = creerVueSelectionDefi();
+            VBox conteneur = creerVueSelectionDefi();
             this.scene = new Scene(conteneur, 400, 400);
     }
 
-    public HBox creerVueSelectionDefi() {
+    public VBox creerVueSelectionDefi() {
         	Image img = new Image(Objects.requireNonNull(getClass().getResource("/Star.jpg")).toExternalForm());
             HBox container = new HBox(0);
             VBox easy = new VBox(10);
@@ -44,28 +45,39 @@ public class VueSelectionDefi {
 
             List<Button> buttons=this.makeDiffButtons();
 
+            List<Label> labels=new ArrayList<>();
+            for(int i=0;i<3;i++){
+                Label label = new Label();
+                Medal m=GameManager.getInstance().getJoueurActif().getMedal(GameManager.getInstance().getEtape(), i);
+                if(m==null){
+                    label.setText("Aucune");
+                }else {
+                    label.setText(m.toString());
+                }
+                labels.add(label);
+            }
 
-            ImageView imgstar = new ImageView();
-            ImageView imgstar2 = new ImageView();
-            ImageView imgstar3 = new ImageView();
-            imgstar.setImage(img);
-            imgstar2.setImage(img);
-            imgstar3.setImage(img);
-            easy.getChildren().addAll(labEasy, imgstar, buttons.get(0));
-            medium.getChildren().addAll(labMedium, imgstar2, buttons.get(1));
-            hard.getChildren().addAll(labHard,imgstar3, buttons.get(2));
+//            ImageView imgstar = new ImageView();
+//            ImageView imgstar2 = new ImageView();
+//            ImageView imgstar3 = new ImageView();
+//            imgstar.setImage(img);
+//            imgstar2.setImage(img);
+//            imgstar3.setImage(img);
+            easy.getChildren().addAll(labEasy,labels.get(0),buttons.get(0));
+            medium.getChildren().addAll(labMedium,labels.get(1), buttons.get(1));
+            hard.getChildren().addAll(labHard,labels.get(2), buttons.get(2));
             container.getChildren().addAll(easy, medium, hard);
             VBox biggerContainer=new VBox();
             HBox quitButtonBox=new HBox();
             quitButtonBox.setAlignment(Pos.CENTER_RIGHT);
             Button quitButton=new Button("Quitter");
             quitButton.setOnAction(e->{
-                StageManager.getInstance().goBack();
+                StageManager.getInstance().changeScene(new VueSelectionEtape(GameManager.getInstance().getJoueurActif()).getScene());
             });
             quitButtonBox.getChildren().add(quitButton);
             biggerContainer.getChildren().addAll(container,quitButtonBox);
 
-        return container;
+        return biggerContainer;
         }
 
         public Scene getScene() {
@@ -74,7 +86,7 @@ public class VueSelectionDefi {
 
         public List<Button> makeDiffButtons(){
             List<Button> diffButtons=new ArrayList<>();
-            int cpt=1;
+            int cpt=0;
             for(Difficulty d: Difficulty.values()){
                 Button diffButton=new Button(d.name());
                 int nDefi=cpt;
@@ -82,7 +94,6 @@ public class VueSelectionDefi {
                     int etape=GameManager.getInstance().getDefi();
 
                     GameManager.getInstance().setDefi(nDefi);
-
 
 
                     MazeGenerator generator;
@@ -101,7 +112,9 @@ public class VueSelectionDefi {
                     }
                     LabyrintheGenerique lab=GameManager.getInstance().lancerLabyrintheProgression(etape,nDefi,generator);
 
-                    if(GameManager.getInstance().getEtape()<3){
+                    if(GameManager.getInstance().getEtape()<2){
+                        System.out.println("Défi "+(nDefi+1));
+                        System.out.println("Etape: "+(GameManager.getInstance().getEtape()+1));
                         StageManager.getInstance().changeScene(new VueLabyrintheTotale(lab).getMazeScene());
                     }else {
                         StageManager.getInstance().changeScene(new VueLabyrinthePartielle(lab).getMazeScene());
