@@ -1,6 +1,7 @@
 package vue;
 
-import game.GameController;
+import game.GameManager;
+import game.StageManager;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import modele.gestionJoueur.Joueur;
@@ -10,14 +11,14 @@ import javafx.scene.layout.*;
 
 public class MenuSelectionLabyrinthe {
          private Scene scene;
-        // private game.StageManager stageManager;
 
-        public MenuSelectionLabyrinthe(Joueur joueur, GameController gameController) {
-            VBox conteneur = creerVueMenuSelectionLaby(joueur,gameController);
+
+        public MenuSelectionLabyrinthe(Joueur joueur) {
+            VBox conteneur = creerVueMenuSelectionLaby(joueur);
             this.scene = new Scene(conteneur, 400, 400);
      }
 
-        public VBox creerVueMenuSelectionLaby(Joueur joueur, GameController gameController) {
+        public VBox creerVueMenuSelectionLaby(Joueur joueur) {
             VBox container = new VBox(15);
             HBox buttons = new HBox(10);
             for ( int i = 0; i < joueur.dispoEtape(); i++){
@@ -25,12 +26,15 @@ public class MenuSelectionLabyrinthe {
 
                 int etape=i; //nécessaire car lambda
                 btnEtape.setOnAction(e -> {
-                    gameController.view().changeScene(new SelectionEtape(gameController).getScene());
-                    gameController.game().setEtape(etape);
+                    GameManager.getInstance().setEtape(etape);
+                    StageManager.getInstance().changeScene(new SelectionEtape().getScene());
                 });
 
                 buttons.getChildren().add(btnEtape);
             }
+            Button futureEtape=new Button("Etape "+joueur.dispoEtape());
+            futureEtape.setDisable(true);
+            buttons.getChildren().add(futureEtape);
             ScrollPane scroll = new ScrollPane();
             scroll.setContent(buttons);
             buttons.setSpacing(10);

@@ -34,6 +34,8 @@ public class MazeGeneratorPathFirstWallsLast implements MazeGenerator {
         double wallPercentage=lab.getDifficulty().getProbabilityWall();
 
         int totalCells=width*height;
+        System.out.println(" Totale "+totalCells);
+        System.out.println("% :"+ wallPercentage);
         int wallNumber= (int) ((totalCells-2)*(wallPercentage));
 
         System.out.println("Murs à placer : "+wallNumber);

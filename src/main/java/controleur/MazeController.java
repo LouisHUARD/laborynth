@@ -3,11 +3,11 @@ package controleur;
 import modele.gestionPartie.Direction;
 import modele.gestionPartie.LabyrintheGenerique;
 
-public class ControlleurLabyrinthe {
+public class MazeController {
 
     protected LabyrintheGenerique modele;
 
-    public ControlleurLabyrinthe
+    public MazeController
         (
             LabyrintheGenerique modele
         ){

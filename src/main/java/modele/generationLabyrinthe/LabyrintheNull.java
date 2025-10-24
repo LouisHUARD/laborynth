@@ -1,12 +1,10 @@
 package modele.generationLabyrinthe;
 
-import game.GameController;
 import modele.gestionJoueur.Medal;
 import modele.gestionPartie.Case;
 import modele.gestionPartie.Difficulty;
 import modele.gestionPartie.Direction;
 import modele.gestionPartie.LabyrintheGenerique;
-import vue.VueLabyrinthe;
 import vue.VueLabyrintheGenerique;
 
 public class LabyrintheNull implements LabyrintheGenerique {
@@ -81,10 +79,6 @@ public class LabyrintheNull implements LabyrintheGenerique {
         return 0;
     }
 
-    @Override
-    public void flushMaze() {
-
-    }
 
     @Override
     public int getSteps() {

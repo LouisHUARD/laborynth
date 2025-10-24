@@ -13,10 +13,6 @@ public class StageManager {
     private Scene currentScene;
     private Scene formerScene;
 
-    private StageManager(Stage primaryStage) {
-        this.primaryStage=primaryStage;
-    }
-
     public void changeScene(Scene scene){
         this.formerScene=currentScene;
         this.currentScene=scene;
@@ -39,11 +35,11 @@ public class StageManager {
         return primaryStage;
     }
 
-    public static StageManager getInstance(Stage primaryStage) {
+    public static void setStage(Stage primaryStage) {
         if(stageManager==null){
-            stageManager=new StageManager(primaryStage);
+            stageManager=new StageManager();
         }
-        return stageManager;
+        stageManager.primaryStage=primaryStage;
     }
     public static StageManager getInstance() {
         if(stageManager==null){

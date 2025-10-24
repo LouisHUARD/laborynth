@@ -1,6 +1,5 @@
 package vue;
 
-import game.GameController;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.layout.GridPane;
@@ -12,19 +11,15 @@ import modele.gestionPartie.LabyrintheGenerique;
 
 import javafx.scene.shape.Rectangle;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-
 public class VueLabyrinthePartielle extends VueLabyrinthe{
 
-    private final int RANGE=2;
+    private final int RANGE=1;
     private Rectangle[][] miniMap;
 
     private GridPane miniMapGrid;
 
-    public VueLabyrinthePartielle(LabyrintheGenerique modele, GameController gameController) {
-        super(modele, gameController);
+    public VueLabyrinthePartielle(LabyrintheGenerique modele) {
+        super(modele);
     }
 
     @Override

@@ -1,16 +1,15 @@
 package vue;
 
-import game.GameController;
+import game.GameManager;
+import game.StageManager;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import javafx.util.converter.IntegerStringConverter;
 import modele.generationLabyrinthe.Generators.MazeGeneratorPathFirstWallsLast;
-import modele.generationLabyrinthe.LabyrintheType;
 import modele.gestionPartie.Difficulty;
 import modele.gestionPartie.LabyrintheGenerique;
-import org.apache.commons.lang3.builder.Diff;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -23,12 +22,12 @@ public class MenuLibre {
 
         // private game.StageManager stageManager;
 
-        public MenuLibre(GameController gameController) {
-        VBox conteneur = creerVueMenuLibre(gameController);
+        public MenuLibre() {
+        VBox conteneur = creerVueMenuLibre();
         this.scene = new Scene(conteneur, 400, 400);
     }
 
-    public VBox creerVueMenuLibre( GameController gameController) {
+    public VBox creerVueMenuLibre() {
             VBox container = new VBox(20);
             HBox buttons = new HBox(10);
             HBox conteneurLabel = new HBox(10);
@@ -46,13 +45,13 @@ public class MenuLibre {
             labLargeur.setContentDisplay(ContentDisplay.BOTTOM);
             labLongueur.setContentDisplay(ContentDisplay.BOTTOM);
 
-            buttons.getChildren().addAll(this.creerDifficutlyButtons(gameController));
+            buttons.getChildren().addAll(this.creerDifficutlyButtons());
             conteneurLabel.getChildren().addAll(labLargeur, labLongueur);
             container.getChildren().addAll(conteneurLabel, buttons);
             return container;
         }
 
-        public List<Button> creerDifficutlyButtons(GameController gameController) {
+        public List<Button> creerDifficutlyButtons() {
             List<Button> buttons = new ArrayList<>();
             Difficulty d;
             for(String diff: new String[]{"Easy","Medium","Hard"}){
@@ -73,8 +72,8 @@ public class MenuLibre {
                 }
                 Difficulty copy=d;
                 button.setOnAction((e)->{
-                    LabyrintheGenerique lab=gameController.game().lancePartieLibre(Integer.valueOf(largeur.getText()),Integer.valueOf(longueur.getText()),copy,new MazeGeneratorPathFirstWallsLast());
-                    gameController.view().changeScene(new VueLabyrintheTotale(lab,gameController).getMazeScene());
+                    LabyrintheGenerique lab= GameManager.getInstance().lancePartieLibre(Integer.valueOf(largeur.getText()),Integer.valueOf(longueur.getText()),copy,new MazeGeneratorPathFirstWallsLast());
+                    StageManager.getInstance().changeScene(new VueLabyrinthePartielle(lab).getMazeScene());
                 });
                 buttons.add(button);
             }

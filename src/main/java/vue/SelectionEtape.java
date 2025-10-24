@@ -1,6 +1,7 @@
 package vue;
 
-import game.GameController;
+import game.GameManager;
+import game.StageManager;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
@@ -8,21 +9,27 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
+import modele.generationLabyrinthe.Generators.FullAleaGenerator;
+import modele.generationLabyrinthe.Generators.MazeGenerator;
 import modele.generationLabyrinthe.Generators.MazeGeneratorPathFirstWallsLast;
+import modele.gestionPartie.Difficulty;
 import modele.gestionPartie.LabyrintheGenerique;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import java.util.Objects;
 
 public class SelectionEtape {
          private Scene scene;
         // private game.StageManager stageManager;
 
-        public SelectionEtape(GameController gameController) {
-            HBox conteneur = creerVueSelectionEtape(gameController);
+        public SelectionEtape() {
+            HBox conteneur = creerVueSelectionEtape();
             this.scene = new Scene(conteneur, 400, 400);
     }
 
-    public HBox creerVueSelectionEtape(GameController gameController) {
+    public HBox creerVueSelectionEtape() {
         	Image img = new Image(Objects.requireNonNull(getClass().getResource("/Star.jpg")).toExternalForm());
             HBox container = new HBox(0);
             VBox easy = new VBox(10);
@@ -35,37 +42,7 @@ public class SelectionEtape {
             Label labMedium = new Label("Moyen");
             Label labHard= new Label("Difficile");
 
-            Button btnDifEasy = new Button("P1");
-            btnDifEasy.setOnAction(e -> {
-               gameController.game().setDefi(1);
-               LabyrintheGenerique lab=gameController.game().lancerLabyrintheProgression(gameController.game().getEtape(),gameController.game().getDefi(),new MazeGeneratorPathFirstWallsLast());
-               if(gameController.game().getEtape()<3){
-                   gameController.view().changeScene(new VueLabyrintheTotale(lab,gameController).getMazeScene());
-               }else{
-                   gameController.view().changeScene(new VueLabyrintheTotale(lab,gameController).getMazeScene());
-               }
-            });
-
-            Button btnDifMedium = new Button("P1");
-            btnDifMedium.setOnAction(e -> {
-                gameController.game().setDefi(2);
-                LabyrintheGenerique lab=gameController.game().lancerLabyrintheProgression(gameController.game().getEtape(),gameController.game().getDefi(),new MazeGeneratorPathFirstWallsLast());
-                if(gameController.game().getEtape()<3){
-                    gameController.view().changeScene(new VueLabyrintheTotale(lab,gameController).getMazeScene());
-                }else{
-                    gameController.view().changeScene(new VueLabyrintheTotale(lab,gameController).getMazeScene());
-                }
-            });
-            Button btnDifHard = new Button("P1");
-            btnDifHard.setOnAction(e -> {
-                gameController.game().setDefi(3);
-                LabyrintheGenerique lab=gameController.game().lancerLabyrintheProgression(gameController.game().getEtape(),gameController.game().getDefi(),new MazeGeneratorPathFirstWallsLast());
-                if(gameController.game().getEtape()<3){
-                    gameController.view().changeScene(new VueLabyrintheTotale(lab,gameController).getMazeScene());
-                }else{
-                    gameController.view().changeScene(new VueLabyrintheTotale(lab,gameController).getMazeScene());
-                }
-            });
+            List<Button> buttons=this.makeDiffButtons();
 
 
             ImageView imgstar = new ImageView();
@@ -74,9 +51,9 @@ public class SelectionEtape {
             imgstar.setImage(img);
             imgstar2.setImage(img);
             imgstar3.setImage(img);
-            easy.getChildren().addAll(labEasy, imgstar, btnDifEasy);
-            medium.getChildren().addAll(labMedium, imgstar2, btnDifMedium);
-            hard.getChildren().addAll(labHard,imgstar3, btnDifHard);
+            easy.getChildren().addAll(labEasy, imgstar, buttons.get(0));
+            medium.getChildren().addAll(labMedium, imgstar2, buttons.get(1));
+            hard.getChildren().addAll(labHard,imgstar3, buttons.get(2));
             container.getChildren().addAll(easy, medium, hard);
             return container;
         }
@@ -84,4 +61,44 @@ public class SelectionEtape {
         public Scene getScene() {
         return scene;
         }
+
+        public List<Button> makeDiffButtons(){
+            List<Button> diffButtons=new ArrayList<>();
+            int cpt=1;
+            for(Difficulty d: Difficulty.values()){
+                Button diffButton=new Button(d.name());
+                int nDefi=cpt;
+                diffButton.setOnAction(e->{
+                    int etape=GameManager.getInstance().getDefi();
+
+                    GameManager.getInstance().setDefi(nDefi);
+
+
+
+                    MazeGenerator generator;
+                    switch (etape){
+                        case 1:
+                            generator=new FullAleaGenerator();
+                        case 2:
+                            generator=new MazeGeneratorPathFirstWallsLast();
+                        default:
+                            List<MazeGenerator> generators=new ArrayList<>(List.of(new MazeGeneratorPathFirstWallsLast(),new FullAleaGenerator()));
+                            Collections.shuffle(generators);
+                            generator=generators.get(0);
+                    }
+                    LabyrintheGenerique lab=GameManager.getInstance().lancerLabyrintheProgression(etape,nDefi,generator);
+
+                    if(GameManager.getInstance().getEtape()<3){
+                        StageManager.getInstance().changeScene(new VueLabyrintheTotale(lab).getMazeScene());
+                    }else {
+                        StageManager.getInstance().changeScene(new VueLabyrinthePartielle(lab).getMazeScene());
+                    }
+
+                });
+                diffButtons.add(diffButton);
+                cpt++;
+            }
+            return diffButtons;
+        }
+
 }

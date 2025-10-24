@@ -154,7 +154,6 @@ public class Labyrinthe implements LabyrintheGenerique {
             this.checkMove(x, y);
             this.joueur.setCoords(x,y);
             Case target = new Case(x,y);
-            if(this.medal.equals(Medal.GOLD)&&pathTaken.contains(target)){this.medal=Medal.BRONZE;}
             this.pathTaken.add(new Case(x,y));
             this.notifyObserversMove(x, y);
             if(mazeOver()){

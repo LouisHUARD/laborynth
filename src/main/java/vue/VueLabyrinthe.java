@@ -1,7 +1,7 @@
 package vue;
 
-import controleur.ControlleurLabyrinthe;
-import game.GameController;
+import controleur.MazeController;
+import game.StageManager;
 import javafx.animation.FadeTransition;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -19,19 +19,17 @@ import modele.gestionPartie.LabyrintheGenerique;
 public abstract class VueLabyrinthe implements VueLabyrintheGenerique{
     protected Scene mazeScene;
 
-    protected ControlleurLabyrinthe controlleur;
+    protected MazeController controlleur;
     protected Rectangle[][] maze;
     protected Rectangle joueur;
     protected GridPane mazeGrid;
     protected StackPane mazeStack;
 
-    protected GameController gameController;
 
-    public VueLabyrinthe(LabyrintheGenerique modele,GameController gameControlleur){
+    public VueLabyrinthe(LabyrintheGenerique modele){
         modele.addObserver(this);
         //Partie controleur
-        this.controlleur=new ControlleurLabyrinthe(modele);
-        this.gameController=gameControlleur;
+        this.controlleur=new MazeController(modele);
         //Partie visuelle
 
         //Parent
@@ -121,7 +119,7 @@ public abstract class VueLabyrinthe implements VueLabyrintheGenerique{
         this.mazeGrid.setAlignment(Pos.CENTER);
     }
 
-    public VBox generateVictoryScene(LabyrintheGenerique modele, GameController gameController){
+    public VBox generateVictoryScene(LabyrintheGenerique modele){
         VBox victoryLayer=new VBox();
 
         victoryLayer.setAlignment(Pos.CENTER);
@@ -138,11 +136,11 @@ public abstract class VueLabyrinthe implements VueLabyrintheGenerique{
         stepsDescr.setTextFill(Color.WHITE);
         victoryLabel.setStyle("-fx-font-size : 40px; -fx-text-alignment: center;");
         Button backButton=new Button("Retour");
-        backButton.setOnAction(e->gameController.view().goBack());
+        backButton.setOnAction(e->StageManager.getInstance().goBack());
         backButton.setTextFill(Color.WHITE);
         backButton.setStyle("-fx-font-size: 20px; -fx-font-weight: bold; -fx-background-color: linear-gradient(to bottom, #00A2ED, #106ebe);");
         backButton.setOnAction((e)->{
-            gameController.view().goBack();
+            StageManager.getInstance().goBack();
         });
         victoryLayer.getChildren().addAll(victoryLabel,stepsDescr,backButton);
         FadeTransition fadeIn = new FadeTransition(Duration.seconds(0.5), victoryLayer);
@@ -160,7 +158,7 @@ public abstract class VueLabyrinthe implements VueLabyrintheGenerique{
     public void updateWin(LabyrintheGenerique modele) {
         this.joueur.setFill(Color.YELLOW);
         this.mazeScene.setOnKeyPressed(null);
-        this.mazeStack.getChildren().add(this.generateVictoryScene(modele,gameController));
+        this.mazeStack.getChildren().add(this.generateVictoryScene(modele));
     }
 }
 

@@ -1,6 +1,6 @@
 package vue;
 
-import game.GameController;
+import game.GameManager;
 import game.StageManager;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -19,8 +19,8 @@ import java.util.Objects;
 public class MenuPrincipal {
     private Scene scene;
 
-    public MenuPrincipal(GameController gameController) {
-        VBox conteneur = creerVueMenuPrinci(gameController);
+    public MenuPrincipal() {
+        VBox conteneur = creerVueMenuPrinci();
         this.scene = new Scene(conteneur, 400, 400);
 //        scene.getStylesheets().add(
 //                Objects.requireNonNull(getClass().getResource("/style.css")).toExternalForm()
@@ -29,7 +29,7 @@ public class MenuPrincipal {
 
     }
 
-    public VBox creerVueMenuPrinci(GameController gameController) {
+    public VBox creerVueMenuPrinci() {
         VBox container = new VBox(10);
         Label titre = new Label("Labo-Rynth");
         titre.getStyleClass().add("titre");
@@ -39,22 +39,22 @@ public class MenuPrincipal {
 
         Button btnLibre = new Button("Lancer Partie : Libre");
         btnLibre.setOnAction(e -> {
-            gameController.view().changeScene(new MenuLibre(gameController).getScene());
+            StageManager.getInstance().changeScene(new MenuLibre().getScene());
         });
 
         Button btnProgression = new Button("Lancer Partie : Progression");
         btnProgression.setOnAction(e -> {
-            gameController.view().changeScene(new MenuSelectionLabyrinthe(gameController.game().getJoueurActif(),gameController).getScene());
+            StageManager.getInstance().changeScene(new MenuSelectionLabyrinthe(GameManager.getInstance().getJoueurActif()).getScene());
         });
 
         Label labelProfil = new Label();
 
 
-        if(gameController.game().getJoueurActif()==null){
+        if(GameManager.getInstance().getJoueurActif()==null){
             btnProgression.setDisable(true);
             labelProfil.setText("Aucun profil chargé");
         }else {
-            labelProfil.setText("Profil chargé : "+gameController.game().getJoueurActif().getName());
+            labelProfil.setText("Profil chargé : "+GameManager.getInstance().getJoueurActif().getName());
         }
 
 
@@ -63,7 +63,7 @@ public class MenuPrincipal {
 
         Button btnCharge = new Button("Charger Profil");
         btnCharge.setOnAction(e -> {
-            gameController.view().changeScene(new VueMenuChargerProfil().getScene());
+            StageManager.getInstance().changeScene(new VueMenuChargerProfil().getScene());
         });
         Button btnCreer = new Button("Créer Profil");
 

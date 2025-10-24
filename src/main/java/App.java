@@ -1,4 +1,3 @@
-import game.GameController;
 import game.StageManager;
 import javafx.application.Application;
 import javafx.stage.Stage;
@@ -19,9 +18,8 @@ public class App extends Application {
     @Override
     public void start(Stage primaryStage) {
 
-        GameController gameController = new GameController(primaryStage);
-
-        gameController.view().changeScene(new MenuPrincipal(gameController).getScene());
+        StageManager.setStage(primaryStage);
+        StageManager.getInstance().changeScene(new MenuPrincipal().getScene());
 
         primaryStage.show();
 

@@ -1,7 +1,4 @@
 package vue;
-import controleur.ControlleurLabyrinthe;
-import game.GameController;
-import javafx.animation.FadeTransition;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -9,9 +6,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
-import javafx.scene.shape.Rectangle;
-import javafx.util.Duration;
-import modele.gestionPartie.Labyrinthe;
 import modele.gestionPartie.LabyrintheGenerique;
 
 
@@ -21,8 +15,8 @@ public class VueLabyrintheTotale extends VueLabyrinthe {
     private Label affichagePas;
     private int steps;
 
-    public VueLabyrintheTotale(LabyrintheGenerique modele, GameController gameController) {
-        super(modele,gameController);
+    public VueLabyrintheTotale(LabyrintheGenerique modele) {
+        super(modele);
     }
 
 
@@ -98,7 +92,7 @@ public class VueLabyrintheTotale extends VueLabyrinthe {
         HBox buttonsContainer=new HBox(this.buttons);
         buttonsContainer.setAlignment(Pos.CENTER);
 
-        bottomContainer.getChildren().addAll(buttonsContainer   ,this.affichagePas);
+        bottomContainer.getChildren().addAll(buttonsContainer,this.affichagePas);
 
 
         mazeLayer.getChildren().addAll(mazeContainer,bottomContainer);
