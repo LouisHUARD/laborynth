@@ -1,6 +1,6 @@
 package vue;
 
-import game.GameController;
+import game.StageManager;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
@@ -16,12 +16,12 @@ public class VueCreationJoueur {
     private Scene scene;
     private Joueur joueur;
 
-    public VueCreationJoueur(GameController gameController) {
+    public VueCreationJoueur() {
         joueur= new Joueur("");
-        VBox conteneur = creerVueCreationJoueur(gameController);
+        VBox conteneur = creerVueCreationJoueur();
         scene = new Scene(conteneur,400,400);
     }
-    private VBox creerVueCreationJoueur(GameController gameController) {
+    private VBox creerVueCreationJoueur() {
         VBox container = new VBox(20);
         VBox dataFields = new VBox(20);
         HBox formButtons = new HBox(20);
@@ -35,7 +35,8 @@ public class VueCreationJoueur {
         confirm.setOnAction(e -> {confirmCreationJoueur(nomJoueur.getCharacters().toString(),passWordJoueur.getCharacters().toString());});
         cancel.setOnAction(e -> {nomJoueur.setText("");
                                             passWordJoueur.setText("");});
-        exit.setOnAction(e->{gameController.view().changeScene(new MenuPrincipal(gameController).getScene());});
+        exit.setOnAction(e->{
+            StageManager.getInstance().changeScene(new MenuPrincipal().getScene());});
 
         container.getChildren().addAll(dataFields,formButtons,exit);
         dataFields.getChildren().addAll(nomJoueur,passWordJoueur);
@@ -50,7 +51,7 @@ public class VueCreationJoueur {
         this.joueur= new Joueur(nomJoueur,passWordJoueur,new Progression(5));
         joueur.save();
     }
-    public void confirmCreationJoueur(String nomJoueur, String passWordJoueur, GameController gameController){
+    public void confirmCreationJoueur(String nomJoueur, String passWordJoueur){
         if(nomJoueur.isEmpty() ||nomJoueur.length()>= 20){
             popAlert(Alert.AlertType.INFORMATION,"Nom de joueur vide","", "Veuillez laisser entrer un");
         }
@@ -67,7 +68,7 @@ public class VueCreationJoueur {
             }else{
                 creationJoueur(nomJoueur,passWordJoueur);
             }
-            gameController.view().changeScene(new MenuPrincipal(gameController).getScene());
+            StageManager.getInstance().changeScene(new MenuPrincipal().getScene());
 
         }
     public void popAlert(Alert.AlertType type, String title, String headerText, String contentText){

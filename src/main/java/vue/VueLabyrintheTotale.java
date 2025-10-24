@@ -1,4 +1,5 @@
 package vue;
+import game.StageManager;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -94,8 +95,15 @@ public class VueLabyrintheTotale extends VueLabyrinthe {
 
         bottomContainer.getChildren().addAll(buttonsContainer,this.affichagePas);
 
-
         mazeLayer.getChildren().addAll(mazeContainer,bottomContainer);
+
+        HBox quitButtonBox=new HBox();
+        quitButtonBox.setAlignment(Pos.CENTER);
+        Button quitButton=new Button("Quitter");
+        quitButton.setOnAction(e->{
+            StageManager.getInstance().goBack();
+        });
+        quitButtonBox.getChildren().add(quitButton);
 
         this.redrawPlayer(modele.getPlayer().getX(),modele.getPlayer().getY());
 
