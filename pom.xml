@@ -64,9 +64,6 @@
         <resources>
             <resource>
                 <directory>src/main/resources</directory>
-                <includes>
-                    <include>**/*.jpg</include>
-                </includes>
             </resource>
         </resources>
     </build>

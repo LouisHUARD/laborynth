@@ -20,9 +20,9 @@ public class MenuPrincipal {
     public MenuPrincipal() {
         VBox conteneur = creerVueMenuPrinci();
         this.scene = new Scene(conteneur, 400, 400);
-//        scene.getStylesheets().add(
-//                Objects.requireNonNull(getClass().getResource("/style.css")).toExternalForm()
-//        );
+        scene.getStylesheets().add(
+                Objects.requireNonNull(getClass().getResource("/style.css")).toExternalForm()
+        );
 
 
     }
@@ -68,10 +68,10 @@ public class MenuPrincipal {
         container.setAlignment(Pos.CENTER);
         container.getChildren().addAll(titre,btnLibre,btnProgression,labelProfil,btnCharge,btnCreer);
 
-        rendreBoutonNerveux(btnLibre);
-        rendreBoutonNerveux(btnProgression);
-        rendreBoutonNerveux(btnCharge);
-        rendreBoutonNerveux(btnCreer);
+//        rendreBoutonNerveux(btnLibre);
+//        rendreBoutonNerveux(btnProgression);
+//        rendreBoutonNerveux(btnCharge);
+//        rendreBoutonNerveux(btnCreer);
 
         HBox quitButtonBox=new HBox();
         quitButtonBox.setAlignment(Pos.CENTER);
