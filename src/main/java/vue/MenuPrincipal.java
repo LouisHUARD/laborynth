@@ -17,6 +17,7 @@ import java.util.Objects;
 
 
 public class MenuPrincipal {
+    public Scene getScene;
     private Scene scene;
 
     public MenuPrincipal() {
