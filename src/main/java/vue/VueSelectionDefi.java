@@ -113,9 +113,6 @@ public class VueSelectionDefi {
                     LabyrintheGenerique lab=GameManager.getInstance().lancerLabyrintheProgression(etape,nDefi,generator);
 
                     if(GameManager.getInstance().getEtape()<2){
-                        System.out.println("Défi "+(nDefi+1));
-                        System.out.println("Etape: "+(GameManager.getInstance().getEtape()+1));
-                        System.out.println("Difficulté : "+lab.getDifficulty().name());
                         StageManager.getInstance().changeScene(new VueLabyrintheTotale(lab).getMazeScene());
                     }else {
                         StageManager.getInstance().changeScene(new VueLabyrinthePartielle(lab).getMazeScene());
