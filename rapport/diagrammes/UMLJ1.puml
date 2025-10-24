@@ -20,7 +20,7 @@ skinparam class {
 
 
 
-package "Modèle" as P1 #LightBlue|LightCyan {
+package "Modèle" as P1 #AED6F1|85C1E9 {
     package "generationLabyrinthe" as P1-1 #LightGreen|Honeydew{
         package "Generators" #FFF3E0|FFE0B2{
         skinparam package {
@@ -200,7 +200,7 @@ package "Modèle" as P1 #LightBlue|LightCyan {
     }
 }
 
-package "Controlleur" as P3 #LightSalmon|Coral{
+package "Controlleur" as P3 #A3E4D7|76D7C4{
     class "ControlleurLabyrinthe" as CL {
         # modele : LabyrintheGenerique
         + moveUp() : void
@@ -210,7 +210,7 @@ package "Controlleur" as P3 #LightSalmon|Coral{
     }
 }
 
-package "Vue" as P2 #LightSteelBlue|SkyBlue{
+package "Vue" as P2 #F5B7B1|EC7063{
     class "MenuLibre" as ML {
         - scene : Scene
         + creerVueMenuLibre() : VBox
