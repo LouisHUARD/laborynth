@@ -82,11 +82,6 @@ public class LabyrintheNull implements LabyrintheGenerique {
     }
 
     @Override
-    public void flushMaze() {
-
-    }
-
-    @Override
     public int getSteps() {
         return 0;
     }

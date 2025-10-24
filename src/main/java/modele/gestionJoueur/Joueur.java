@@ -3,31 +3,34 @@ package modele.gestionJoueur;
 import java.io.*;
 import java.time.LocalDate;
 
-import modele.gestionPartie.Difficulty;
-
 public class Joueur implements Serializable{
-    private final static String PATH = "./ressources";
+    private final static String PATH = "src/main/resources/saves";
     private final String NOM;
+    private String password;
     private LocalDate derniereConnection;
     private Progression progression;
 
-    public Joueur(String nom, Progression progression) {
+    public Joueur(String nom,String password, Progression progression) {
         this.NOM = nom;
+        this.password = password;
         this.derniereConnection = LocalDate.now();
         this.progression = progression;
     }
 
     public Joueur(String nom){
-        this(nom, new Progression());
+        this(nom,"", new Progression());
     }
 
     public String getName(){
         return this.NOM;
     }
-
-    public LocalDate getDernierConnexion(){
+    public String getPassword(){return this.password;}
+    public void setPassWord(String pass){this.password=pass;}
+    public LocalDate getDerniereConnexion(){
         return this.derniereConnection;
     }
+    public static String getPath(){return PATH;}
+    public Progression getProgression(){return progression;}
 
 
     /**

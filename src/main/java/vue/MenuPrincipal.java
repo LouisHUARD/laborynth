@@ -19,7 +19,8 @@ import java.util.Objects;
 public class MenuPrincipal {
     private Scene scene;
 
-    public MenuPrincipal(GameController gameController) {
+    public MenuPrincipal(
+            GameController gameController) {
         VBox conteneur = creerVueMenuPrinci(gameController);
         this.scene = new Scene(conteneur, 400, 400);
 //        scene.getStylesheets().add(
@@ -66,6 +67,7 @@ public class MenuPrincipal {
             gameController.view().changeScene(new VueMenuChargerProfil().getScene());
         });
         Button btnCreer = new Button("Créer Profil");
+        btnCreer.setOnAction(e -> {gameController.view().changeScene(new VueCreationJoueur(gameController).getScene());});
 
         container.setAlignment(Pos.CENTER);
         container.getChildren().addAll(titre,btnLibre,btnProgression,labelProfil,btnCharge,btnCreer);

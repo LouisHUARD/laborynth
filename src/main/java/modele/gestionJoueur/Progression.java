@@ -8,15 +8,14 @@ public class Progression implements Serializable, Iterable<Etape>{
     private ArrayList<Etape> etapes;
 
     public Progression(int nb){
+        this.etapes = new ArrayList<>();
         for (int i = 0; i < nb; i++){
             this.etapes.add(new Etape());
         }
     }
 
     public Progression(){
-        for (int i = 0; i < 2; i++){
-            this.etapes.add(new Etape());
-        }
+        this(2);
     }
 
     public Etape getEtape(int i){

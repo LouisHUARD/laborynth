@@ -1,6 +1,5 @@
 package modele.generationLabyrinthe.parcours;
 
-import modele.generationLabyrinthe.LabyrintheRectangle;
 import modele.gestionPartie.Labyrinthe;
 import modele.gestionPartie.Case;
 import modele.gestionPartie.LabyrintheGenerique;
