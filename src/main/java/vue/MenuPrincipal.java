@@ -13,8 +13,6 @@ import javafx.scene.layout.*;
 import javafx.animation.*;
 import javafx.util.Duration;
 
-import java.util.Objects;
-
 
 public class MenuPrincipal {
     private Scene scene;
@@ -44,7 +42,7 @@ public class MenuPrincipal {
 
         Button btnProgression = new Button("Lancer Partie : Progression");
         btnProgression.setOnAction(e -> {
-            StageManager.getInstance().changeScene(new MenuSelectionLabyrinthe(GameManager.getInstance().getJoueurActif()).getScene());
+            StageManager.getInstance().changeScene(new VueSelectionEtape(GameManager.getInstance().getJoueurActif()).getScene());
         });
 
         Label labelProfil = new Label();
@@ -75,6 +73,14 @@ public class MenuPrincipal {
         rendreBoutonNerveux(btnCharge);
         rendreBoutonNerveux(btnCreer);
 
+        HBox quitButtonBox=new HBox();
+        quitButtonBox.setAlignment(Pos.CENTER);
+        Button quitButton=new Button("Quitter");
+        quitButton.setOnAction(e->{
+            StageManager.getInstance().getPrimaryStage().close();
+        });
+        quitButtonBox.getChildren().add(quitButton);
+        container.getChildren().add(quitButtonBox);
 
         return container;
     }

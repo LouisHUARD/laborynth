@@ -1,10 +1,10 @@
 package controleur;
 
-import vue.MenuSelectionLabyrinthe;
-import vue.SelectionEtape;
+import vue.VueSelectionEtape;
+import vue.VueSelectionDefi;
 
 public class ProgressionModeController {
-    private MenuSelectionLabyrinthe levelSelector;
-    private SelectionEtape difficultySelector;
+    private VueSelectionEtape levelSelector;
+    private VueSelectionDefi difficultySelector;
 
 }

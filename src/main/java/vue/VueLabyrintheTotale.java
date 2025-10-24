@@ -97,13 +97,6 @@ public class VueLabyrintheTotale extends VueLabyrinthe {
 
         mazeLayer.getChildren().addAll(mazeContainer,bottomContainer);
 
-        HBox quitButtonBox=new HBox();
-        quitButtonBox.setAlignment(Pos.CENTER);
-        Button quitButton=new Button("Quitter");
-        quitButton.setOnAction(e->{
-            StageManager.getInstance().goBack();
-        });
-        quitButtonBox.getChildren().add(quitButton);
 
         this.redrawPlayer(modele.getPlayer().getX(),modele.getPlayer().getY());
 

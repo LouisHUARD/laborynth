@@ -9,6 +9,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
@@ -39,6 +40,15 @@ public abstract class VueLabyrinthe implements VueLabyrintheGenerique{
 
         //DessinerLabyrinthe
         VBox mazeLayer=this.makeMazeLayer(modele);
+
+        HBox quitButtonBox=new HBox();
+        quitButtonBox.setAlignment(Pos.CENTER_RIGHT);
+        Button quitButton=new Button("Quitter");
+        quitButton.setOnAction(e->{
+            StageManager.getInstance().goBack();
+        });
+        quitButtonBox.getChildren().add(quitButton);
+        mazeLayer.getChildren().addAll(quitButtonBox);
 
         //GestionDesTouches
         parent.setFocusTraversable(true);

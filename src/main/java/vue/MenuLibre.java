@@ -47,7 +47,17 @@ public class MenuLibre {
 
             buttons.getChildren().addAll(this.creerDifficutlyButtons());
             conteneurLabel.getChildren().addAll(labLargeur, labLongueur);
-            container.getChildren().addAll(conteneurLabel, buttons);
+
+            HBox quitButtonBox=new HBox();
+            quitButtonBox.setAlignment(Pos.CENTER);
+            Button quitButton=new Button("Quitter");
+            quitButton.setOnAction(e->{
+                StageManager.getInstance().changeScene(new MenuPrincipal().getScene());
+            });
+            quitButtonBox.getChildren().add(quitButton);
+
+            container.getChildren().addAll(conteneurLabel, buttons,quitButtonBox);
+
             return container;
         }
 
@@ -72,8 +82,19 @@ public class MenuLibre {
                 }
                 Difficulty copy=d;
                 button.setOnAction((e)->{
-                    LabyrintheGenerique lab= GameManager.getInstance().lancePartieLibre(Integer.valueOf(largeur.getText()),Integer.valueOf(longueur.getText()),copy,new MazeGeneratorPathFirstWallsLast());
-                    StageManager.getInstance().changeScene(new VueLabyrinthePartielle(lab).getMazeScene());
+                    int width= Integer.parseInt(largeur.getText());
+                    int height= Integer.parseInt(longueur.getText());
+                    if((width>0 && height>0)&&((width>1)||height>1)){
+                            LabyrintheGenerique lab= GameManager.getInstance().lancePartieLibre(width,height,copy,new MazeGeneratorPathFirstWallsLast());
+                            StageManager.getInstance().changeScene(new VueLabyrinthePartielle(lab).getMazeScene());
+                    }else {
+                        Alert alert = new Alert(Alert.AlertType.ERROR);
+                        alert.setTitle("Erreur de paramètres");
+                        alert.setHeaderText("Paramètres impossibles !");
+                        alert.setContentText("Veuillez choisir des dimensions positives et avec au moins une supérieure à 1 !");
+                        alert.showAndWait();
+                }
+
                 });
                 buttons.add(button);
             }
