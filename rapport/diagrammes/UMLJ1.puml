@@ -1,0 +1,275 @@
+@startuml
+
+package "Modèle" as P1 {
+    package "generationLabyrinthe" as P1-1 {
+        package "Generators" {
+            package "AreaProceduralMaze" {
+                abstract "Area" as C27 {
+                    - COLL : ArrayList<boolean[][]>
+                    - dim_x : int
+                    - dim_y : int
+                    - data : boolean[][]
+                }
+            }
+            package "DiggedMaze" {
+                class "DiggedMazeGenerator" {
+                    - arrivee : Case
+                    - maze : boolean[][]
+                    - ROWS : int
+                    - COLS : int
+                    - mainDiggerBot : DiggerBot
+                    + fillMazeStructure( Labyrinthe : LabyrintheGenerique ) : void
+                    + getPertinentDirection ( startBranch : Case) : Direction
+                }
+                class "DiggerBot" as C28 {
+                    - TURNRIGHT : double
+                    - TURNLEFT : double
+                    - direction : Direction
+                    - timeToLive : int
+                    - localisation : Case
+                    + turn() : void
+                    + isInBound( x : int, y : int, lab LabyrintheGenerique) : boolean
+                    + canDigMore() : boolean
+                    + dig (lab : LabyrintheGenerique) : void
+
+                }
+            }
+            class "FullAleaGenerator" as C29 {
+                + fillMazeStructure( Labyrinthe : LabyrintheGenerique)  : void
+                - generateMaze( labyrinthe : LabyrintheGenerique) : void
+                - setMaze ( Labyrinthe : LabyrintheGenerique, maze : boolean[][]) : void
+            }
+            interface "MazeGenerator" as C30 {
+                + fillMazeStructure ( labyrinthe : LabyrintheGenerique) : void
+            }
+            class "MazeGeneratorPathFirstWallLast" as C30 {
+                + fillMazeStructure (lab : LabyrintheGenerique) : void
+                + fillWithWalls (lab : LabyrintheGenerique, path : List<Case>) :  void
+
+            }
+        }
+        package "parcours" {
+            class "ParcoursLargeur" as C31 {
+                distances : int[][]
+                lab : LabyrintheGenerique
+                maze : boolean[][]
+                rows : int
+                cols : int
+                + isCaseReachable( c : Case ) : boolean
+                + isInBound( x : int, y : int ) : boolean
+                +  getPathFromStart( arrivee : C ) : ArrayList<Case>
+                + computeBFS() : void
+            }
+            class "ParcoursPronfondeur" as C32 {
+                - MARKEDMAP : boolean[][]
+                + markCell( x : int, y : int) : void
+                + markCell(cell : Case)
+                + isMarked( x : int, y : int) : boolean
+                + isMarked( c : Case ) : boolean
+                + getCaseVoisine( targetCell : Case, Laby : LabyrintheGenerique) : Case
+                + getOnePath( laby :  LabyrintheGenerique) : List<Case>
+            }
+        }
+        class "LabyrintheNull" as C21 {
+            + movePlayer (d : Direction ) : boolean
+            + mazeOver() : boolean
+            + isWall( x : int, y : int) : boolean
+            + setWall(x : int, y : int) : boolean
+            + flushMaze( value : boolean ) : void
+            + isExit (x : int, y : int) : boolean
+            + isWithinMaze( x : int, y : int)
+            + flushMaze() : void
+            + notifyObserversMove() : void
+            + notifyObserversWin() : void
+            + addObserver( v : VueLabyrintheGenerique ) : boolean
+            + removeObserver( v : VueLabyrintheGenerique ) : boolean
+        }
+        Interface "LabyrintheRectangle" as C22 {
+        }
+        Enum "LabyrintheType" as C23 {
+            BASIQUE
+        }
+        abstract "MazeFactory" as C24 {
+            + {abstract} makeMaze(  height : int, width : int, difficulty : Difficulty, generator : MazeGenerator, LabyrintheType : LabyrintheType ) : LabyrintheGenerique
+            + {abstract} makeMaze(  height : int, width : int, depart : Case,  difficulty : Difficulty, generator : MazeGenerator, LabyrintheType : LabyrintheType ) : LabyrintheGenerique
+        }
+        class "SimpleMazeFactory" as C25 {
+            makeMaze(height : int, width : int, difficulty : Difficulty, generator : MazeGenerator, LabyrintheType : LabyrintheType ) : LabyrintheGenerique
+            makeMaze(  height : int, width : int, depart : Case,  difficulty : Difficulty, generator : MazeGenerator, LabyrintheType : LabyrintheType ) : LabyrintheGenerique
+        }
+        class "UseLabyrinthe" as C26 {
+            + {static} main(args: String[]) : void
+        }
+    }
+    package "gestionJoueur" as P1-2 {
+        class "Etape" as C17 {
+            - resultats : Medal[]
+            - CHALLENGENUMBER : 3 : int
+        }
+        class "Joueur" as C18 {
+            - {static} PATH : "./ressources" : String
+            - NOM : String
+            - derniereConnection : LocalDate
+            - progression : Progression
+            + dispoEtape() : int
+            + majDate() : void
+            + save() : void
+            + {static} Load (nom : String) : Joueur
+        }
+        Enum "Medal" as C19 {
+            GOLD{3]
+            SILVER{2}
+            BRONZE{1}
+            - LEVEL : int
+        }
+        class "Progression" as C20 {
+            - etapes : ArrayList<Etape>
+            + Iterator : Iterator<Etape>
+        }
+
+    }
+    package "gestionPartie" as P1-3 {
+        class "Case" as C12 {
+            - x : int
+            - y : int
+            + coordsMatch (x : int, y : int) : boolean
+            + {static} pickOtherRandomCase( c : Case, height : int, width : int )
+        }
+        Enum "Difficulty" as C13 {
+            EASY{0.2]
+            MEDIUM{0.3}
+            HARD{0.5}
+            - probabilityWall : double
+        }
+        Enum "Direction" as C14 {
+            UP,
+            RIGHT,
+            DOWN,
+            LEFT
+        }
+        class "Labyrinthe" as C15 {
+            - DEPART : Case
+            - ARRIVEE : Case
+            - maze : boolean[][]
+            - joueur : Case
+            - difficulty : Difficulty
+            - observers : ArrayList<VueLabyrintheGenerique>
+            - oneBestPath : ArrayList<Case>
+            - pathTaken : Queue<Case>
+            - medal : Medal
+            - bestSteps : int
+            - figureOutBestSteps() : void
+            + flushMaze( value : boolean ) : void
+            + toStringTerminal() : String
+            + move(c : Case ) : void
+            - movePlayer( x : int, y : int) : boolean
+            + movePlayer ( d : Direction ) : boolean
+            + checkMove (newX : int, newY : int) : void
+            + isWithinMaze( x : int, y :  int) : boolean
+            + mazeOver() : boolean
+            + isExit( x : int, y : int) : boolean
+            + isExit( x : Case ) : boolean
+            + isWall( x : int, y : int) : boolean
+            + setWall( x  : int, y : int) : boolean
+            + isWall(c : Case  ) : boolean
+            + attributeMedal () : void
+            + notifyObserversMove() : void
+            + notifyObserversWin() : void
+            + addObserver( v : VueLabyrintheGenerique ) : boolean
+            + removeObserver( v : VueLabyrintheGenerique ) : boolean
+            + flushMaze() : void
+        }
+        class "LabyrintheGenerique" as C16 {
+            + movePlayer ( d : Direction ) : boolean
+            + mazeOver() : boolean
+            + isWall( x : int, y : int) : boolean
+            + setWall( x  : int, y : int) : boolean
+            + flushMaze( value : boolean ) : void
+            + isExit( x : int, y : int) : boolean
+            + isWithinMaze( x : int, y :  int) : boolean
+            + notifyObserversMove() : void
+            + notifyObserversWin() : void
+            + addObserver( v : VueLabyrintheGenerique ) : boolean
+            + removeObserver( v : VueLabyrintheGenerique ) : boolean
+        }
+    }
+}
+
+package "Controlleur" as P2 {
+    class "ControlleurLabyrinthe" as C11 {
+        # modele : LabyrintheGenerique
+        + moveUp() : void
+        + moveDown() : void
+        + moveLeft() : void
+        + moveRight() : void
+    }
+}
+
+package "Vue" as P3 {
+    class "MenuLibre" as C2 {
+        - scene : Scene
+        + creerVueMenuLibre() : VBox
+    }
+    class "MenuPrincipal" as C3 {
+        - scene : Scene
+        + creerVueMenuPrinci() : VBox
+        - rendreBoutonNerveux(button : Button ) : void
+    }
+    class "MenuSelectionLabyrinthe" as C4 {
+        - scene : Scene
+        + creerVueMenuSelectionLaby( joueur : Joueur ) : VBox
+    }
+    class "SelectionEtape" as C5{
+        - scene: Scene
+        + creerVueSelectionEtape() : HBox
+    }
+    abstract "VueLabyrinthe" as C6 {
+        # mazeScene : Scene
+        # controlleur : ControlleurLabyrinthe
+        # maze : Rectangle[][]
+        # joueur : Rectangle
+        # mazeGrid : GridPane
+        # mazeStack : StackPane
+        + generateVictoryScene (modele : LabyrintheGenerique) : VBox
+        + {abstract} makeMazeLayer (modele : LabyrintheGenerique) : VBox
+        + {abstract} updateMove (modele : LabyrintheGenerique)  : void
+        + updateWin (modele : LabyrintheGenerique) : void
+    }
+    interface "VueLabyrintheGenerique" as C7 {
+        updateWin( modele : LabyrintheGenerique)
+        updateMove ( modele : LabyrintheGenerique)
+    }
+    class "VueLabyrinthePartielle" as C8 {
+        - RANGE : 2 : int
+        - miniMap : Rectangle[][]
+        + makeMazeLayer (modele : LabyrintheGenerique) : VBox
+        + makeMiniMap(cellSize : int) : void
+        + updateMiniMap( x : int, y : int, modele ; LabyrintheGenerique) : void
+        + updateMove ( modele : LabyrintheGenerique)  : void
+    }
+    class "VueLabyrintheTotale" as C9 {
+        # controlleur : ControlleurLabyrinthe
+        - maze : Rectangle[][]
+        - joueur : Rectangle
+        - mazeGrid : GridPane
+        - buttons : GridPane
+        - affichagePas : Label
+        - mazeStack : StackPane
+        - steps : int
+        + updateMove ( modele : LabyrintheGenerique) : void
+        + makeMoveButtons() : void
+        + redrawPlayer( x : int, y : int ) : void
+        + makeMazeLayer ( modele : LabyrintheGenerique) : VBox
+    }
+    class "VueMenuChargerProfil" as C10 {
+        - scene : Scene
+        - listJoueur : ListView<Joueur>
+        + creerVueMenuProfil() : VBox
+    }
+}
+
+class "App" as C1 {
+    + start( primaryStage : Stage) : void
+}
+
+@enduml
