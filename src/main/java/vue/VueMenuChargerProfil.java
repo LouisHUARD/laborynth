@@ -9,9 +9,16 @@ import game.GameManager;
 import game.StageManager;
 import modele.gestionJoueur.Joueur;
 
+import java.io.File;
+import java.io.IOException;
 import java.nio.file.Files;
+import java.nio.file.LinkOption;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.nio.file.attribute.FileTime;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.stream.Collectors;
 
 public class VueMenuChargerProfil {
@@ -60,6 +67,22 @@ public class VueMenuChargerProfil {
         return container;
     }
 
+    private class PlayerProfile{
+        private String name;
+        private FileTime fileDate;
+        public PlayerProfile(String pathfile) throws IOException {
+            new PlayerProfile(new File(pathfile));
+        }
+        public PlayerProfile(File  file) throws IOException {
+            name= file.getName();
+            fileDate = Files.getLastModifiedTime(Path.of(file.getPath()), LinkOption.NOFOLLOW_LINKS);
+        }
+        public String toString(){
+            return name+'\t'+fileDate;
+        }
+
+    }
+
     /**
      * Recharge la liste des profils depuis le dossier de sauvegarde réel
      */
@@ -69,12 +92,22 @@ public class VueMenuChargerProfil {
 
             Path dossierSaves = Paths.get(Joueur.getPath());
             if (Files.exists(dossierSaves)) {
-                listFichiers.getItems().addAll(
-                        Files.list(dossierSaves)
-                                .filter(Files::isRegularFile)
-                                .map(path -> path.getFileName().toString())
-                                .collect(Collectors.toList())
-                );
+                try{
+                    listFichiers.getItems().addAll(
+                                    Files.list(dossierSaves)
+                                            .filter(Files::isRegularFile)
+                                            .map(path -> {
+                                                try {
+                                                    return new PlayerProfile(path.toFile()).toString();
+                                                } catch (IOException e) {
+                                                    throw new RuntimeException(e);
+                                                }
+                                            })
+                            .collect(Collectors.toList()));
+
+                }catch(IOException e){}
+
+
             } else {
                 System.err.println("Dossier saves introuvable : " + dossierSaves);
             }
