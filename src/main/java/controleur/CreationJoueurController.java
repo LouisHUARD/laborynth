@@ -58,14 +58,6 @@ public class CreationJoueurController extends ParentController{
 
     }
 
-    public Alert returnAlert(Alert.AlertType type,String title,String headerText,String contentText){
-        Alert res=new Alert(type);
-        res.setTitle(title);
-        res.setHeaderText(headerText);
-        res.setContentText(contentText);
-        return res;
-    }
-
 
 
 }
