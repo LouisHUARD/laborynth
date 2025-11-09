@@ -1,7 +1,6 @@
 package controleur;
 
-public class MenuController {
-
+public class MenuController extends ParentController
 
 
 }

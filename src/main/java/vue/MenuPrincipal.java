@@ -1,5 +1,6 @@
 package vue;
 
+import controleur.MenuController;
 import game.GameManager;
 import game.StageManager;
 import javafx.geometry.Pos;
@@ -17,20 +18,19 @@ import java.util.Objects;
 
 
 public class MenuPrincipal {
-    public Scene getScene;
     private Scene scene;
+    private MenuController controller;
 
     public MenuPrincipal() {
-        VBox conteneur = creerVueMenuPrinci();
+        VBox conteneur = creerVueMenuPrincipal();
         this.scene = new Scene(conteneur, 400, 400);
+        this.controller= new MenuController();
         scene.getStylesheets().add(
                 Objects.requireNonNull(getClass().getResource("/style.css")).toExternalForm()
         );
-
-
     }
 
-    public VBox creerVueMenuPrinci() {
+    public VBox creerVueMenuPrincipal() {
         VBox container = new VBox(10);
         Label titre = new Label("Labo-Rynth");
         titre.getStyleClass().add("titre");
@@ -40,7 +40,7 @@ public class MenuPrincipal {
 
         Button btnLibre = new Button("Lancer Partie : Libre");
         btnLibre.setOnAction(e -> {
-            StageManager.getInstance().changeScene(new MenuLibre().getScene());
+            controller.changeScene(TypeVue.MENU_LIBRE);
         });
 
         Button btnProgression = new Button("Lancer Partie : Progression");
@@ -64,43 +64,32 @@ public class MenuPrincipal {
 
         Button btnCharge = new Button("Charger Profil");
         btnCharge.setOnAction(e -> {
-            StageManager.getInstance().changeScene(new VueMenuChargerProfil().getScene());
+            controller.changeScene(TypeVue.CHARGER_PROFIL);
         });
         Button btnCreer = new Button("Créer Profil");
         btnCreer.setOnAction(e -> {
-            StageManager.getInstance().changeScene(new VueCreationJoueur().getScene());
+            controller.changeScene(TypeVue.CREER_JOUEUR);
         });
 
         container.setAlignment(Pos.CENTER);
         container.getChildren().addAll(titre,btnLibre,btnProgression,labelProfil,btnCharge,btnCreer);
 
-//        rendreBoutonNerveux(btnLibre);
-//        rendreBoutonNerveux(btnProgression);
-//        rendreBoutonNerveux(btnCharge);
-//        rendreBoutonNerveux(btnCreer);
+//        StyleEffects.rendreBoutonNerveux(btnLibre);
+//        StyleEffects.rendreBoutonNerveux(btnProgression);
+//        StyleEffects.rendreBoutonNerveux(btnCharge);
+//        StyleEffects.rendreBoutonNerveux(btnCreer);
 
         HBox quitButtonBox=new HBox();
         quitButtonBox.setAlignment(Pos.CENTER);
         Button quitButton=new Button("Quitter");
         quitButton.setOnAction(e->{
-            StageManager.getInstance().getPrimaryStage().close();
+            controller.closeApp();
         });
         quitButtonBox.getChildren().add(quitButton);
         container.getChildren().add(quitButtonBox);
 
         return container;
     }
-
-    private void rendreBoutonNerveux(Button bouton) {
-        bouton.setOnMouseEntered(e -> {
-            TranslateTransition t = new TranslateTransition(Duration.millis(40), bouton);
-            t.setByX(5);
-            t.setAutoReverse(true);
-            t.setCycleCount(6);
-            t.play();
-        });
-    }
-
 
     public Scene getScene() {
         return scene;

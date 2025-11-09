@@ -7,6 +7,7 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.ListView;
 import modele.gestionJoueur.Joueur;
 import vue.MenuPrincipal;
+import vue.TypeVue;
 
 import java.io.File;
 import java.io.IOException;
@@ -81,7 +82,7 @@ public class ChargementJoueursController extends ParentController{
         }
         try {
             GameManager.getInstance().loadJoueur(selection);
-            StageManager.getInstance().changeScene(new MenuPrincipal().getScene());
+            changeScene(TypeVue.MENU_PRINCIPAL);
         } catch (Exception e) {
             e.printStackTrace();
             returnAlert(Alert.AlertType.ERROR, "Erreur","", "Impossible de charger le profil : " + e.getMessage());
@@ -93,10 +94,10 @@ public class ChargementJoueursController extends ParentController{
      */
     public void chargerProfilSelectionne(){
         String selection = getSelectedProfile();
-        Alert   alert = confirmationChargementProfil(selection);
+        Alert alert = confirmationChargementProfil(selection);
         if(alert.getAlertType().equals(Alert.AlertType.CONFIRMATION)){
             GameManager.getInstance().loadJoueur(selection);
-            StageManager.getInstance().changeScene(new MenuPrincipal().getScene());
+            changeScene(TypeVue.MENU_PRINCIPAL);
         }
         popAlert(alert);
     }
