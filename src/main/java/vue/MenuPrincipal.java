@@ -13,11 +13,12 @@ import javafx.scene.layout.*;
 
 import javafx.animation.*;
 import javafx.util.Duration;
+import vue.style.StyleEffects;
 
 import java.util.Objects;
 
 
-public class MenuPrincipal {
+public class MenuPrincipal implements IVue{
     private Scene scene;
     private MenuController controller;
 
@@ -25,9 +26,7 @@ public class MenuPrincipal {
         VBox conteneur = creerVueMenuPrincipal();
         this.scene = new Scene(conteneur, 400, 400);
         this.controller= new MenuController();
-        scene.getStylesheets().add(
-                Objects.requireNonNull(getClass().getResource("/style.css")).toExternalForm()
-        );
+        StyleEffects.applyCSS(this,scene,"");
     }
 
     public VBox creerVueMenuPrincipal() {
