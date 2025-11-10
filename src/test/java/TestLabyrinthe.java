@@ -1,7 +1,7 @@
 import modele.gestionPartie.Case;
 import modele.gestionPartie.Difficulty;
 import modele.gestionPartie.Direction;
-import modele.gestionPartie.Labyrinthe;
+import modele.gestionPartie.LabyrintheImparfait;
 
 import org.junit.jupiter.api.*;
 
@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class TestLabyrinthe {
 
-    private Labyrinthe lab;
+    private LabyrintheImparfait lab;
     private boolean[][] maze;
     private Case depart;
     private Case arrivee;
@@ -25,7 +25,7 @@ public class TestLabyrinthe {
                 {false, true,  false, false, false},
                 {false, false, false, false, false}
         };
-        lab = new Labyrinthe(5,5, Difficulty.EASY);
+        lab = new LabyrintheImparfait(5,5, Difficulty.EASY);
         lab.setMaze(maze);
         depart = new Case(0, 0);
         arrivee = new Case(4, 4);

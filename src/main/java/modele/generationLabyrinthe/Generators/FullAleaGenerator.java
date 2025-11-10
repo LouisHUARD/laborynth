@@ -46,7 +46,7 @@ public class FullAleaGenerator implements MazeGenerator {
     private void setMaze(LabyrintheGenerique labyrinthe,boolean[][] maze) {
         for(int x=0;x< labyrinthe.getHeight();x++){
             for(int y=0;y< labyrinthe.getWidth();y++){
-                if(maze[x][y]){labyrinthe.setWall(x,y);}
+                if(maze[x][y]){labyrinthe.setWall(x,y,x,y);}//TODO Revoir avec jerome
             }
         }
     }

@@ -1,6 +1,5 @@
 package modele.generationLabyrinthe.parcours;
 
-import modele.gestionPartie.Labyrinthe;
 import modele.gestionPartie.Case;
 import modele.gestionPartie.LabyrintheGenerique;
 
@@ -71,7 +70,7 @@ public class ParcoursProfondeur {
             if(
                     !this.isMarked(voisinValide) //En enlevant cette condition, on peut réduire la taille des chemins, mais on perd la capacité de revenir en arrière.
                             &&
-                    !laby.isWall(voisinValide.getX(),voisinValide.getY())
+                    !laby.isWall(targetCell.getX(), targetCell.getY(),voisinValide.getX(),voisinValide.getY())
             ){
                 return voisinValide;
             }

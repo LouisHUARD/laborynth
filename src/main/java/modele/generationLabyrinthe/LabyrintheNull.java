@@ -5,9 +5,19 @@ import modele.gestionPartie.Case;
 import modele.gestionPartie.Difficulty;
 import modele.gestionPartie.Direction;
 import modele.gestionPartie.LabyrintheGenerique;
+import modele.gestionPartie.exceptions.MoveException;
 import vue.VueLabyrintheGenerique;
 
-public class LabyrintheNull implements LabyrintheGenerique {
+public class LabyrintheNull extends LabyrintheGenerique {
+    protected LabyrintheNull() {
+        super();
+    }
+
+    @Override
+    public void figureOutBestSteps() {}
+
+    @Override
+    public void checkMove(int oldX, int oldY, int newX, int newY) throws MoveException {}
 
     @Override
     public boolean movePlayer(Direction d) {
@@ -20,12 +30,12 @@ public class LabyrintheNull implements LabyrintheGenerique {
     }
 
     @Override
-    public boolean isWall(int x, int y) {
+    public boolean isWall(int x, int y, int newX, int newY) {
         return false;
     }
 
     @Override
-    public boolean setWall(int x, int y) {
+    public boolean setWall(int x, int y, int newX, int newY) {
         return false;
     }
 
@@ -104,6 +114,11 @@ public class LabyrintheNull implements LabyrintheGenerique {
     @Override
     public void notifyObserversWin() {
 
+    }
+
+    @Override
+    public boolean isNull() {
+        return true;
     }
 
 

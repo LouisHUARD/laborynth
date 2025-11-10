@@ -85,7 +85,7 @@ public class VueLabyrinthePartielle extends VueLabyrinthe{
             for(int col=y-RANGE;col<=(y+RANGE);col++){
                 Rectangle toRedraw=this.miniMap[ligne-(x-RANGE)][col-(y-RANGE)];
                 try {
-                    if(modele.isWall(ligne,col)){
+                    if(modele.isWall(ligne,col,ligne,col)){//TODO Revoir avec Jerome
                         toRedraw.setFill(Color.BLACK);
                     }else if(modele.isExit(ligne,col)){
                         toRedraw.setFill(Color.GREEN);

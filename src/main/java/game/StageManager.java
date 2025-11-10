@@ -2,9 +2,6 @@ package game;
 
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-import modele.gestionPartie.Labyrinthe;
-import vue.MenuPrincipal;
-import vue.VueLabyrintheTotale;
 
 public class StageManager {
     private static StageManager stageManager;

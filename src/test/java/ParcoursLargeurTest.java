@@ -2,19 +2,18 @@ import modele.generationLabyrinthe.exceptions.UnreachablePlaceException;
 import modele.generationLabyrinthe.parcours.ParcoursLargeur;
 import modele.gestionPartie.Case;
 import modele.gestionPartie.Difficulty;
-import modele.gestionPartie.Labyrinthe;
+import modele.gestionPartie.LabyrintheImparfait;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.ArrayList;
-import java.util.List;
 
 
 public class ParcoursLargeurTest {
 
-    private Labyrinthe lab;
+    private LabyrintheImparfait lab;
     private boolean[][] maze;
     private Case depart;
     private Case arrivee;
@@ -42,7 +41,7 @@ public class ParcoursLargeurTest {
                 {false, true,  false, false, false},
                 {false, false, false, false, false}
         };
-        lab = new Labyrinthe(5,5, Difficulty.EASY);
+        lab = new LabyrintheImparfait(5,5, Difficulty.EASY);
         lab.setMaze(maze);
         depart = new Case(0, 0);
         arrivee = new Case(4, 4);

@@ -2,14 +2,11 @@ package modele.generationLabyrinthe.parcours;
 
 import modele.generationLabyrinthe.exceptions.UnreachablePlaceException;
 import modele.gestionPartie.Case;
-import modele.gestionPartie.Labyrinthe;
 import modele.gestionPartie.LabyrintheGenerique;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.Queue;
-import java.util.stream.Collectors;
 
 public class ParcoursLargeur {
     /**
@@ -18,13 +15,11 @@ public class ParcoursLargeur {
      */
     int[][] distances;
     LabyrintheGenerique labyrinthe;
-    boolean[][] maze;
     int rows,cols;
 
 
     public ParcoursLargeur(LabyrintheGenerique lab, Case depart) {
         this.labyrinthe = lab;
-        maze=getMaze();
         rows=lab.getHeight();
         cols=lab.getWidth();
         computeBFS();
@@ -57,9 +52,9 @@ public class ParcoursLargeur {
     public boolean isCaseReachable(Case c){
         return getDistance(c)!=-1;
     }
-    public boolean isInBounds(int x, int y){
-        return x>=0 && y>=0 && x<rows && y<cols;
-    }
+//    public boolean isInBounds(int x, int y){
+//        return x>=0 && y>=0 && x<rows && y<cols;
+//    }
 
     /**
      *
@@ -103,12 +98,15 @@ public class ParcoursLargeur {
      */
     public ArrayList<Case> getNeighbors(Case c){
         ArrayList<Case> neighbors=new ArrayList<>();
+        int x=c.getX();
+        int y=c.getY();
+        int[][] neighborCoords=new int[][]{{x,y+1},{x+1,y+1},{x,y-1},{x-1,y}};
 
-        if(isInBounds(c.getX(),c.getY()+1)&& !getMaze()[c.getX()][c.getY()+1]){neighbors.add(new Case(c.getX(),c.getY()+1));}
-        if(isInBounds(c.getX()+1,c.getY())&& !getMaze()[c.getX()+1][c.getY()]){neighbors.add(new Case(c.getX()+1,c.getY()));}
-        if(isInBounds(c.getX(),c.getY()-1)&& !getMaze()[c.getX()][c.getY()-1]){neighbors.add(new Case(c.getX(),c.getY()-1));}
-        if(isInBounds(c.getX()-1,c.getY())&& !getMaze()[c.getX()-1][c.getY()]){neighbors.add(new Case(c.getX()-1,c.getY()));}
-
+        for(int[] coord:neighborCoords){
+            if((labyrinthe.isWithinMaze(coord[0],coord[1]))&&(!labyrinthe.isWall(x,y,coord[0],coord[1]))){
+                neighbors.add(new Case(coord[0],coord[1]));
+            }
+        }
         return neighbors;
     }
 
@@ -125,11 +123,15 @@ public class ParcoursLargeur {
                 distances[i][j]=-1;
             }
         }
-        if (!isInBounds(depart.getX(),depart.getY())) {
+        if (!labyrinthe.isWithinMaze(depart.getX(), depart.getY())) {
             throw new IllegalArgumentException("Depart hors bornes: " + depart);
         }
-        if (getMaze()[depart.getX()][depart.getY()]) {
+//        if (getMaze()[depart.getX()][depart.getY()]) {
+        if(labyrinthe.isWall(depart.getX(),depart.getY(),depart.getX(),depart.getY())){
             throw new IllegalArgumentException("Depart est un mur: " + depart);
+        }
+        if(this.getNeighbors(depart).isEmpty()){
+            throw new IllegalArgumentException("Depart est entoure de murs : " + depart);
         }
         distances[depart.getX()][depart.getY()]=0;
 
@@ -148,14 +150,14 @@ public class ParcoursLargeur {
         }
     }
 
-    public boolean[][] getMaze(){
-        boolean[][] maze=new boolean[rows][cols];
-        for(int i=0;i<rows;i++){
-            for(int j=0;j<cols;j++){
-                maze[i][j]= labyrinthe.isWall(i,j);
-            }
-        }
-        return maze;
-    }
+//    public boolean[][] getMaze(){
+//        boolean[][] maze=new boolean[rows][cols];
+//        for(int i=0;i<rows;i++){
+//            for(int j=0;j<cols;j++){
+//                maze[i][j]= labyrinthe.isWall(i,j);
+//            }
+//        }
+//        return maze;
+//    }
 
 }

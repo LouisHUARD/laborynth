@@ -1,19 +1,18 @@
 import modele.generationLabyrinthe.parcours.ParcoursProfondeur;
 import modele.gestionPartie.Case;
 import modele.gestionPartie.Difficulty;
-import modele.gestionPartie.Labyrinthe;
+import modele.gestionPartie.LabyrintheImparfait;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-import java.util.ArrayList;
 import java.util.List;
 
 
 public class ParcoursProfondeurTest {
 
-    private Labyrinthe lab;
+    private LabyrintheImparfait lab;
     private boolean[][] maze;
     private boolean[][] notValidMaze;
     private Case depart;
@@ -53,7 +52,7 @@ public class ParcoursProfondeurTest {
                 {false,true,false,false,true},
                 {false,true,false,true,true},
                 {false,true,false,false,false}};
-        lab = new Labyrinthe(5,5, Difficulty.EASY);
+        lab = new LabyrintheImparfait(5,5, Difficulty.EASY);
         lab.setMaze(maze);
         depart = new Case(0, 0);
         arrivee = new Case(4, 4);

@@ -4,14 +4,14 @@ import modele.generationLabyrinthe.Generators.FullAleaGenerator;
 import modele.generationLabyrinthe.parcours.ParcoursLargeur;
 import modele.gestionPartie.Direction;
 import modele.gestionPartie.Difficulty;
-import modele.gestionPartie.Labyrinthe;
+import modele.gestionPartie.LabyrintheImparfait;
 
 import java.util.Scanner;
 
 public class UseLabyrinthe {
     public static void main(String[] args){
         SimpleMazeFactory mazeFactory = new SimpleMazeFactory();
-        Labyrinthe lab= (Labyrinthe) mazeFactory.makeMaze(10,20,Difficulty.MEDIUM,new FullAleaGenerator(), LabyrintheType.BASIQUE);
+        LabyrintheImparfait lab= (LabyrintheImparfait) mazeFactory.makeMaze(10,20,Difficulty.MEDIUM,new FullAleaGenerator(), LabyrintheType.BASIQUE);
         Scanner sc = new Scanner(System.in);
         ParcoursLargeur pl= new ParcoursLargeur(lab,lab.getEntrance());
         String dist="";

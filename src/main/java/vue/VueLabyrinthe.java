@@ -110,7 +110,7 @@ public abstract class VueLabyrinthe implements VueLabyrintheGenerique{
                 Rectangle rect=new Rectangle();
                 rect.setHeight(cellSize);
                 rect.setWidth(cellSize);
-                if(modele.isWall(lin,col)){
+                if(modele.isWall(lin,col,lin,col)){//TODO Revoir avec Jerome
                     rect.setFill(Color.BLACK);
                 }else {
                     rect.setFill(Color.WHITE);

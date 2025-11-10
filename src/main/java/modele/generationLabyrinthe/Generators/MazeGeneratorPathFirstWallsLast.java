@@ -59,7 +59,7 @@ public class MazeGeneratorPathFirstWallsLast implements MazeGenerator {
 
         while(wallsPlaced<wallNumber){
             Case wall=cells.remove(0);
-            lab.setWall(wall.getX(),wall.getY());
+            lab.setWall(wall.getX(),wall.getY(),wall.getX(),wall.getY());//TODO Revoir avec Jerome
             wallsPlaced++;
         }
 //        lab.setMaze(maze);
