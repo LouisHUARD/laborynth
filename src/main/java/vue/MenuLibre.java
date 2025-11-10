@@ -14,7 +14,7 @@ import modele.gestionPartie.LabyrintheGenerique;
 import java.util.ArrayList;
 import java.util.List;
 
-public class MenuLibre {
+public class MenuLibre implements IVue {
          private Scene scene;
 
         private TextField largeur;
@@ -86,7 +86,7 @@ public class MenuLibre {
                     int height= Integer.parseInt(longueur.getText());
                     if((width>0 && height>0)&&((width>1)||height>1)){
                             LabyrintheGenerique lab= GameManager.getInstance().lancePartieLibre(width,height,copy,new MazeGeneratorPathFirstWallsLast());
-                            StageManager.getInstance().changeScene(new VueLabyrintheTotale(lab).getMazeScene());
+                            StageManager.getInstance().changeScene(new VueLabyrintheTotale(lab).getScene());
                     }else {
                         Alert alert = new Alert(Alert.AlertType.ERROR);
                         alert.setTitle("Erreur de paramètres");

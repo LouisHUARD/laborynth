@@ -14,7 +14,7 @@ import modele.gestionJoueur.Progression;
 import java.io.File;
 import java.util.Arrays;
 
-public class VueCreationJoueur {
+public class VueCreationJoueur implements IVue {
     private Scene scene;
     private CreationJoueurController controller;
 

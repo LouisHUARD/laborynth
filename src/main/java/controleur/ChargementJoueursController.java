@@ -39,7 +39,7 @@ public class ChargementJoueursController extends ParentController{
             fileDate = Files.getLastModifiedTime(Path.of(file.getPath()), LinkOption.NOFOLLOW_LINKS);
         }
         public String toString(){
-            return name+'\t'+fileDate;
+            return name+'\t'+(fileDate+"").split("T")[0];
         }
 
     }

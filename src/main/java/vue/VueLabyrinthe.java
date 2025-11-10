@@ -92,7 +92,7 @@ public abstract class VueLabyrinthe implements VueLabyrintheGenerique{
     }
 
     @Override
-    public Scene getMazeScene() {
+    public Scene getScene() {
         return mazeScene;
     }
 
