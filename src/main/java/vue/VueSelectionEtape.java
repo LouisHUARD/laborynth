@@ -1,5 +1,6 @@
 package vue;
 
+import controleur.SelectionEtapeController;
 import game.GameManager;
 import game.StageManager;
 import javafx.geometry.Pos;
@@ -10,45 +11,29 @@ import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.*;
 
 public class VueSelectionEtape {
-         private Scene scene;
-
+        private Scene scene;
+        private SelectionEtapeController controller;
 
         public VueSelectionEtape(Joueur joueur) {
             VBox conteneur = creerVueMenuSelectionLaby(joueur);
             this.scene = new Scene(conteneur, 400, 400);
+            this.controller = new SelectionEtapeController();
      }
 
-        public VBox creerVueMenuSelectionLaby(Joueur joueur) {
+     public VBox creerVueMenuSelectionLaby(Joueur joueur) {
+            controller = new SelectionEtapeController();
+            controller.genererEtapesJoueur();
+
             VBox container = new VBox(15);
             HBox buttons = new HBox(10);
-            for ( int i = 0; i < joueur.dispoEtape(); i++){
-                Button btnEtape = new Button("Etape " + (i+1));
 
-                int etape=i; //nécessaire car lambda
-                btnEtape.setOnAction(e -> {
-                    GameManager.getInstance().setEtape(etape);
-                    StageManager.getInstance().changeScene(new VueSelectionDefi().getScene());
-                });
+            buttons.getChildren().addAll(controller.genererEtapesJoueur());
 
-                buttons.getChildren().add(btnEtape);
-            }
-            Button futureEtape=new Button("Etape "+(joueur.dispoEtape()+1));
-            futureEtape.setDisable(true);
-            buttons.getChildren().add(futureEtape);
-            ScrollPane scroll = new ScrollPane();
-            scroll.setContent(buttons);
-            buttons.setSpacing(10);
-            buttons.setAlignment(Pos.CENTER);
+            ScrollPane scroll = controller.genererScroll(buttons);
 
-            HBox quitButtonBox=new HBox();
-            quitButtonBox.setAlignment(Pos.CENTER_RIGHT);
-            Button quitButton=new Button("Quitter");
-            quitButton.setOnAction(e->{
-                StageManager.getInstance().changeScene(new VueMenuPrincipal().getScene());
-            });
-            quitButtonBox.getChildren().add(quitButton);
+            HBox quitButtonBox=controller.genererBoutonQuitter();
 
-            container.getChildren().addAll(scroll,quitButtonBox);
+            container.getChildren().addAll(buttons,scroll,quitButtonBox);
 
             return container;
         }

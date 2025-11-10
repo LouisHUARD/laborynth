@@ -1,15 +1,23 @@
 package vue;
 
+import game.GameManager;
+import game.StageManager;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import javafx.util.converter.IntegerStringConverter;
+import modele.generationLabyrinthe.Generators.MazeGeneratorPathFirstWallsLast;
 import modele.gestionPartie.Difficulty;
+import modele.gestionPartie.LabyrintheGenerique;
+
 import java.util.ArrayList;
 import java.util.List;
-
 import controleur.FreeModeController;
+
+public class VueMenuLibre implements IVue {
+         private Scene scene;
+
 
 public class VueMenuLibre {
 
