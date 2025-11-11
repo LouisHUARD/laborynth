@@ -10,7 +10,7 @@ import modele.gestionPartie.Case;
 import modele.gestionPartie.Difficulty;
 import modele.gestionPartie.Labyrinthe;
 import modele.gestionPartie.LabyrintheGenerique;
-import vue.MenuPrincipal;
+import vue.VueMenuPrincipal;
 import vue.VueLabyrintheGenerique;
 import vue.VueLabyrinthePartielle;
 import vue.VueLabyrintheTotale;
@@ -25,7 +25,7 @@ public class App extends Application {
         Joueur j=new Joueur("test");
         j.save();
 
-        StageManager.getInstance().changeScene(new MenuPrincipal().getScene());
+        StageManager.getInstance().changeScene(new VueMenuPrincipal().getScene());
 
         primaryStage.show();
 

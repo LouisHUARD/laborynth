@@ -44,7 +44,7 @@ public class VueSelectionEtape {
             quitButtonBox.setAlignment(Pos.CENTER_RIGHT);
             Button quitButton=new Button("Quitter");
             quitButton.setOnAction(e->{
-                StageManager.getInstance().changeScene(new MenuPrincipal().getScene());
+                StageManager.getInstance().changeScene(new VueMenuPrincipal().getScene());
             });
             quitButtonBox.getChildren().add(quitButton);
 

@@ -11,17 +11,14 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.*;
 
 
-import javafx.animation.*;
-import javafx.util.Duration;
-
 import java.util.Objects;
 
 
-public class MenuPrincipal {
+public class VueMenuPrincipal {
     private Scene scene;
     private MenuController controller;
 
-    public MenuPrincipal() {
+    public VueMenuPrincipal() {
         VBox conteneur = creerVueMenuPrincipal();
         this.scene = new Scene(conteneur, 400, 400);
         this.controller= new MenuController();

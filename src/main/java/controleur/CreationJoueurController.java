@@ -5,7 +5,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.TextField;
 import modele.gestionJoueur.Joueur;
 import modele.gestionJoueur.Progression;
-import vue.MenuPrincipal;
+import vue.VueMenuPrincipal;
 import vue.TypeVue;
 
 import java.io.File;
@@ -60,6 +60,8 @@ public class CreationJoueurController extends ParentController{
 
     }
 
-
+    public void activateQuitButton(){
+        StageManager.getInstance().changeScene(new VueMenuPrincipal().getScene());
+    }
 
 }

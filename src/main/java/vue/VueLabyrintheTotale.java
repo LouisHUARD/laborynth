@@ -1,5 +1,4 @@
 package vue;
-import game.StageManager;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;

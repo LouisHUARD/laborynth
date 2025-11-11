@@ -1,33 +1,29 @@
 package vue;
 
 import game.GameManager;
-import game.StageManager;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
-import modele.generationLabyrinthe.Generators.FullAleaGenerator;
-import modele.generationLabyrinthe.Generators.MazeGenerator;
-import modele.generationLabyrinthe.Generators.MazeGeneratorPathFirstWallsLast;
 import modele.gestionJoueur.Medal;
 import modele.gestionPartie.Difficulty;
-import modele.gestionPartie.LabyrintheGenerique;
-
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
+
+import controleur.SelectChallController;
 
 public class VueSelectionDefi {
          private Scene scene;
         // private game.StageManager stageManager;
+        private SelectChallController controlleur;
 
         public VueSelectionDefi() {
             VBox conteneur = creerVueSelectionDefi();
             this.scene = new Scene(conteneur, 400, 400);
+            controlleur = new SelectChallController();
     }
 
     public VBox creerVueSelectionDefi() {
@@ -72,7 +68,7 @@ public class VueSelectionDefi {
             quitButtonBox.setAlignment(Pos.CENTER_RIGHT);
             Button quitButton=new Button("Quitter");
             quitButton.setOnAction(e->{
-                StageManager.getInstance().changeScene(new VueSelectionEtape(GameManager.getInstance().getJoueurActif()).getScene());
+                controlleur.activateQuitButton();
             });
             quitButtonBox.getChildren().add(quitButton);
             biggerContainer.getChildren().addAll(container,quitButtonBox);
@@ -91,33 +87,7 @@ public class VueSelectionDefi {
                 Button diffButton=new Button(d.name());
                 int nDefi=cpt;
                 diffButton.setOnAction(e->{
-                    int etape=GameManager.getInstance().getEtape();
-
-                    GameManager.getInstance().setDefi(nDefi);
-
-
-                    MazeGenerator generator;
-                    switch (etape){
-                        case 0:
-                            generator=new FullAleaGenerator();
-                            break;
-                        case 1:
-                            generator=new MazeGeneratorPathFirstWallsLast();
-                            break;
-                        default:
-                            List<MazeGenerator> generators=new ArrayList<>(List.of(new MazeGeneratorPathFirstWallsLast(),new FullAleaGenerator()));
-                            Collections.shuffle(generators);
-                            generator=generators.get(0);
-                            break;
-                    }
-                    LabyrintheGenerique lab=GameManager.getInstance().lancerLabyrintheProgression(etape,nDefi,generator);
-
-                    if(GameManager.getInstance().getEtape()<2){
-                        StageManager.getInstance().changeScene(new VueLabyrintheTotale(lab).getMazeScene());
-                    }else {
-                        StageManager.getInstance().changeScene(new VueLabyrinthePartielle(lab).getMazeScene());
-                    }
-
+                    controlleur.activateDiffButton(nDefi);
                 });
                 diffButtons.add(diffButton);
                 cpt++;

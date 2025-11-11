@@ -32,11 +32,11 @@ public abstract class ParentController {
 
             case CREER_JOUEUR -> new VueCreationJoueur().getScene();
             case CHARGER_PROFIL -> new VueMenuChargerProfil().getScene();
-            case MENU_LIBRE -> new MenuLibre().getScene();
+            case MENU_LIBRE -> new VueMenuLibre().getScene();
             //case CHOIX_ETAPE -> new VueSelectionEtape().getScene();
             case CHOIX_DEFI -> new VueSelectionDefi().getScene();
             //case PARTIE_LABYRINTHE -> new VueLabyrintheTotale().getMazeScene();
-            default -> new MenuPrincipal().getScene();
+            default -> new VueMenuPrincipal().getScene();
         };
         StageManager.getInstance().changeScene(newScene);
     }
