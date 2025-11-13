@@ -13,6 +13,7 @@ import javafx.scene.layout.*;
 
 import javafx.animation.*;
 import javafx.util.Duration;
+import vue.maze_canva.VuePartieLabyrintheParfait;
 import vue.style.StyleEffects;
 
 import java.util.Objects;
@@ -26,7 +27,7 @@ public class VueMenuPrincipal implements IVue{
         VBox conteneur = creerVueMenuPrincipal();
         this.scene = new Scene(conteneur, 400, 400);
         this.controller= new MenuController();
-        StyleEffects.applyCSS(this,scene,"");
+        StyleEffects.applyCSS(this,scene,"/style.css");
     }
 
     public VBox creerVueMenuPrincipal() {
@@ -69,9 +70,13 @@ public class VueMenuPrincipal implements IVue{
         btnCreer.setOnAction(e -> {
             controller.changeScene(TypeVue.CREER_JOUEUR);
         });
+        Button btnTest = new Button("Test Graophique");
+        btnTest.setOnAction(e -> {
+            StageManager.getInstance().changeScene(new VuePartieLabyrintheParfait().getScene());
+        });
 
         container.setAlignment(Pos.CENTER);
-        container.getChildren().addAll(titre,btnLibre,btnProgression,labelProfil,btnCharge,btnCreer);
+        container.getChildren().addAll(titre,btnLibre,btnProgression,labelProfil,btnCharge,btnCreer,btnTest);
 
 //        StyleEffects.rendreBoutonNerveux(btnLibre);
 //        StyleEffects.rendreBoutonNerveux(btnProgression);
@@ -86,6 +91,8 @@ public class VueMenuPrincipal implements IVue{
         });
         quitButtonBox.getChildren().add(quitButton);
         container.getChildren().add(quitButtonBox);
+
+
 
         return container;
     }

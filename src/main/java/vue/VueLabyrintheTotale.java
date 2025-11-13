@@ -7,6 +7,7 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import modele.gestionPartie.LabyrintheGenerique;
+import vue.style.StyleEffects;
 
 
 public class VueLabyrintheTotale extends VueLabyrinthe {
@@ -17,6 +18,7 @@ public class VueLabyrintheTotale extends VueLabyrinthe {
 
     public VueLabyrintheTotale(LabyrintheGenerique modele) {
         super(modele);
+
     }
 
 

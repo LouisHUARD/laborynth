@@ -10,6 +10,7 @@ import javafx.util.converter.IntegerStringConverter;
 import modele.generationLabyrinthe.Generators.MazeGeneratorPathFirstWallsLast;
 import modele.gestionPartie.Difficulty;
 import modele.gestionPartie.LabyrintheGenerique;
+import vue.style.StyleEffects;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -17,11 +18,6 @@ import controleur.FreeModeController;
 
 public class VueMenuLibre implements IVue {
          private Scene scene;
-
-
-public class VueMenuLibre {
-
-    private Scene scene;
 
         private TextField largeur;
         private TextField longueur;
@@ -32,7 +28,9 @@ public class VueMenuLibre {
         this.controlleur=new FreeModeController();
         VBox conteneur = creerVueMenuLibre();
         this.scene = new Scene(conteneur, 400, 400);
-    }
+        StyleEffects.applyCSS(this,scene,"/style.css");
+
+        }
 
     public VBox creerVueMenuLibre() {
             VBox container = new VBox(20);

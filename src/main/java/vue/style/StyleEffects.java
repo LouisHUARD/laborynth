@@ -18,7 +18,7 @@ public class StyleEffects {
             t.play();
         });
     }
-    public static void applyCSS(IVue vue, Scene scene, String pathSheet){
+    public static void applyCSS(IVue vue,Scene scene, String pathSheet){
         scene.getStylesheets().add(
                 Objects.requireNonNull(vue.getClass().getResource(pathSheet)).toExternalForm()
         );

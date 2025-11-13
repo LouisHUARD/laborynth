@@ -9,8 +9,9 @@ import modele.gestionJoueur.Joueur;
 import javafx.scene.control.Button;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.*;
+import vue.style.StyleEffects;
 
-public class VueSelectionEtape {
+public class VueSelectionEtape implements IVue {
         private Scene scene;
         private SelectionEtapeController controller;
 
@@ -18,7 +19,9 @@ public class VueSelectionEtape {
             VBox conteneur = creerVueMenuSelectionLaby(joueur);
             this.scene = new Scene(conteneur, 400, 400);
             this.controller = new SelectionEtapeController();
-     }
+            StyleEffects.applyCSS(this,scene,"/style.css");
+
+        }
 
      public VBox creerVueMenuSelectionLaby(Joueur joueur) {
             controller = new SelectionEtapeController();

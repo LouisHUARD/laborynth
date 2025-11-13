@@ -1,5 +1,6 @@
 package vue;
 
+import controleur.SelectionDefiController;
 import game.GameManager;
 import game.StageManager;
 import javafx.geometry.Pos;
@@ -15,15 +16,19 @@ import modele.generationLabyrinthe.Generators.MazeGeneratorPathFirstWallsLast;
 import modele.gestionJoueur.Medal;
 import modele.gestionPartie.Difficulty;
 import modele.gestionPartie.LabyrintheGenerique;
+import vue.style.StyleEffects;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
-
 import controleur.SelectChallController;
+public class VueSelectionDefi implements IVue{
+        private Scene scene;
+        private SelectChallController controller;
 
-public class VueSelectionDefi {
+
+public class VueSelectionDefi implements IVue {
          private Scene scene;
         // private game.StageManager stageManager;
         private SelectChallController controlleur;
@@ -31,7 +36,10 @@ public class VueSelectionDefi {
         public VueSelectionDefi() {
             VBox conteneur = creerVueSelectionDefi();
             this.scene = new Scene(conteneur, 400, 400);
+            StyleEffects.applyCSS(this,scene,"/style.css");
             controlleur = new SelectChallController();
+        }
+
     }
 
         public VBox creerVueSelectionDefi() {
@@ -47,19 +55,9 @@ public class VueSelectionDefi {
             Label labMedium = new Label("Moyen");
             Label labHard= new Label("Difficile");
 
-            List<Button> buttons=this.makeDiffButtons();
+            List<Button> buttons=this.controlleur.makeDiffButtons();
 
-            List<Label> labels=new ArrayList<>();
-            for(int i=0;i<3;i++){
-                Label label = new Label();
-                Medal m=GameManager.getInstance().getJoueurActif().getMedal(GameManager.getInstance().getEtape(), i);
-                if(m==null){
-                    label.setText("Aucune");
-                }else {
-                    label.setText(m.toString());
-                }
-                labels.add(label);
-            }
+            List<Label> labels=controlleur.genererLabels();
 
 //            ImageView imgstar = new ImageView();
 //            ImageView imgstar2 = new ImageView();
@@ -85,20 +83,4 @@ public class VueSelectionDefi {
         public Scene getScene() {
         return scene;
         }
-
-        public List<Button> makeDiffButtons(){
-            List<Button> diffButtons=new ArrayList<>();
-            int cpt=0;
-            for(Difficulty d: Difficulty.values()){
-                Button diffButton=new Button(d.name());
-                int nDefi=cpt;
-                diffButton.setOnAction(e->{
-                    controlleur.activateDiffButton(nDefi);
-                });
-                diffButtons.add(diffButton);
-                cpt++;
-            }
-            return diffButtons;
-        }
-
 }

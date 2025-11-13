@@ -8,7 +8,6 @@ import modele.generationLabyrinthe.SimpleMazeFactory;
 import modele.gestionJoueur.Joueur;
 import modele.gestionPartie.Case;
 import modele.gestionPartie.Difficulty;
-import modele.gestionPartie.Labyrinthe;
 import modele.gestionPartie.LabyrintheGenerique;
 import vue.VueMenuPrincipal;
 import vue.VueLabyrintheGenerique;
