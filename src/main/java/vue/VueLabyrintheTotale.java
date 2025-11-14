@@ -1,5 +1,4 @@
 package vue;
-import game.StageManager;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -8,6 +7,7 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import modele.gestionPartie.LabyrintheGenerique;
+import vue.style.StyleEffects;
 
 
 public class VueLabyrintheTotale extends VueLabyrinthe {
@@ -18,18 +18,16 @@ public class VueLabyrintheTotale extends VueLabyrinthe {
 
     public VueLabyrintheTotale(LabyrintheGenerique modele) {
         super(modele);
+
     }
 
 
     @Override
     public void updateMove(int x, int y,LabyrintheGenerique modele) { //A chaque mouvement
         this.redrawPlayer(x,y);
+        int stepCount=Integer.parseInt(affichagePas.getText().split(" ")[0])+1;
+        this.affichagePas.setText(stepCount+" pas");
     }
-
-    public Scene getMazeScene() {
-        return mazeScene;
-    }
-
 
     public void makeMoveButtons(){
         GridPane buttons=new GridPane();

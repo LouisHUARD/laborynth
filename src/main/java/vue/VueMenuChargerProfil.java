@@ -9,6 +9,7 @@ import javafx.scene.text.Font;
 import game.GameManager;
 import game.StageManager;
 import modele.gestionJoueur.Joueur;
+import vue.style.StyleEffects;
 
 import java.io.File;
 import java.io.IOException;
@@ -22,7 +23,7 @@ import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.stream.Collectors;
 
-public class VueMenuChargerProfil {
+public class VueMenuChargerProfil implements IVue {
     private Scene scene;
     private ChargementJoueursController controller;
 
@@ -30,6 +31,7 @@ public class VueMenuChargerProfil {
         this.controller = new ChargementJoueursController();
         VBox conteneur = creerVueMenuProfil();
         this.scene = new Scene(conteneur, 400, 500);
+        StyleEffects.applyCSS(this,scene,"/style.css");
 
 
     }
@@ -60,7 +62,7 @@ public class VueMenuChargerProfil {
 
 
         Button btnRetour = new Button("Retour");
-        btnRetour.setOnAction(e -> StageManager.getInstance().changeScene(new MenuPrincipal().getScene()));
+        btnRetour.setOnAction(e -> controller.activateQuitButton());
 
         // Organisation des boutons
         VBox boutons = new VBox(10, btnCharger, btnSupprimer, btnRafraichir, btnRetour);

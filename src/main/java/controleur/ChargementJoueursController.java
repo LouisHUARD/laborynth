@@ -6,7 +6,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ListView;
 import modele.gestionJoueur.Joueur;
-import vue.MenuPrincipal;
+import vue.VueMenuPrincipal;
 import vue.TypeVue;
 
 import java.io.File;
@@ -39,7 +39,7 @@ public class ChargementJoueursController extends ParentController{
             fileDate = Files.getLastModifiedTime(Path.of(file.getPath()), LinkOption.NOFOLLOW_LINKS);
         }
         public String toString(){
-            return name+'\t'+fileDate;
+            return name+'\t'+(fileDate+"").split("T")[0];
         }
 
     }
@@ -132,6 +132,10 @@ public class ChargementJoueursController extends ParentController{
     }
     public String getSelectedProfile(){
         return this.listFichiers.getSelectionModel().getSelectedItem().split("\t")[0];
+    }
+
+    public void activateQuitButton(){
+        StageManager.getInstance().changeScene(new VueMenuPrincipal().getScene());
     }
 
 }

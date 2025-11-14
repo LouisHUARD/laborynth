@@ -49,7 +49,7 @@ public abstract class VueLabyrinthe implements VueLabyrintheGenerique{
             if(GameManager.getInstance().isModeProgression()){
                 StageManager.getInstance().changeScene(new VueSelectionDefi().getScene());
             }else {
-                StageManager.getInstance().changeScene(new MenuLibre().getScene());
+                StageManager.getInstance().changeScene(new VueMenuLibre().getScene());
             }        });
         quitButtonBox.getChildren().add(quitButton);
         mazeLayer.getChildren().addAll(quitButtonBox);
@@ -92,7 +92,7 @@ public abstract class VueLabyrinthe implements VueLabyrintheGenerique{
     }
 
     @Override
-    public Scene getMazeScene() {
+    public Scene getScene() {
         return mazeScene;
     }
 
@@ -166,7 +166,7 @@ public abstract class VueLabyrinthe implements VueLabyrintheGenerique{
                 GameManager.getInstance().getJoueurActif().save();
                 StageManager.getInstance().changeScene(new VueSelectionDefi().getScene());
             }else {
-                StageManager.getInstance().changeScene(new MenuLibre().getScene());
+                StageManager.getInstance().changeScene(new VueMenuLibre().getScene());
             }
         });
         backButton.setTextFill(Color.WHITE);

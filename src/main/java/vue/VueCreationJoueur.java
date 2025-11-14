@@ -10,11 +10,13 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import modele.gestionJoueur.Joueur;
 import modele.gestionJoueur.Progression;
+import vue.style.StyleEffects;
 
+import javax.swing.text.StyleContext;
 import java.io.File;
 import java.util.Arrays;
 
-public class VueCreationJoueur {
+public class VueCreationJoueur implements IVue {
     private Scene scene;
     private CreationJoueurController controller;
 
@@ -22,6 +24,7 @@ public class VueCreationJoueur {
         VBox conteneur = creerVueCreationJoueur();
         scene = new Scene(conteneur, 400, 400);
         controller =  new CreationJoueurController();
+        StyleEffects.applyCSS(this,scene,"/style.css");
     }
 
     private VBox creerVueCreationJoueur() {
@@ -38,7 +41,7 @@ public class VueCreationJoueur {
 
         confirm.setOnAction(e -> controller.createJoueur(nomJoueur));
         cancel.setOnAction(e -> nomJoueur.clear());
-        exit.setOnAction(e -> StageManager.getInstance().changeScene(new MenuPrincipal().getScene()));
+        exit.setOnAction(e -> controller.activateQuitButton());
 
         dataFields.getChildren().addAll(nomJoueur);
         formButtons.getChildren().addAll(confirm, cancel);

@@ -2,6 +2,7 @@ package game;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.util.Random;
 
 import modele.generationLabyrinthe.Generators.MazeGenerator;
 import modele.generationLabyrinthe.LabyrintheType;
@@ -14,8 +15,6 @@ public class GameManager {
 
     private static GameManager gameManager;
 
-    private static final int H = 10;
-    private static final int L = 10;
 
     private final SimpleMazeFactory SMF=new SimpleMazeFactory();
     private Joueur joueur;
@@ -43,7 +42,7 @@ public class GameManager {
     public LabyrintheGenerique lancePartieLibre(int l, int h, Difficulty d, MazeGenerator generator){
 
         this.modeProgression=false;
-        return SMF.makeMaze(h,l,d,generator, LabyrintheType.IMPARFAIT);
+        return SMF.makeMaze(h,l,d,generator, LabyrintheType.BASIQUE);
 //        return new Labyrinthe(h, l, new Case(0, 0), new Case(l, h), 1, d);
 
     }
@@ -68,20 +67,20 @@ public class GameManager {
     public LabyrintheGenerique lancerLabyrintheProgression(int numeroEtape, int numeroDefi, MazeGenerator generator){
 
 
-        int h;
-        int l;
+        int hauteur;
+        int largeur;
         switch (numeroEtape){
             case 0:
-                h=10;
-                l=15;
+                hauteur=10;
+                largeur=15;
                 break;
             case 1:
-                h=15;
-                l=20;
+                hauteur=15;
+                largeur=20;
                 break;
             default:
-                h=10;
-                l=10;
+                hauteur=10;
+                largeur=10;
                 break;
         }
 
@@ -93,18 +92,18 @@ public class GameManager {
         };*/
 
         //Choix normal de la difficulté en fonction de l'étape réussie
-        Difficulty d = switch(numeroDefi) {
+        Difficulty diff = switch(numeroDefi) {
             case 0 -> Difficulty.EASY;
             case 1 -> Difficulty.MEDIUM;
             default -> Difficulty.HARD;
         };
 
-        this.defi=numeroDefi;
-        this.etape=numeroEtape;
+        this.setDefi(numeroDefi);
+        this.setEtape(numeroEtape);
 
         this.modeProgression=true;
 //        return new Labyrinthe(h, l, new Case(0, 0), new Case(l, h), 1, d);
-        return SMF.makeMaze(h,l,d,generator, LabyrintheType.IMPARFAIT);
+        return SMF.makeMaze(hauteur,largeur,diff,generator, LabyrintheType.BASIQUE);
 
     }
 
