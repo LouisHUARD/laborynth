@@ -43,8 +43,8 @@ public class CreationJoueurController extends ParentController{
             return returnAlert(Alert.AlertType.WARNING, "Nom trop long", null, "Le nom doit faire moins de 20 caractères.");
         }
 
-        if (pseudo.matches("/")) {
-            return returnAlert(Alert.AlertType.WARNING, "Nom contenant des caractÃ¨res non autorisÃ©e", null, "Le nom ne doit contenir que des caractÃ¨res autorisÃ©es.");
+        if (pseudo.matches("(.*)/(.*)")) {
+            return returnAlert(Alert.AlertType.WARNING, "Nom contenant des caractères non autorisée", null, "Le nom ne doit contenir que des caractères autorisées.");
         }
 
 

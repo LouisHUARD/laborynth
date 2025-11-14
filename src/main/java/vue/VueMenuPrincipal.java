@@ -66,7 +66,7 @@ public class VueMenuPrincipal implements IVue{
         btnCreer.setOnAction(e -> {
             controller.changeScene(TypeVue.CREER_JOUEUR);
         });
-        Button btnTest = new Button("Test Graophique");
+        Button btnTest = new Button("Test Graphique Labyrinthe Parfait");
         btnTest.setOnAction(e -> {
             StageManager.getInstance().changeScene(new VuePartieLabyrintheParfait().getScene());
         });

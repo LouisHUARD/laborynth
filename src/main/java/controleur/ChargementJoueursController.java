@@ -64,6 +64,9 @@ public class ChargementJoueursController extends ParentController{
                                         }
                                     })
                                     .collect(Collectors.toList()));
+                    if (!listFichiers.getItems().isEmpty()) {
+                    listFichiers.getSelectionModel().select(0);
+                }
 
                 }catch(IOException e){}
 
