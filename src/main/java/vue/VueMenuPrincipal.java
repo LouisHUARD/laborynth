@@ -11,12 +11,8 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.*;
 
 
-import javafx.animation.*;
-import javafx.util.Duration;
 import vue.maze_canva.VuePartieLabyrintheParfait;
 import vue.style.StyleEffects;
-
-import java.util.Objects;
 
 
 public class VueMenuPrincipal implements IVue{
@@ -25,7 +21,7 @@ public class VueMenuPrincipal implements IVue{
 
     public VueMenuPrincipal() {
         VBox conteneur = creerVueMenuPrincipal();
-        this.scene = new Scene(conteneur, 400, 400);
+        this.scene = new Scene(conteneur, 500, 500);
         this.controller= new MenuController();
         StyleEffects.applyCSS(this,scene,"/style.css");
     }
@@ -70,13 +66,21 @@ public class VueMenuPrincipal implements IVue{
         btnCreer.setOnAction(e -> {
             controller.changeScene(TypeVue.CREER_JOUEUR);
         });
-        Button btnTest = new Button("Test Graophique");
+        Button btnTest = new Button("Test Graphique Labyrinthe Parfait");
         btnTest.setOnAction(e -> {
             StageManager.getInstance().changeScene(new VuePartieLabyrintheParfait().getScene());
         });
+        Button btnMulti = new Button("Multijoueur");
+        btnMulti.setOnAction(e -> {
+            controller.changeScene(TypeVue.MULTIJOUEUR);
+        });
+        Button btnOptions = new Button("Options");
+        btnOptions.setOnAction(e -> {
+            controller.changeScene(TypeVue.OPTIONS);
+        });
 
         container.setAlignment(Pos.CENTER);
-        container.getChildren().addAll(titre,btnLibre,btnProgression,labelProfil,btnCharge,btnCreer,btnTest);
+        container.getChildren().addAll(titre,btnLibre,btnProgression,labelProfil,btnCharge,btnCreer,btnTest,btnMulti,btnOptions);
 
 //        StyleEffects.rendreBoutonNerveux(btnLibre);
 //        StyleEffects.rendreBoutonNerveux(btnProgression);

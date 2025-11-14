@@ -1,20 +1,13 @@
 package vue;
 
 import controleur.CreationJoueurController;
-import game.StageManager;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import modele.gestionJoueur.Joueur;
-import modele.gestionJoueur.Progression;
 import vue.style.StyleEffects;
-
-import javax.swing.text.StyleContext;
-import java.io.File;
-import java.util.Arrays;
 
 public class VueCreationJoueur implements IVue {
     private Scene scene;
@@ -32,8 +25,9 @@ public class VueCreationJoueur implements IVue {
         VBox dataFields = new VBox(20);
         HBox formButtons = new HBox(20);
 
+        Label name = new Label("Nom du Joueur : ");
         TextField nomJoueur = new TextField();
-        nomJoueur.setPromptText("Nom du joueur");
+        nomJoueur.setPromptText("Entrer le nom du joueur");
 
         Button confirm = new Button("Confirmer");
         Button cancel = new Button("Effacer");
@@ -43,7 +37,7 @@ public class VueCreationJoueur implements IVue {
         cancel.setOnAction(e -> nomJoueur.clear());
         exit.setOnAction(e -> controller.activateQuitButton());
 
-        dataFields.getChildren().addAll(nomJoueur);
+        dataFields.getChildren().addAll(name, nomJoueur);
         formButtons.getChildren().addAll(confirm, cancel);
         container.getChildren().addAll(dataFields, formButtons, exit);
 

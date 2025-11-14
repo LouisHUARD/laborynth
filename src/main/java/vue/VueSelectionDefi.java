@@ -5,17 +5,12 @@ import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import vue.style.StyleEffects;
 
 import java.util.List;
 import java.util.Objects;
 import controleur.SelectChallController;
-public class VueSelectionDefi implements IVue{
-        private Scene scene;
-        private SelectChallController controller;
-
 
 public class VueSelectionDefi implements IVue {
          private Scene scene;
@@ -23,13 +18,13 @@ public class VueSelectionDefi implements IVue {
         private SelectChallController controlleur;
 
         public VueSelectionDefi() {
+            controlleur = new SelectChallController();
+
             VBox conteneur = creerVueSelectionDefi();
             this.scene = new Scene(conteneur, 400, 400);
             StyleEffects.applyCSS(this,scene,"/style.css");
-            controlleur = new SelectChallController();
         }
 
-    }
 
         public VBox creerVueSelectionDefi() {
         	Image img = new Image(Objects.requireNonNull(getClass().getResource("/Star.jpg")).toExternalForm());
@@ -72,4 +67,4 @@ public class VueSelectionDefi implements IVue {
         public Scene getScene() {
         return scene;
         }
-}
+    }

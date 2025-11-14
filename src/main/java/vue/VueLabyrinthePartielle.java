@@ -2,6 +2,7 @@ package vue;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.Scene;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -133,6 +134,9 @@ public class VueLabyrinthePartielle extends VueLabyrinthe{
 //        return neighbors;
 //    }
 
+public Scene getMazeScene() {
+        return mazeScene;
+    }
 
 
 

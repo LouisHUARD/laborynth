@@ -1,12 +1,8 @@
 package vue;
 
 import controleur.SelectionEtapeController;
-import game.GameManager;
-import game.StageManager;
-import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import modele.gestionJoueur.Joueur;
-import javafx.scene.control.Button;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.*;
 import vue.style.StyleEffects;

@@ -100,5 +100,8 @@ public class VueLabyrintheTotale extends VueLabyrinthe {
         return mazeLayer;
     }
 
+    public Scene getMazeScene() {
+        return mazeScene;
+    }
 
 }
