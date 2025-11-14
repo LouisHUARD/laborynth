@@ -38,6 +38,8 @@ public abstract class ParentController {
             case MENU_LIBRE -> new VueMenuLibre().getScene();
             //case CHOIX_ETAPE -> new VueSelectionEtape().getScene();
             case CHOIX_DEFI -> new VueSelectionDefi().getScene();
+            case MULTIJOUEUR -> new VuePartieMultiJoueur().getScene();
+            case OPTIONS -> new VueOptions().getScene();
             //case PARTIE_LABYRINTHE -> new VueLabyrintheTotale().getMazeScene();
             default -> new VueMenuPrincipal().getScene();
         };

@@ -11,7 +11,7 @@ import java.util.Objects;
 public class StyleEffects {
     public static void rendreBoutonNerveux(Button button){
         button.setOnMouseEntered(e -> {
-            TranslateTransition t = new TranslateTransition(Duration.millis(40), button);
+            TranslateTransition t = new TranslateTransition(Duration.millis(2), button);
             t.setByX(5);
             t.setAutoReverse(true);
             t.setCycleCount(6);

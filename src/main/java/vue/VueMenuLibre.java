@@ -13,84 +13,96 @@ import java.util.List;
 import controleur.FreeModeController;
 
 public class VueMenuLibre implements IVue {
-         private Scene scene;
 
-        private TextField largeur;
-        private TextField longueur;
+    private Scene scene;
+    private TextField largeur;
+    private TextField longueur;
 
-        private FreeModeController controlleur;
+    private FreeModeController controlleur;
 
-        public VueMenuLibre() {
-        this.controlleur=new FreeModeController();
+    public VueMenuLibre() {
+        this.controlleur = new FreeModeController();
         VBox conteneur = creerVueMenuLibre();
         this.scene = new Scene(conteneur, 400, 400);
-        StyleEffects.applyCSS(this,scene,"/style.css");
-
-        }
+        StyleEffects.applyCSS(this, scene, "/style.css");
+    }
 
     public VBox creerVueMenuLibre() {
-            VBox container = new VBox(20);
-            HBox buttons = new HBox(10);
-            HBox conteneurLabel = new HBox(10);
-            conteneurLabel.setAlignment(Pos.CENTER);
-            Label labLargeur = new Label("Largeur");
-            Label labLongueur = new Label("Longueur");
-            TextField largeur = new TextField();
-            largeur.setTextFormatter(new TextFormatter<>(new IntegerStringConverter()));
-            this.largeur=largeur;
-            TextField longueur = new TextField();
-            longueur.setTextFormatter(new TextFormatter<>(new IntegerStringConverter()));
-            this.longueur=longueur;
-            labLargeur.setGraphic(largeur);
-            labLongueur.setGraphic(longueur);
-            labLargeur.setContentDisplay(ContentDisplay.BOTTOM);
-            labLongueur.setContentDisplay(ContentDisplay.BOTTOM);
 
-            buttons.getChildren().addAll(this.creerDifficutlyButtons());
-            conteneurLabel.getChildren().addAll(labLargeur, labLongueur);
+        VBox container = new VBox(20);
+        container.setAlignment(Pos.CENTER);
 
-            HBox quitButtonBox=new HBox();
-            quitButtonBox.setAlignment(Pos.CENTER);
-            Button quitButton=new Button("Quitter");
-            quitButton.setOnAction(e->{
-                controlleur.activateQuitButton();
-            });
-            quitButtonBox.getChildren().add(quitButton);
+        largeur = new TextField();
+        largeur.setTextFormatter(new TextFormatter<>(new IntegerStringConverter()));
 
-            container.getChildren().addAll(conteneurLabel, buttons,quitButtonBox);
+        longueur = new TextField();
+        longueur.setTextFormatter(new TextFormatter<>(new IntegerStringConverter()));
 
-            return container;
+
+        VBox blocLargeur = new VBox(5);
+        blocLargeur.setAlignment(Pos.CENTER);
+        blocLargeur.getChildren().addAll(new Label("Largeur"), largeur);
+
+
+        VBox blocLongueur = new VBox(5);
+        blocLongueur.setAlignment(Pos.CENTER);
+        blocLongueur.getChildren().addAll(new Label("Longueur"), longueur);
+
+
+        HBox conteneurLabel = new HBox(20);
+        conteneurLabel.setAlignment(Pos.CENTER);
+        conteneurLabel.getChildren().addAll(blocLargeur, blocLongueur);
+
+
+        HBox difficultyBox = new HBox(10);
+        difficultyBox.setAlignment(Pos.CENTER);
+
+        List<Button> diffButtons = creerDifficultyButtons();
+
+        // Rendre les boutons responsive
+        for (Button b : diffButtons) {
+            b.setMaxWidth(Double.MAX_VALUE);
+            HBox.setHgrow(b, Priority.ALWAYS);
         }
 
-        public List<Button> creerDifficutlyButtons() {
-            List<Button> buttons = new ArrayList<>();
-            Difficulty d;
-            for(String diff: new String[]{"Easy","Medium","Hard"}){
-                Button button=new Button(diff);
-                switch(diff){
-                    case "Easy":
-                        d=Difficulty.EASY;
-                        break;
-                    case "Medium":
-                        d=Difficulty.MEDIUM;
-                        break;
-                    case "Hard":
-                        d=Difficulty.HARD;
-                        break;
-                    default:
-                        d=null;
-                        break;
-                }
-                Difficulty copy=d;
-                button.setOnAction((e)->{
-                    controlleur.activateDiffButton(copy, longueur, largeur);
-                });
-                buttons.add(button);
-            }
-            return buttons;
+        difficultyBox.getChildren().addAll(diffButtons);
+
+
+        Button quitButton = new Button("Quitter");
+        quitButton.setOnAction(e -> controlleur.activateQuitButton());
+
+        HBox quitBox = new HBox(quitButton);
+        quitBox.setAlignment(Pos.CENTER);
+
+
+        container.getChildren().addAll(conteneurLabel, difficultyBox, quitBox);
+
+        return container;
+    }
+
+    public List<Button> creerDifficultyButtons() {
+        List<Button> buttons = new ArrayList<>();
+
+        for (String diff : new String[]{"Easy", "Medium", "Hard"}) {
+            Button b = new Button(diff);
+
+            Difficulty d = switch (diff) {
+                case "Easy" -> Difficulty.EASY;
+                case "Medium" -> Difficulty.MEDIUM;
+                case "Hard" -> Difficulty.HARD;
+                default -> null;
+            };
+
+            Difficulty finalDiff = d;
+            b.setOnAction(e -> controlleur.activateDiffButton(finalDiff, longueur, largeur));
+
+            buttons.add(b);
         }
 
-        public Scene getScene() {
+        return buttons;
+    }
+
+    public Scene getScene() {
         return scene;
-        }
+    }
 }

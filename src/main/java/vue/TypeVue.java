@@ -7,5 +7,9 @@ public enum TypeVue {
     MENU_LIBRE,
     CHOIX_ETAPE,
     CHOIX_DEFI,
+
+    OPTIONS,
+    MULTIJOUEUR,
     PARTIE_LABYRINTHE;
+
 }

@@ -21,7 +21,7 @@ public class VueMenuPrincipal implements IVue{
 
     public VueMenuPrincipal() {
         VBox conteneur = creerVueMenuPrincipal();
-        this.scene = new Scene(conteneur, 400, 400);
+        this.scene = new Scene(conteneur, 500, 500);
         this.controller= new MenuController();
         StyleEffects.applyCSS(this,scene,"/style.css");
     }
@@ -70,9 +70,17 @@ public class VueMenuPrincipal implements IVue{
         btnTest.setOnAction(e -> {
             StageManager.getInstance().changeScene(new VuePartieLabyrintheParfait().getScene());
         });
+        Button btnMulti = new Button("Multijoueur");
+        btnMulti.setOnAction(e -> {
+            controller.changeScene(TypeVue.MULTIJOUEUR);
+        });
+        Button btnOptions = new Button("Options");
+        btnOptions.setOnAction(e -> {
+            controller.changeScene(TypeVue.OPTIONS);
+        });
 
         container.setAlignment(Pos.CENTER);
-        container.getChildren().addAll(titre,btnLibre,btnProgression,labelProfil,btnCharge,btnCreer,btnTest);
+        container.getChildren().addAll(titre,btnLibre,btnProgression,labelProfil,btnCharge,btnCreer,btnTest,btnMulti,btnOptions);
 
 //        StyleEffects.rendreBoutonNerveux(btnLibre);
 //        StyleEffects.rendreBoutonNerveux(btnProgression);
