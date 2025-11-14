@@ -1,20 +1,12 @@
 package vue;
 
 import controleur.CreationJoueurController;
-import game.StageManager;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import modele.gestionJoueur.Joueur;
-import modele.gestionJoueur.Progression;
 import vue.style.StyleEffects;
-
-import javax.swing.text.StyleContext;
-import java.io.File;
-import java.util.Arrays;
 
 public class VueCreationJoueur implements IVue {
     private Scene scene;

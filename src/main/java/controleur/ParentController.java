@@ -1,6 +1,5 @@
 package controleur;
 
-import game.GameManager;
 import game.StageManager;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;

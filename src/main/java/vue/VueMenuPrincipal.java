@@ -11,12 +11,8 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.*;
 
 
-import javafx.animation.*;
-import javafx.util.Duration;
 import vue.maze_canva.VuePartieLabyrintheParfait;
 import vue.style.StyleEffects;
-
-import java.util.Objects;
 
 
 public class VueMenuPrincipal implements IVue{

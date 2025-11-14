@@ -6,22 +6,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
-import game.GameManager;
-import game.StageManager;
-import modele.gestionJoueur.Joueur;
 import vue.style.StyleEffects;
-
-import java.io.File;
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.LinkOption;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.nio.file.attribute.FileTime;
-import java.time.Instant;
-import java.time.LocalDate;
-import java.time.temporal.ChronoUnit;
-import java.util.stream.Collectors;
 
 public class VueMenuChargerProfil implements IVue {
     private Scene scene;

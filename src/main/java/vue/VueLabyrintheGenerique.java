@@ -1,6 +1,5 @@
 package vue;
 
-import javafx.scene.Scene;
 import modele.gestionPartie.LabyrintheGenerique;
 
 public interface VueLabyrintheGenerique extends IVue {

@@ -1,13 +1,11 @@
 package vue;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import modele.gestionPartie.LabyrintheGenerique;
-import vue.style.StyleEffects;
 
 
 public class VueLabyrintheTotale extends VueLabyrinthe {
