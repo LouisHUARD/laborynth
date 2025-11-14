@@ -19,9 +19,9 @@ public class VueOptions implements IVue{
     private OptionController controller;
 
     public VueOptions() {
+        this.controller= new OptionController();
         VBox conteneur = creerVueMenuOptions();
         this.scene = new Scene(conteneur, 500, 500);
-        this.controller= new OptionController();
         //StyleEffects.applyCSS(this,scene,"/style.css");
     }
 
@@ -35,14 +35,22 @@ public class VueOptions implements IVue{
         HBox hBoxParfait = new HBox(); 
         Label labelParfait = new Label("Choix de l'algorithme du Labyrinthe Parfait : ");
         ChoiceBox<String> choiceParfait = new ChoiceBox<String>();
-        Button btnQuitter = new Button("Quitter");
+        Button btnQuitter = new Button("Quitter sans sauvegarder");
+        Button btnSauvegarder = new Button("Sauvegarder les options");
+        btnQuitter.setOnAction(e -> controller.activateQuitButton());
+        btnSauvegarder.setOnAction(e -> {
+            controller.setParfaitChoice(choiceParfait.getValue());
+            controller.setImparfaitChoice(choiceImparfait.getValue());
+        });
 
         choiceImparfait.getItems().addAll("Parcours Largeur", "Parcours Profondeur");
         choiceParfait.getItems().addAll("Algo 1", "Algo 2");
+        choiceImparfait.setValue("Parcours Largeur");
+        choiceParfait.setValue("Algo 1");
         hBoxImparfait.getChildren().addAll(labelImparfait, choiceImparfait);
         hBoxParfait.getChildren().addAll(labelParfait, choiceParfait);
         vboxPrinci.getChildren().addAll(hBoxImparfait, hBoxParfait);
-        container.getChildren().addAll(options, vboxPrinci, btnQuitter);
+        container.getChildren().addAll(options, vboxPrinci,btnSauvegarder, btnQuitter);
         return container;
     }
 
