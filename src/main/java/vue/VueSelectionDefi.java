@@ -1,32 +1,16 @@
 package vue;
 
-import controleur.SelectionDefiController;
-import game.GameManager;
-import game.StageManager;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
-import modele.generationLabyrinthe.Generators.FullAleaGenerator;
-import modele.generationLabyrinthe.Generators.MazeGenerator;
-import modele.generationLabyrinthe.Generators.MazeGeneratorPathFirstWallsLast;
-import modele.gestionJoueur.Medal;
-import modele.gestionPartie.Difficulty;
-import modele.gestionPartie.LabyrintheGenerique;
 import vue.style.StyleEffects;
 
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import controleur.SelectChallController;
-public class VueSelectionDefi implements IVue{
-        private Scene scene;
-        private SelectChallController controller;
-
 
 public class VueSelectionDefi implements IVue {
          private Scene scene;
@@ -40,7 +24,6 @@ public class VueSelectionDefi implements IVue {
             controlleur = new SelectChallController();
         }
 
-    }
 
         public VBox creerVueSelectionDefi() {
         	Image img = new Image(Objects.requireNonNull(getClass().getResource("/Star.jpg")).toExternalForm());
@@ -83,4 +66,4 @@ public class VueSelectionDefi implements IVue {
         public Scene getScene() {
         return scene;
         }
-}
+    }

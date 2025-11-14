@@ -1,6 +1,7 @@
 package vue;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.*;
@@ -99,5 +100,8 @@ public class VueLabyrintheTotale extends VueLabyrinthe {
         return mazeLayer;
     }
 
+    public Scene getMazeScene() {
+        return mazeScene;
+    }
 
 }
