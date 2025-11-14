@@ -18,10 +18,11 @@ public class VueSelectionDefi implements IVue {
         private SelectChallController controlleur;
 
         public VueSelectionDefi() {
+            controlleur = new SelectChallController();
+
             VBox conteneur = creerVueSelectionDefi();
             this.scene = new Scene(conteneur, 400, 400);
             StyleEffects.applyCSS(this,scene,"/style.css");
-            controlleur = new SelectChallController();
         }
 
 
