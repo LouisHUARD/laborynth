@@ -17,7 +17,7 @@ public class MazeGeneratorPathFirstWallsLast implements MazeGenerator {
         while (!valide) {
             try {
                 ParcoursProfondeur parcoursProfondeur=new ParcoursProfondeur(labyrinthe);
-                List<Case> path = parcoursProfondeur.getOnePath(labyrinthe);
+                List<Case> path = parcoursProfondeur.getOneValidPath(labyrinthe);
                 this.fillWithWalls(labyrinthe,path);
 
                 valide=true;

@@ -19,7 +19,7 @@ public class FullAleaGenerator implements MazeGenerator {
             labyrinthe.flushMaze(false);
             generateNewMaze(labyrinthe);
             dfs= new ParcoursProfondeur(labyrinthe);
-        }while(!dfs.getOnePath(labyrinthe).contains(arrivee));
+        }while(!dfs.getOneValidPath(labyrinthe).contains(arrivee));
 
     }
 
@@ -51,3 +51,4 @@ public class FullAleaGenerator implements MazeGenerator {
         }
     }
 }
+

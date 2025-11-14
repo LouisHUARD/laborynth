@@ -1,20 +1,21 @@
 package modele.generationLabyrinthe;
 
 import modele.generationLabyrinthe.Generators.MazeGenerator;
-import modele.gestionPartie.Case;
-import modele.gestionPartie.Difficulty;
-import modele.gestionPartie.LabyrintheImparfait;
-import modele.gestionPartie.LabyrintheGenerique;
+import modele.gestionPartie.*;
 
 public class SimpleMazeFactory extends MazeFactory{
     @Override
     public LabyrintheGenerique makeMaze(int height, int width, Difficulty difficulty, MazeGenerator generator, LabyrintheType type) {
 
         switch (type) {
-            case BASIQUE:
+            case IMPARFAIT:
                 LabyrintheImparfait lab=new LabyrintheImparfait(height,width,difficulty);
                 generator.fillMazeStructure(lab);
                 return lab;
+            case PARFAIT:
+                LabyrintheParfait labParf=new LabyrintheParfait(height,width,difficulty);
+                generator.fillMazeStructure(lab);
+                return labParf;
             default:
                 return new LabyrintheNull();
         }
@@ -24,7 +25,7 @@ public class SimpleMazeFactory extends MazeFactory{
     @Override
     public LabyrintheGenerique makeMaze(int height, int width, Case depart, Difficulty difficulty, MazeGenerator generator, LabyrintheType type) {
         switch (type) {
-            case BASIQUE:
+            case IMPARFAIT:
                 LabyrintheImparfait lab=new LabyrintheImparfait(height,width,depart,difficulty);
                 generator.fillMazeStructure(lab);
                 return lab;

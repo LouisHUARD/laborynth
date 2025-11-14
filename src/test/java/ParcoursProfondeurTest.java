@@ -62,7 +62,7 @@ public class ParcoursProfondeurTest {
     @DisplayName("Vérifie le marquage correct des cases")
     void testMarkCell() {
         ParcoursProfondeur dfs = new ParcoursProfondeur(lab);
-        List<Case> onePath = dfs.getOnePath(lab);
+        List<Case> onePath = dfs.getOneValidPath(lab);
 
         assertFalse(dfs.isMarked(0,4));
         assertTrue(dfs.isMarked(lab.getEntrance()));
@@ -75,14 +75,14 @@ public class ParcoursProfondeurTest {
     @DisplayName("Vérifie l'existence d'un chemin")
     void testGetOnePath() {
         ParcoursProfondeur dfs = new ParcoursProfondeur(lab);
-        List<Case> path = dfs.getOnePath(lab);
+        List<Case> path = dfs.getOneValidPath(lab);
         assertNotNull(path);
         assertEquals(depart, path.get(0), "Le chemin doit commencer par la case de départ");
         assertEquals(arrivee, path.get(path.size() - 1), "Le chemin doit se terminer à la case d'arrivée");
 
         lab.setMaze(notValidMaze);
         dfs= new ParcoursProfondeur(lab);
-        assertEquals(0,dfs.getOnePath(lab).size());
+        assertEquals(0,dfs.getOneValidPath(lab).size());
 
     }
 

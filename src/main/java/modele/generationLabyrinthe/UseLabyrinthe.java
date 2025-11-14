@@ -11,7 +11,7 @@ import java.util.Scanner;
 public class UseLabyrinthe {
     public static void main(String[] args){
         SimpleMazeFactory mazeFactory = new SimpleMazeFactory();
-        LabyrintheImparfait lab= (LabyrintheImparfait) mazeFactory.makeMaze(10,20,Difficulty.MEDIUM,new FullAleaGenerator(), LabyrintheType.BASIQUE);
+        LabyrintheImparfait lab= (LabyrintheImparfait) mazeFactory.makeMaze(10,20,Difficulty.MEDIUM,new FullAleaGenerator(), LabyrintheType.IMPARFAIT);
         Scanner sc = new Scanner(System.in);
         ParcoursLargeur pl= new ParcoursLargeur(lab,lab.getEntrance());
         String dist="";
