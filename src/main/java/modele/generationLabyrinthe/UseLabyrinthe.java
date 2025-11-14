@@ -1,17 +1,17 @@
 package modele.generationLabyrinthe;
 
-import modele.generationLabyrinthe.Generators.FullAleaGenerator;
+import modele.generationLabyrinthe.Generators.ImperfectGenerators.FullAleaGenerator;
 import modele.generationLabyrinthe.parcours.ParcoursLargeur;
 import modele.gestionPartie.Direction;
 import modele.gestionPartie.Difficulty;
-import modele.gestionPartie.LabyrintheImparfait;
+import modele.gestionPartie.Labyrinthes.LabyrintheImparfait;
 
 import java.util.Scanner;
 
 public class UseLabyrinthe {
     public static void main(String[] args){
         SimpleMazeFactory mazeFactory = new SimpleMazeFactory();
-        LabyrintheImparfait lab= (LabyrintheImparfait) mazeFactory.makeMaze(10,20,Difficulty.MEDIUM,new FullAleaGenerator(), LabyrintheType.IMPARFAIT);
+        LabyrintheImparfait lab= (LabyrintheImparfait) mazeFactory.makeMaze(10,20,Difficulty.MEDIUM,new FullAleaGenerator());
         Scanner sc = new Scanner(System.in);
         ParcoursLargeur pl= new ParcoursLargeur(lab,lab.getEntrance());
         String dist="";

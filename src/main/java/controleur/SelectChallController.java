@@ -6,10 +6,10 @@ import java.util.List;
 
 import game.GameManager;
 import game.StageManager;
-import modele.generationLabyrinthe.Generators.FullAleaGenerator;
+import modele.generationLabyrinthe.Generators.ImperfectGenerators.FullAleaGenerator;
 import modele.generationLabyrinthe.Generators.MazeGenerator;
-import modele.generationLabyrinthe.Generators.MazeGeneratorPathFirstWallsLast;
-import modele.gestionPartie.LabyrintheGenerique;
+import modele.generationLabyrinthe.Generators.ImperfectGenerators.MazeGeneratorPathFirstWallsLast;
+import modele.gestionPartie.Labyrinthes.LabyrintheGenerique;
 import vue.VueLabyrinthePartielle;
 import vue.VueLabyrintheTotale;
 import vue.VueSelectionEtape;

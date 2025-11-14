@@ -1,18 +1,8 @@
-import game.GameManager;
 import game.StageManager;
 import javafx.application.Application;
 import javafx.stage.Stage;
-import modele.generationLabyrinthe.Generators.MazeGeneratorPathFirstWallsLast;
-import modele.generationLabyrinthe.LabyrintheType;
-import modele.generationLabyrinthe.SimpleMazeFactory;
 import modele.gestionJoueur.Joueur;
-import modele.gestionPartie.Case;
-import modele.gestionPartie.Difficulty;
-import modele.gestionPartie.LabyrintheGenerique;
 import vue.VueMenuPrincipal;
-import vue.VueLabyrintheGenerique;
-import vue.VueLabyrinthePartielle;
-import vue.VueLabyrintheTotale;
 
 public class App extends Application {
 

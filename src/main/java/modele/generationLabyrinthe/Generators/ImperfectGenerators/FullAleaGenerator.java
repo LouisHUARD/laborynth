@@ -1,18 +1,20 @@
-package modele.generationLabyrinthe.Generators;
+package modele.generationLabyrinthe.Generators.ImperfectGenerators;
 
+import modele.generationLabyrinthe.Generators.MazeGenerator;
 import modele.generationLabyrinthe.parcours.ParcoursProfondeur;
 import modele.gestionPartie.Case;
-import modele.gestionPartie.LabyrintheGenerique;
+import modele.gestionPartie.Difficulty;
+import modele.gestionPartie.Labyrinthes.LabyrintheGenerique;
 
 import java.util.Random;
 
 
 public class FullAleaGenerator implements MazeGenerator {
     @Override
-    public void fillMazeStructure(LabyrintheGenerique labyrinthe) {
+    public LabyrintheGenerique generateMaze(int height, int width, Difficulty d) {
 
-        Case depart= new Case(labyrinthe.getEntrance().getX(),labyrinthe.getEntrance().getY());
-        Case arrivee = new Case(labyrinthe.getExit().getX(), labyrinthe.getExit().getY());
+        Case depart= new Case(labyrinthe.getEntrance().getLigne(),labyrinthe.getEntrance().getColonne());
+        Case arrivee = new Case(labyrinthe.getExit().getLigne(), labyrinthe.getExit().getColonne());
         ParcoursProfondeur dfs = new ParcoursProfondeur(labyrinthe);
 
         do{
@@ -29,8 +31,8 @@ public class FullAleaGenerator implements MazeGenerator {
         int cols = labyrinthe.getWidth();
         boolean[][] newMaze=  new boolean[rows][cols];
         Case c;
-        Case depart= new Case(labyrinthe.getEntrance().getX(),labyrinthe.getEntrance().getY());
-        Case arrivee = new Case(labyrinthe.getExit().getX(), labyrinthe.getExit().getY());
+        Case depart= new Case(labyrinthe.getEntrance().getLigne(),labyrinthe.getEntrance().getColonne());
+        Case arrivee = new Case(labyrinthe.getExit().getLigne(), labyrinthe.getExit().getColonne());
 
         for(int x=0;x< rows;x++){
             for(int y=0;y<cols;y++){

@@ -1,15 +1,14 @@
-package modele.generationLabyrinthe;
+package modele.gestionPartie.Labyrinthes;
 
 import modele.gestionJoueur.Medal;
 import modele.gestionPartie.Case;
 import modele.gestionPartie.Difficulty;
 import modele.gestionPartie.Direction;
-import modele.gestionPartie.LabyrintheGenerique;
 import modele.gestionPartie.exceptions.MoveException;
 import vue.VueLabyrintheGenerique;
 
 public class LabyrintheNull extends LabyrintheGenerique {
-    protected LabyrintheNull() {
+    public LabyrintheNull() {
         super();
     }
 
@@ -17,7 +16,7 @@ public class LabyrintheNull extends LabyrintheGenerique {
     public void figureOutBestSteps() {}
 
     @Override
-    public void checkMove(int oldX, int oldY, int newX, int newY) throws MoveException {}
+    public boolean canMoveFromTo(int oldLigne, int oldColonne, int newLigne, int newColonne) {return false;}
 
     @Override
     public boolean movePlayer(Direction d) {
@@ -26,16 +25,6 @@ public class LabyrintheNull extends LabyrintheGenerique {
 
     @Override
     public boolean mazeOver() {
-        return false;
-    }
-
-    @Override
-    public boolean isWall(int x, int y, int newX, int newY) {
-        return false;
-    }
-
-    @Override
-    public boolean setWall(int x, int y, int newX, int newY) {
         return false;
     }
 

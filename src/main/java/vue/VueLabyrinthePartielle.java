@@ -7,7 +7,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
-import modele.gestionPartie.LabyrintheGenerique;
+import modele.gestionPartie.Labyrinthes.LabyrintheGenerique;
 
 import javafx.scene.shape.Rectangle;
 
@@ -49,7 +49,7 @@ public class VueLabyrinthePartielle extends VueLabyrinthe{
         bottomContainer.setSpacing(30);
         bottomContainer.setPadding(new Insets(10));
         this.makeMiniMap(15);
-        this.updateMiniMap(modele.getPlayer().getX(), modele.getPlayer().getY(),modele);
+        this.updateMiniMap(modele.getPlayer().getLigne(), modele.getPlayer().getColonne(),modele);
         bottomContainer.getChildren().add(this.miniMapGrid);
 
         mazeLayer.getChildren().addAll(mazeContainer,bottomContainer);

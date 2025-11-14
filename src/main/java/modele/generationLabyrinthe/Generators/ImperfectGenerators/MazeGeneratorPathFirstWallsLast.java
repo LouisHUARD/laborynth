@@ -1,9 +1,12 @@
-package modele.generationLabyrinthe.Generators;
+package modele.generationLabyrinthe.Generators.ImperfectGenerators;
 
+import modele.generationLabyrinthe.Generators.MazeGenerator;
 import modele.generationLabyrinthe.exceptions.TooFewCellsLeftException;
 import modele.generationLabyrinthe.parcours.ParcoursProfondeur;
 import modele.gestionPartie.Case;
-import modele.gestionPartie.LabyrintheGenerique;
+import modele.gestionPartie.Difficulty;
+import modele.gestionPartie.Labyrinthes.LabyrintheGenerique;
+import modele.gestionPartie.Labyrinthes.LabyrintheImparfait;
 
 
 import java.util.*;
@@ -12,8 +15,11 @@ import java.util.List;
 public class MazeGeneratorPathFirstWallsLast implements MazeGenerator {
 
     @Override
-    public void fillMazeStructure(LabyrintheGenerique labyrinthe) {
+    public LabyrintheGenerique generateMaze(int height, int width, Difficulty d) {
         boolean valide=false;
+
+        LabyrintheImparfait labyrinthe=new LabyrintheImparfait(height,width,d);
+
         while (!valide) {
             try {
                 ParcoursProfondeur parcoursProfondeur=new ParcoursProfondeur(labyrinthe);
@@ -25,20 +31,19 @@ public class MazeGeneratorPathFirstWallsLast implements MazeGenerator {
                 System.err.println("Le chemin choisi prenait trop de cases, nouvelle tentative");
             }
         }
+        return labyrinthe;
     }
 
-    public void fillWithWalls(LabyrintheGenerique lab, List<Case> path)throws TooFewCellsLeftException {
+    public void fillWithWalls(LabyrintheImparfait lab, List<Case> path)throws TooFewCellsLeftException {
         int height=lab.getHeight();
         int width=lab.getWidth();
 
         double wallPercentage=lab.getDifficulty().getProbabilityWall();
 
         int totalCells=width*height;
-//        System.out.println(" Totale "+totalCells);
-//        System.out.println("% :"+ wallPercentage);
+
         int wallNumber= (int) ((totalCells-2)*(wallPercentage));
 
-//        System.out.println("Murs à placer : "+wallNumber);
         if(wallNumber>totalCells-path.size()){
             throw new TooFewCellsLeftException("Le chemin prend trop de cases");
         }
@@ -51,18 +56,15 @@ public class MazeGeneratorPathFirstWallsLast implements MazeGenerator {
             }
         }
 
-        for(Case pathCell:path){
-            cells.remove(pathCell);
-        }
+        cells.removeAll(path);
 
         Collections.shuffle(cells);
 
         while(wallsPlaced<wallNumber){
             Case wall=cells.remove(0);
-            lab.setWall(wall.getX(),wall.getY(),wall.getX(),wall.getY());//TODO Revoir avec Jerome
+            lab.setWall(wall.getLigne(),wall.getColonne());
             wallsPlaced++;
         }
 //        lab.setMaze(maze);
     }
-
 }

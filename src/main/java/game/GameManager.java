@@ -2,13 +2,12 @@ package game;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.util.Random;
 
 import modele.generationLabyrinthe.Generators.MazeGenerator;
-import modele.generationLabyrinthe.LabyrintheType;
 import modele.generationLabyrinthe.SimpleMazeFactory;
 import modele.gestionPartie.*;
 import modele.gestionJoueur.*;
+import modele.gestionPartie.Labyrinthes.LabyrintheGenerique;
 
 
 public class GameManager {
@@ -42,7 +41,7 @@ public class GameManager {
     public LabyrintheGenerique lancePartieLibre(int l, int h, Difficulty d, MazeGenerator generator){
 
         this.modeProgression=false;
-        return SMF.makeMaze(h,l,d,generator, LabyrintheType.BASIQUE);
+        return SMF.makeMaze(h,l,d,generator);
 //        return new Labyrinthe(h, l, new Case(0, 0), new Case(l, h), 1, d);
 
     }
@@ -103,7 +102,7 @@ public class GameManager {
 
         this.modeProgression=true;
 //        return new Labyrinthe(h, l, new Case(0, 0), new Case(l, h), 1, d);
-        return SMF.makeMaze(hauteur,largeur,diff,generator, LabyrintheType.BASIQUE);
+        return SMF.makeMaze(hauteur,largeur,diff,generator);
 
     }
 

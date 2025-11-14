@@ -2,7 +2,7 @@ import modele.generationLabyrinthe.exceptions.UnreachablePlaceException;
 import modele.generationLabyrinthe.parcours.ParcoursLargeur;
 import modele.gestionPartie.Case;
 import modele.gestionPartie.Difficulty;
-import modele.gestionPartie.LabyrintheImparfait;
+import modele.gestionPartie.Labyrinthes.LabyrintheImparfait;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

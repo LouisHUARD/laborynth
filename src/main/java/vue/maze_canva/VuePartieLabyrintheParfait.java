@@ -3,8 +3,7 @@ package vue.maze_canva;
 import controleur.MazeController;
 import javafx.scene.Scene;
 import javafx.scene.layout.VBox;
-import modele.gestionPartie.Direction;
-import modele.gestionPartie.LabyrintheGenerique;
+import modele.gestionPartie.Labyrinthes.LabyrintheGenerique;
 import modele.gestionPartie.LabyrintheParfait;
 import vue.VueLabyrintheGenerique;
 

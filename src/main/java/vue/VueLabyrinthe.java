@@ -16,7 +16,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.util.Duration;
-import modele.gestionPartie.LabyrintheGenerique;
+import modele.gestionPartie.Labyrinthes.LabyrintheGenerique;
 
 public abstract class VueLabyrinthe implements VueLabyrintheGenerique{
     protected Scene mazeScene;
@@ -124,7 +124,7 @@ public abstract class VueLabyrinthe implements VueLabyrintheGenerique{
                 this.maze[lin][col].heightProperty().bind(this.mazeGrid.heightProperty().divide(maze.length));
             }
         }
-        this.maze[modele.getExit().getX()][modele.getExit().getY()].setFill(Color.GREEN);
+        this.maze[modele.getExit().getLigne()][modele.getExit().getColonne()].setFill(Color.GREEN);
         this.mazeGrid.setHgap(0.5);
         this.mazeGrid.setVgap(0.5);
         this.mazeGrid.setMinWidth(100);

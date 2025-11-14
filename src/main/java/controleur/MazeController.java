@@ -1,7 +1,7 @@
 package controleur;
 
 import modele.gestionPartie.Direction;
-import modele.gestionPartie.LabyrintheGenerique;
+import modele.gestionPartie.Labyrinthes.LabyrintheGenerique;
 
 public class MazeController {
 

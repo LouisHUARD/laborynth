@@ -6,8 +6,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
-import modele.gestionPartie.LabyrintheGenerique;
-import vue.style.StyleEffects;
+import modele.gestionPartie.Labyrinthes.LabyrintheGenerique;
 
 
 public class VueLabyrintheTotale extends VueLabyrinthe {
@@ -96,7 +95,7 @@ public class VueLabyrintheTotale extends VueLabyrinthe {
         mazeLayer.getChildren().addAll(mazeContainer,bottomContainer);
 
 
-        this.redrawPlayer(modele.getPlayer().getX(),modele.getPlayer().getY());
+        this.redrawPlayer(modele.getPlayer().getLigne(),modele.getPlayer().getColonne());
 
         return mazeLayer;
     }

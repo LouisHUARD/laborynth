@@ -1,7 +1,7 @@
 package modele.generationLabyrinthe.parcours;
 
 import modele.gestionPartie.Case;
-import modele.gestionPartie.LabyrintheGenerique;
+import modele.gestionPartie.Labyrinthes.LabyrintheGenerique;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -28,7 +28,7 @@ public class ParcoursProfondeur {
         this.markedMap[x][y]=true;
     }
     public void markCell(Case cell){
-        this.markCell(cell.getX(),cell.getY());
+        this.markCell(cell.getLigne(),cell.getColonne());
     }
 
     /**
@@ -41,7 +41,7 @@ public class ParcoursProfondeur {
         return this.markedMap[x][y];
     }
     public boolean isMarked(Case cell){
-        return this.isMarked(cell.getX(),cell.getY());
+        return this.isMarked(cell.getLigne(),cell.getColonne());
     }
 
     /**
@@ -61,37 +61,8 @@ public class ParcoursProfondeur {
         }
         return unmarkedNeighbor;
     }
-
-    public List<Case> getNeighbors(Case targetCell, LabyrintheGenerique maze){
-        int oldX=targetCell.getX();
-        int oldY=targetCell.getY();
-        int[][] coordVoisins={{oldX+1,oldY},{oldX-1,oldY},{oldX,oldY+1},{oldX,oldY-1}};
-        List<Case> realNeighbors=new ArrayList<>();
-
-        for (int[] coord:
-                coordVoisins) {
-            if(maze.isWithinMaze(coord[0],coord[1])){
-                realNeighbors.add(new Case(coord));
-            }
-        }
-        return realNeighbors;
-    }
-
-    public List<Case> getEmptyNeighbors(Case targetCell, LabyrintheGenerique maze){
-        List<Case> realNeighbors=this.getNeighbors(targetCell,maze);
-        List<Case> notWallsNeigbors=new ArrayList<>();
-
-        for (Case neighbor:
-             realNeighbors) {
-            if(!maze.isWall(targetCell.getX(), targetCell.getY(), neighbor.getX(), neighbor.getY())){
-                notWallsNeigbors.add(neighbor);
-            }
-        }
-        return notWallsNeigbors;
-    }
-
     public List<Case> getUnmarkedNeighbors(Case targetCell, LabyrintheGenerique maze){
-        List<Case> notWallNeighbors=this.getEmptyNeighbors(targetCell,maze);
+        List<Case> notWallNeighbors=maze.getEmptyNeighbors(targetCell,maze);
         List<Case> unmarkedNeigbors=new ArrayList<>();
         for (Case neighbor:
              notWallNeighbors) {
@@ -108,12 +79,12 @@ public class ParcoursProfondeur {
 
         List<Case> finalPath=new ArrayList<>();
 
-        Case entrance=new Case(laby.getEntrance().getX(),laby.getEntrance().getY());
+        Case entrance=new Case(laby.getEntrance().getLigne(),laby.getEntrance().getColonne());
         path.add(entrance);
         this.markCell(entrance);
         Case cell=entrance;
 
-        while( ( !path.isEmpty() ) && ( !laby.isExit( cell.getX(),cell.getY() ) ) ){
+        while( ( !path.isEmpty() ) && ( !laby.isExit( cell.getLigne(),cell.getColonne() ) ) ){
             cell=path.peek();
             Case voisin=this.getOneUnmarkedNeighbor(cell,laby);
             if(!(voisin==null)){
@@ -123,8 +94,8 @@ public class ParcoursProfondeur {
                 path.pop();
             }
         }
-        if(laby.isExit(cell.getX(),cell.getY())){
-            finalPath.addAll(finalPath);
+        if(laby.isExit(cell.getLigne(),cell.getColonne())){
+            finalPath.addAll(path);
         }
         return finalPath;
     }

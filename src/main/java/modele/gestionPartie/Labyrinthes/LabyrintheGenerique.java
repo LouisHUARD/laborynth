@@ -1,12 +1,16 @@
-package modele.gestionPartie;
+package modele.gestionPartie.Labyrinthes;
 
 import modele.generationLabyrinthe.parcours.ParcoursLargeur;
 import modele.gestionJoueur.Medal;
+import modele.gestionPartie.Case;
+import modele.gestionPartie.Difficulty;
+import modele.gestionPartie.Direction;
 import modele.gestionPartie.exceptions.MoveException;
 import vue.VueLabyrintheGenerique;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
+import java.util.List;
 import java.util.Queue;
 
 public abstract class LabyrintheGenerique {
@@ -124,18 +128,18 @@ public abstract class LabyrintheGenerique {
 
     /**
      * Modifie les coordonnes de la case du joueur, en s'assurant que la nouvelle case n'est pas un mur et existe.
-     * @param oldX Colonne de la cellule
-     * @param oldY Ligne de la cellule
-     * @param newX Colonne de la destination
-     * @param newY Ligne de la destination
+     * @param oldLigne Colonne de la cellule
+     * @param oldColonne Ligne de la cellule
+     * @param newLigne Colonne de la destination
+     * @param newColonne Ligne de la destination
      * @return True si le mouvement est passÃ©, false sinon
      */
-    private boolean movePlayer(int oldX, int oldY, int newX, int newY) {
+    private boolean movePlayer(int oldLigne, int oldColonne, int newLigne, int newColonne) {
         try {
-            this.checkMove(oldX,oldY,newX,newY);
-            this.player.setCoords(newX,newY);
-            this.pathTaken.add(new Case(newX,newY));
-            this.notifyObserversMove(newX, newY);
+            this.canMoveFromTo(oldLigne,oldColonne,newLigne,newColonne);
+            this.player.setCoords(newLigne,newColonne);
+            this.pathTaken.add(new Case(newLigne,newColonne));
+            this.notifyObserversMove(newLigne, newColonne);
             if(mazeOver()){
                 this.attributeMedal();
                 this.notifyObserversWin();
@@ -150,20 +154,13 @@ public abstract class LabyrintheGenerique {
 
     /**
      * VÃ©rifie qu'une case soit : rÃ©elle, pas un mur, accessible (?)
-     * @param oldX Ligne de l'ancienne case
-     * @param oldY Colonne de l'ancienne case
-     * @param newX
-     * @param newY
+     * @param oldLigne Ligne de l'ancienne case
+     * @param oldColonne Colonne de l'ancienne case
+     * @param newLigne
+     * @param newColonne
      * @throws MoveException
      */
-    public void checkMove(int oldX, int oldY, int newX, int newY) throws MoveException {
-        if (!this.isWithinMaze(newX, newY)) {
-            throw new MoveException("CoordonnÃ©es invalides");
-        }
-        if (this.isWall(oldX,oldY,newX,newY)) {
-            throw new MoveException("DÃ©placement dans un mur");
-        }
-    }
+    public abstract boolean canMoveFromTo(int oldLigne, int oldColonne, int newLigne, int newColonne);
 
 
     /**
@@ -172,18 +169,18 @@ public abstract class LabyrintheGenerique {
      * @return True si le mouvement est passÃ©, false sinon
      */
     public boolean movePlayer(Direction d) {
-        int x=this.player.getX();
-        int y=this.player.getY();
+        int ligne=this.player.getLigne();
+        int colonne=this.player.getColonne();
 
         switch(d){
             case UP:
-                return this.movePlayer(x,y,x-1,y);
+                return this.movePlayer(ligne,colonne,ligne-1,colonne);
             case DOWN:
-                return this.movePlayer(x,y,x+1,y);
+                return this.movePlayer(ligne,colonne,ligne+1,colonne);
             case LEFT:
-                return this.movePlayer(x,y,x,y-1);
+                return this.movePlayer(ligne,colonne,ligne,colonne-1);
             case RIGHT:
-                return this.movePlayer(x,y,x,y+1);
+                return this.movePlayer(ligne,colonne,ligne,colonne+1);
             default:
                 return false;
         }
@@ -198,17 +195,17 @@ public abstract class LabyrintheGenerique {
     };
 
 
-    /**
-     * Verifie si la case est un mur
-     * @param x1 Ligne de la case initiale
-     * @param y1 Colonne de la case initiale
-     * @param x2 Ligne de la case destination
-     * @param y2 Colonne de la case destination
-     * @return True si mur, false sinon
-     */
-    public abstract boolean isWall(int x1, int y1, int x2, int y2);
-
-    public abstract boolean setWall(int x1, int y1, int x2, int y2);
+//    /**
+//     * Verifie si la case est un mur
+//     * @param ligne1 Ligne de la case initiale
+//     * @param colonne1 Colonne de la case initiale
+//     * @param ligne2 Ligne de la case destination
+//     * @param colonne2 Colonne de la case destination
+//     * @return True si mur, false sinon
+//     */
+//    public abstract boolean isWall(int ligne1, int colonne1, int ligne2, int colonne2);
+//
+//    public abstract boolean setWall(int ligne1, int colonne1, int ligne2, int colonne2);
 
     /**
      * RÃ©initialise la structure du labyrinthe, affectant toutes ses cases Ã  une valeur de boolÃ©en donnÃ©e.
@@ -218,23 +215,28 @@ public abstract class LabyrintheGenerique {
 
     /**
      * Verifie si la case est la sortie
-     * @param x Ligne de la case
-     * @param y Colonne de la case
+     * @param ligne Ligne de la case
+     * @param colonne Colonne de la case
      * @return True si existe, false sinon
      */
-    public boolean isExit(int x, int y){
-        return this.EXIT.getX() == x && this.EXIT.getY() == y;
+    public boolean isExit(int ligne, int colonne){
+        return this.EXIT.getLigne() == ligne && this.EXIT.getColonne() == colonne;
     }
 
     /**
      * Verifie si la case existe reellement
-     * @param x Ligne de la case
-     * @param y Colonne de la case
+     * @param ligne Ligne de la case
+     * @param colonne Colonne de la case
      * @return True si existe, false sinon
      */
-    public boolean isWithinMaze(int x, int y){
-        return (x>0 && x<this.height) && (y>0 && y<this.height);
+    public boolean isWithinMaze(int ligne, int colonne){
+        return (ligne>=0 && ligne<this.height) && (colonne>=0 && colonne<this.width);
     };
+
+    public boolean isAdjacent(int ligne1, int colonne1, int ligne2, int colonne2){
+        int decalage=Math.abs(ligne2-ligne1)+Math.abs(colonne2-colonne1);
+        return (decalage == 1);
+    }
 
     /**
      * Retourne le nombre de "pas" faits par le joueur
@@ -256,9 +258,9 @@ public abstract class LabyrintheGenerique {
         return this.observers.remove(o);
     }
 
-    public void notifyObserversMove(int x, int y) {
+    public void notifyObserversMove(int ligne, int colonne) {
         for(VueLabyrintheGenerique v : observers){
-            v.updateMove(x,y,this);
+            v.updateMove(ligne,colonne,this);
         }
     }
     public void notifyObserversWin() {
@@ -268,5 +270,33 @@ public abstract class LabyrintheGenerique {
     }
 
     public abstract boolean isNull();
+
+    public List<Case> getNeighbors(Case targetCell, LabyrintheGenerique maze){
+        int oldX=targetCell.getLigne();
+        int oldY=targetCell.getColonne();
+        int[][] coordVoisins={{oldX+1,oldY},{oldX-1,oldY},{oldX,oldY+1},{oldX,oldY-1}};
+        List<Case> realNeighbors=new ArrayList<>();
+
+        for (int[] coord:
+                coordVoisins) {
+            if(maze.isWithinMaze(coord[0],coord[1])){
+                realNeighbors.add(new Case(coord));
+            }
+        }
+        return realNeighbors;
+    }
+
+    public List<Case> getEmptyNeighbors(Case targetCell, LabyrintheGenerique maze){
+        List<Case> realNeighbors=maze.getNeighbors(targetCell,maze);
+        List<Case> notWallsNeigbors=new ArrayList<>();
+
+        for (Case neighbor:
+                realNeighbors) {
+            if(!maze.canMoveFromTo(targetCell.getLigne(), targetCell.getColonne(), neighbor.getLigne(), neighbor.getColonne())){
+                notWallsNeigbors.add(neighbor);
+            }
+        }
+        return notWallsNeigbors;
+    }
 
 }

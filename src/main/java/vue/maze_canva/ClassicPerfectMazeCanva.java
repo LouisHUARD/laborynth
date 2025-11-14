@@ -2,7 +2,6 @@ package vue.maze_canva;
 
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
-import modele.gestionPartie.LabyrintheGenerique;
 import modele.gestionPartie.LabyrintheParfait;
 
 public class ClassicPerfectMazeCanva {
@@ -77,8 +76,8 @@ public class ClassicPerfectMazeCanva {
         }
     }
     private void drawPlayer(){
-        double posX = lab.getPlayer().getX();
-        double posY = lab.getPlayer().getY();
+        double posX = lab.getPlayer().getLigne();
+        double posY = lab.getPlayer().getColonne();
         posX = (WALL_WIDTH+0.2*CASE_DIM)+posX*(CASE_DIM+WALL_WIDTH);
         posY = (WALL_WIDTH+0.2*CASE_DIM)+posY*(CASE_DIM+WALL_WIDTH);
 

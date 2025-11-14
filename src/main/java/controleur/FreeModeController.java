@@ -4,9 +4,9 @@ import game.GameManager;
 import game.StageManager;
 import javafx.scene.control.Alert;
 import javafx.scene.control.TextField;
-import modele.generationLabyrinthe.Generators.MazeGeneratorPathFirstWallsLast;
+import modele.generationLabyrinthe.Generators.ImperfectGenerators.MazeGeneratorPathFirstWallsLast;
 import modele.gestionPartie.Difficulty;
-import modele.gestionPartie.LabyrintheGenerique;
+import modele.gestionPartie.Labyrinthes.LabyrintheGenerique;
 import vue.VueMenuPrincipal;
 import vue.VueLabyrintheTotale;
 

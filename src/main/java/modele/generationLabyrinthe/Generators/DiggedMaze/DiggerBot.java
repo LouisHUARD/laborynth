@@ -4,7 +4,7 @@
 //import modele.gestionPartie.Case;
 //import modele.gestionPartie.Direction;
 //import modele.gestionPartie.Labyrinthe;
-//import modele.gestionPartie.LabyrintheGenerique;
+//import modele.gestionPartie.Labyrinthes.LabyrintheGenerique;
 //import modele.gestionPartie.exceptions.MoveException;
 //
 //import java.util.Random;

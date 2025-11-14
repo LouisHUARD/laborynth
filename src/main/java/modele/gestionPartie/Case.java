@@ -1,31 +1,29 @@
 package modele.gestionPartie;
 
-import java.util.Objects;
 import java.util.Random;
 
 public class Case {
-    private int x,y;
+    private int ligne,colonne;
 //    private static int ordreCount=1;
 //    private int ordre;
-    public Case(int x, int y){
-        this.x=x;
-        this.y=y;
+    public Case(int ligne, int colonne){
+        this.ligne=ligne;
+        this.colonne=colonne;
 //        ordre=Case.ordreCount;
 //        Case.ordreCount++;
     }
     public Case(int[] coord){
-        this.x=coord[0];
-        this.y=coord[1];
+        this.ligne=coord[0];
+        this.colonne=coord[1];
     }
 
-    public int getX(){return x;}
-    public int getY(){return y;}
+    public int getLigne(){return ligne;}
+    public int getColonne(){return colonne;}
 
 
-    public int[] getCoords(){return new int[]{this.x,this.y};}
+    public int[] getCoords(){return new int[]{this.ligne,this.colonne};}
 
-    public void setCoords(int newX, int newY){this.x=newX;this.y=newY;}
-    public boolean coordsMatch(int x, int y){return x==this.x&&y==this.y;}
+    public void setCoords(int newLigne, int newColonne){this.ligne=newLigne;this.colonne=newColonne;}
 
     @Override
     public boolean equals(Object o){
@@ -34,7 +32,7 @@ public class Case {
         if(!this.getClass().equals(o.getClass())){return false;}
         Case other=(Case)o;
 
-        return other.getX()==this.x && other.getY()==y;
+        return other.getLigne()==this.ligne && other.getColonne()==colonne;
     }
     public static Case pickOtherRandomCase(Case c, int height, int width){
         Random rand = new Random();

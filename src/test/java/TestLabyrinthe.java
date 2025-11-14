@@ -1,7 +1,7 @@
 import modele.gestionPartie.Case;
 import modele.gestionPartie.Difficulty;
 import modele.gestionPartie.Direction;
-import modele.gestionPartie.LabyrintheImparfait;
+import modele.gestionPartie.Labyrinthes.LabyrintheImparfait;
 
 import org.junit.jupiter.api.*;
 
