@@ -1,6 +1,7 @@
 package vue;
 
-import modele.gestionPartie.LabyrintheGenerique;
+
+import modele.gestionPartie.Labyrinthes.LabyrintheGenerique;
 
 public interface VueLabyrintheGenerique extends IVue {
     void updateWin(LabyrintheGenerique modele);

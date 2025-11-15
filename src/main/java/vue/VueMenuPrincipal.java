@@ -11,7 +11,6 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.*;
 
 
-import vue.maze_canva.VuePartieLabyrintheParfait;
 import vue.style.StyleEffects;
 
 
@@ -68,7 +67,7 @@ public class VueMenuPrincipal implements IVue{
         });
         Button btnTest = new Button("Test Graphique Labyrinthe Parfait");
         btnTest.setOnAction(e -> {
-            StageManager.getInstance().changeScene(new VuePartieLabyrintheParfait().getScene());
+//            StageManager.getInstance().changeScene(new VuePartieLabyrintheParfait().getScene());
         });
         Button btnMulti = new Button("Multijoueur");
         btnMulti.setOnAction(e -> {

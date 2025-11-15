@@ -1,16 +1,14 @@
 package modele.gestionPartie;
 
+import java.util.Objects;
 import java.util.Random;
 
 public class Case {
     private int ligne,colonne;
-//    private static int ordreCount=1;
-//    private int ordre;
+
     public Case(int ligne, int colonne){
         this.ligne=ligne;
         this.colonne=colonne;
-//        ordre=Case.ordreCount;
-//        Case.ordreCount++;
     }
     public Case(int[] coord){
         this.ligne=coord[0];
@@ -43,9 +41,13 @@ public class Case {
         return arrivee;
     }
 
-//    @Override
-//    public int hashCode() {
-//        return Objects.hash(ordre);
-//    }
+    @Override
+    public int hashCode() {
+        return Objects.hash(ligne, colonne);
+    }
 
+    @Override
+    public String toString() {
+        return "("+this.ligne+","+this.colonne+")";
+    }
 }

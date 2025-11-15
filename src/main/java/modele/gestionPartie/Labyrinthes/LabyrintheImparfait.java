@@ -23,7 +23,7 @@ public class LabyrintheImparfait extends LabyrintheGenerique {
      * @param difficulty DifficultÃ© du labyrinthe
      */
     public LabyrintheImparfait(int height, int width, int ligneEnt, int colonneEnt, int ligneExi, int colonneExi, Difficulty difficulty){
-        super(width,height,new Case(ligneEnt,colonneEnt),new Case(ligneExi,colonneExi),new Case(ligneExi,colonneExi),difficulty);
+        super(width,height,new Case(ligneEnt,colonneEnt),new Case(ligneExi,colonneExi),new Case(ligneEnt,colonneEnt),difficulty);
         this.maze=new boolean[height][width];//Par dÃ©faut tout est Ã  false
     }
 
@@ -61,28 +61,37 @@ public class LabyrintheImparfait extends LabyrintheGenerique {
     }
 
     @Override
-    public boolean canMoveFromTo(int oldLigne, int oldColonne, int newLigne, int newColonne) {
-        try {
-            if(this.isWithinMaze(newLigne,newColonne)||!this.isWithinMaze(oldLigne,oldColonne)){
-                throw new MoveException("Coordonnes invalides");
-            }
-            if(this.isWall(newLigne,newColonne)){
-                throw new MoveException("Déplacement dans un mur");
-            }
-            if(!this.isAdjacent(oldLigne,oldColonne,newLigne,newColonne)){
-                throw new MoveException("Déplacement sur trop de cases");
-            }
-        }catch (MoveException e){
-            System.err.println(e.getMessage());
-            return false;
+    public boolean checkMove(int oldLigne, int oldColonne, int newLigne, int newColonne) throws MoveException{
+        if(!this.isWithinMaze(newLigne,newColonne)||!this.isWithinMaze(oldLigne,oldColonne)){
+            throw new MoveException("Coordonnes invalides");
+        }
+        if(this.isWall(newLigne,newColonne)){
+            throw new MoveException("Déplacement dans un mur");
+        }
+        if(!this.isAdjacent(oldLigne,oldColonne,newLigne,newColonne)){
+            throw new MoveException("Déplacement sur trop de cases");
         }
         return true;
     }
 
     @Override
-    public void flushMaze(boolean value){
+    public boolean canMoveFromTo(int oldLigne, int oldColonne, int newLigne, int newColonne) {
+        boolean withinMaze=this.isWithinMaze(newLigne,newColonne);
+        boolean oneWall=this.isWall(oldLigne,oldColonne)||this.isWall(newLigne,newColonne);
+        boolean adjacent=this.isAdjacent(oldLigne,oldColonne,newLigne,newColonne);
+        return withinMaze && !oneWall && adjacent;
+    }
+
+
+    @Override
+    public void flushMaze(){
+        this.maze=new boolean[height][width];
+    }
+
+    @Override
+    public void fillMaze() {
         for(boolean[] row : maze){
-            Arrays.fill(row,value);
+            Arrays.fill(row,true);
         }
     }
 

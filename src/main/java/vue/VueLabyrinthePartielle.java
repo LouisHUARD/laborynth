@@ -14,7 +14,7 @@ import javafx.scene.shape.Rectangle;
 
 public class VueLabyrinthePartielle extends VueLabyrinthe{
 
-    private final int RANGE=1;
+    private final int RANGE=2;
     private Rectangle[][] miniMap;
 
     private GridPane miniMapGrid;
@@ -74,19 +74,11 @@ public class VueLabyrinthePartielle extends VueLabyrinthe{
     }
 
     public void updateMiniMap(int x, int y, LabyrintheGenerique modele ){
-//        Rectangle[][] newNeighbors=this.getNeighbors(x,y,RANGE,modele,5);
-//
-//        for(int ligne=0;ligne<this.miniMap.length;ligne++){
-//            for(int col=0;col<this.miniMap[0].length;col++){
-//                this.miniMap[ligne][col]=newNeighbors[ligne][col];
-//            }
-//        }
-
         for(int ligne=x-RANGE;ligne<=(x+RANGE);ligne++){
             for(int col=y-RANGE;col<=(y+RANGE);col++){
                 Rectangle toRedraw=this.miniMap[ligne-(x-RANGE)][col-(y-RANGE)];
                 try {
-                    if(modele.isWall(ligne,col,ligne,col)){//TODO Revoir avec Jerome
+                    if(this.drawAWall(modele,ligne,col)){//TODO Revoir avec Jerome
                         toRedraw.setFill(Color.BLACK);
                     }else if(modele.isExit(ligne,col)){
                         toRedraw.setFill(Color.GREEN);
@@ -94,7 +86,7 @@ public class VueLabyrinthePartielle extends VueLabyrinthe{
                         toRedraw.setFill(Color.WHITE);
                     }
                 }catch (ArrayIndexOutOfBoundsException e){
-                    toRedraw.setFill(Color.BLUE);
+                    toRedraw.setFill(Color.BLACK);
                 }
             }
         }
@@ -102,37 +94,6 @@ public class VueLabyrinthePartielle extends VueLabyrinthe{
         this.joueur.setFill(Color.RED);
     }
 
-//    /**
-//     * Récuperer le contour d'une case pour l'afficher en mini-map
-//     * @param x La ligne de la cellule ciblee
-//     * @param y La colonne de la cellule ciblee
-//     * @param range Distance de vision
-//     * @return Le tableau de Rectangle a visualiser
-//     */
-//    private Rectangle[][] getNeighbors(int x, int y, int range, LabyrintheGenerique modele, int cellSize){
-//        Rectangle[][] neighbors=new Rectangle[2*range+1][2*range+1];
-//        for(int ligne=x-range; ligne<=(x+range); ligne++){
-//            for(int col=y-range; col<=(y+range); col++){
-//                Rectangle rect=new Rectangle();
-//                rect.setHeight(cellSize);
-//                rect.setWidth(cellSize);
-//                try {
-//                    if(modele.isWall(ligne,col)){
-//                        rect.setFill(Color.BLACK);
-//                    }else {
-//                        rect.setFill(Color.WHITE);
-//                    }
-//                }catch (ArrayIndexOutOfBoundsException e) {
-//                    rect.setFill(Color.BLACK);
-//                }
-//                neighbors[ligne - (x-range)][col - (y-range)]=rect;
-//                System.out.println("Rectangle ["+ligne+"]["+col+"]");
-//            };
-//        }
-//        this.joueur=neighbors[range][range];
-//        this.joueur.setFill(Color.RED);
-//        return neighbors;
-//    }
 
 public Scene getMazeScene() {
         return mazeScene;

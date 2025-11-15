@@ -15,8 +15,15 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
+import javafx.stage.Stage;
 import javafx.util.Duration;
+import modele.generationLabyrinthe.Generators.ImperfectGenerators.MazeGeneratorPathFirstWallsLast;
+import modele.generationLabyrinthe.SimpleMazeFactory;
+import modele.gestionPartie.Case;
+import modele.gestionPartie.Difficulty;
 import modele.gestionPartie.Labyrinthes.LabyrintheGenerique;
+
+import java.util.List;
 
 public abstract class VueLabyrinthe implements VueLabyrintheGenerique{
     protected Scene mazeScene;
@@ -98,32 +105,58 @@ public abstract class VueLabyrinthe implements VueLabyrintheGenerique{
 
     public void drawMaze(LabyrintheGenerique modele, int cellSize) {
 
+
         int width=modele.getWidth();
         int height=modele.getHeight();
 
         this.maze=new Rectangle[height][width];
         this.mazeGrid=new GridPane();
 
+        if(modele.isNull()) return;
 
-        for (int lin=0; lin<height; lin++){
-            for (int col=0; col<width; col++){
-                Rectangle rect=new Rectangle();
-                rect.setHeight(cellSize);
-                rect.setWidth(cellSize);
-                if(modele.isWall(lin,col,lin,col)){//TODO Revoir avec Jerome
+
+        for(int lin=0; lin<height; lin++){
+            for(int col=0; col<width; col++){
+
+                Rectangle rect = new Rectangle(cellSize,cellSize);
+
+                this.maze[lin][col] = rect;
+
+                if(this.drawAWall(modele,lin,col)){
                     rect.setFill(Color.BLACK);
                 }else {
                     rect.setFill(Color.WHITE);
                 }
-                this.maze[lin][col]=rect;
-                this.mazeGrid.add(rect,col,lin);
+
+                mazeGrid.add(rect,col,lin);
 
                 rect.heightProperty().bind(rect.widthProperty());
-
                 this.maze[lin][col].widthProperty().bind(this.mazeGrid.widthProperty().divide(maze[0].length));
                 this.maze[lin][col].heightProperty().bind(this.mazeGrid.heightProperty().divide(maze.length));
+
+                }
             }
-        }
+
+
+//        for (int lin=0; lin<height; lin++){
+//            for (int col=0; col<width; col++){
+//                Rectangle rect=new Rectangle();
+//                rect.setHeight(cellSize);
+//                rect.setWidth(cellSize);
+//                if(modele.isWall(lin,col,lin,col)){//TODO Revoir avec Jerome
+//                    rect.setFill(Color.BLACK);
+//                }else {
+//                    rect.setFill(Color.WHITE);
+//                }
+//                this.maze[lin][col]=rect;
+//                this.mazeGrid.add(rect,col,lin);
+//
+//                rect.heightProperty().bind(rect.widthProperty());
+//
+//                this.maze[lin][col].widthProperty().bind(this.mazeGrid.widthProperty().divide(maze[0].length));
+//                this.maze[lin][col].heightProperty().bind(this.mazeGrid.heightProperty().divide(maze.length));
+//            }
+//        }
         this.maze[modele.getExit().getLigne()][modele.getExit().getColonne()].setFill(Color.GREEN);
         this.mazeGrid.setHgap(0.5);
         this.mazeGrid.setVgap(0.5);
@@ -131,6 +164,18 @@ public abstract class VueLabyrinthe implements VueLabyrintheGenerique{
         this.mazeGrid.setMinHeight(100);
 
         this.mazeGrid.setAlignment(Pos.CENTER);
+    }
+
+    public boolean drawAWall(LabyrintheGenerique modele,int ligne, int colonne) {
+        boolean isWall=true;
+        List<Case> voisins=modele.getNeighbors(new Case(ligne,colonne));
+        for(Case voisin : voisins){
+            if(modele.canMoveFromTo(voisin.getLigne(),voisin.getColonne(),ligne,colonne)) {
+                isWall=false;
+                break;
+            }
+        }
+        return isWall;
     }
 
     public VBox generateVictoryScene(LabyrintheGenerique modele){
@@ -185,6 +230,7 @@ public abstract class VueLabyrinthe implements VueLabyrintheGenerique{
         this.mazeScene.setOnKeyPressed(null);
         this.mazeStack.getChildren().add(this.generateVictoryScene(modele));
     }
+
 }
 
 

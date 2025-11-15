@@ -62,7 +62,7 @@ public class ParcoursProfondeur {
         return unmarkedNeighbor;
     }
     public List<Case> getUnmarkedNeighbors(Case targetCell, LabyrintheGenerique maze){
-        List<Case> notWallNeighbors=maze.getEmptyNeighbors(targetCell,maze);
+        List<Case> notWallNeighbors=maze.getEmptyNeighbors(targetCell);
         List<Case> unmarkedNeigbors=new ArrayList<>();
         for (Case neighbor:
              notWallNeighbors) {

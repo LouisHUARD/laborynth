@@ -1,24 +1,24 @@
 package controleur;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-
 import game.GameManager;
 import game.StageManager;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
-import modele.generationLabyrinthe.Generators.FullAleaGenerator;
+import modele.generationLabyrinthe.Generators.ImperfectGenerators.FullAleaGenerator;
+import modele.generationLabyrinthe.Generators.ImperfectGenerators.MazeGeneratorPathFirstWallsLast;
 import modele.generationLabyrinthe.Generators.MazeGenerator;
-import modele.generationLabyrinthe.Generators.MazeGeneratorPathFirstWallsLast;
 import modele.gestionJoueur.Medal;
 import modele.gestionPartie.Difficulty;
-import modele.gestionPartie.LabyrintheGenerique;
+import modele.gestionPartie.Labyrinthes.LabyrintheGenerique;
 import vue.TypeVue;
 import vue.VueLabyrinthePartielle;
 import vue.VueLabyrintheTotale;
 import vue.VueSelectionEtape;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 public class SelectChallController extends ParentController{
     

@@ -16,6 +16,11 @@ public class LabyrintheNull extends LabyrintheGenerique {
     public void figureOutBestSteps() {}
 
     @Override
+    public boolean checkMove(int oldLigne, int oldColonne, int newLigne, int newColonne) throws MoveException {
+        return false;
+    }
+
+    @Override
     public boolean canMoveFromTo(int oldLigne, int oldColonne, int newLigne, int newColonne) {return false;}
 
     @Override
@@ -29,8 +34,12 @@ public class LabyrintheNull extends LabyrintheGenerique {
     }
 
     @Override
-    public void flushMaze(boolean value) {
+    public void flushMaze() {
 
+    }
+
+    @Override
+    public void fillMaze() {
     }
 
     @Override

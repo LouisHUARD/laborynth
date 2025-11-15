@@ -1,15 +1,19 @@
 package modele.generationLabyrinthe.Generators.ImperfectGenerators;
 
 import modele.generationLabyrinthe.Generators.MazeGenerator;
+import modele.generationLabyrinthe.exceptions.SearchException;
 import modele.generationLabyrinthe.exceptions.TooFewCellsLeftException;
 import modele.generationLabyrinthe.parcours.ParcoursProfondeur;
 import modele.gestionPartie.Case;
 import modele.gestionPartie.Difficulty;
 import modele.gestionPartie.Labyrinthes.LabyrintheGenerique;
 import modele.gestionPartie.Labyrinthes.LabyrintheImparfait;
+import modele.gestionPartie.Labyrinthes.LabyrintheNull;
 
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 
 public class MazeGeneratorPathFirstWallsLast implements MazeGenerator {
@@ -19,16 +23,21 @@ public class MazeGeneratorPathFirstWallsLast implements MazeGenerator {
         boolean valide=false;
 
         LabyrintheImparfait labyrinthe=new LabyrintheImparfait(height,width,d);
-
         while (!valide) {
             try {
                 ParcoursProfondeur parcoursProfondeur=new ParcoursProfondeur(labyrinthe);
                 List<Case> path = parcoursProfondeur.getOneValidPath(labyrinthe);
+                if(path.isEmpty()){
+                    throw new SearchException("La parcours en profondeur n'a rien donné");
+                }
                 this.fillWithWalls(labyrinthe,path);
 
                 valide=true;
             }catch (TooFewCellsLeftException e){
                 System.err.println("Le chemin choisi prenait trop de cases, nouvelle tentative");
+            }catch (SearchException e){
+                System.err.println(e.getMessage());
+                return new LabyrintheNull();
             }
         }
         return labyrinthe;
@@ -49,22 +58,25 @@ public class MazeGeneratorPathFirstWallsLast implements MazeGenerator {
         }
 
         int wallsPlaced=0;
-        List<Case> cells=new ArrayList<>();
-        for(int x=0;x<height;x++){
-            for(int y=0;y<width;y++){
-                cells.add(new Case(x,y));
+
+        HashSet<Case> forbiddenCells=new HashSet<>(path); //HashSet car permet un accès rapide donc un contains plus efficace
+
+        List<Case> cells=new ArrayList<>(); //ArrayList car ajouts fréquents
+        for(int ligne=0;ligne<height;ligne++) {
+            for(int colonne=0;colonne<width;colonne++){
+                Case c=new Case(ligne,colonne);
+                if(!forbiddenCells.contains(c)) {
+                    cells.add(c);
+                }
             }
         }
-
-        cells.removeAll(path);
 
         Collections.shuffle(cells);
 
         while(wallsPlaced<wallNumber){
-            Case wall=cells.remove(0);
+            Case wall=cells.get(wallsPlaced);
             lab.setWall(wall.getLigne(),wall.getColonne());
             wallsPlaced++;
         }
-//        lab.setMaze(maze);
     }
 }

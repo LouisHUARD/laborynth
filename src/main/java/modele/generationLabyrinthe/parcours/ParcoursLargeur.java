@@ -6,6 +6,7 @@ import modele.gestionPartie.Labyrinthes.LabyrintheGenerique;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
+import java.util.List;
 import java.util.Queue;
 
 public class ParcoursLargeur {
@@ -75,7 +76,7 @@ public class ParcoursLargeur {
             Case current = queue.poll();
             int currentDist = distances[current.getLigne()][current.getColonne()];
             if (currentDist == 0) break;
-            for (Case neighbor : getNeighbors(current)) {
+            for (Case neighbor : labyrinthe.getNeighbors(current)) {
                 if (distances[neighbor.getLigne()][neighbor.getColonne()] == currentDist - 1) {
                     path.add(neighbor);
                     queue.add(neighbor);
@@ -91,24 +92,6 @@ public class ParcoursLargeur {
         return result;
     }
 
-    /**
-     *
-     * @param c la case dont nous cherchons ses voisins.
-     * @return une liste de Case correspondant aux cases accessibles directement par la Case c.
-     */
-    public ArrayList<Case> getNeighbors(Case c){
-        ArrayList<Case> neighbors=new ArrayList<>();
-        int x=c.getLigne();
-        int y=c.getColonne();
-        int[][] neighborCoords=new int[][]{{x,y+1},{x+1,y+1},{x,y-1},{x-1,y}};
-
-        for(int[] coord:neighborCoords){
-            if((labyrinthe.isWithinMaze(coord[0],coord[1]))&&(!labyrinthe.isWall(x,y,coord[0],coord[1]))){
-                neighbors.add(new Case(coord[0],coord[1]));
-            }
-        }
-        return neighbors;
-    }
 
     /**
      * Applique l'algorithme de parcours en largeur, en partant du
@@ -126,21 +109,20 @@ public class ParcoursLargeur {
         if (!labyrinthe.isWithinMaze(depart.getLigne(), depart.getColonne())) {
             throw new IllegalArgumentException("Depart hors bornes: " + depart);
         }
-//        if (getMaze()[depart.getX()][depart.getY()]) {
-        if(labyrinthe.isWall(depart.getLigne(),depart.getColonne(),depart.getLigne(),depart.getColonne())){
-            throw new IllegalArgumentException("Depart est un mur: " + depart);
-        }
-        if(this.getNeighbors(depart).isEmpty()){
+//        if(labyrinthe.isWall(depart.getLigne(),depart.getColonne(),depart.getLigne(),depart.getColonne())){
+//            throw new IllegalArgumentException("Depart est un mur: " + depart);
+//        } TODO Méthode entranceAndWallAreCorrect() ?
+        if(labyrinthe.getEmptyNeighbors(depart).isEmpty()){
             throw new IllegalArgumentException("Depart est entoure de murs : " + depart);
         }
         distances[depart.getLigne()][depart.getColonne()]=0;
 
         Queue<Case> queue = new LinkedList<>();
         queue.add(depart);
-        ArrayList<Case> neighs=new ArrayList<>();
+        List<Case> neighs;
         while (!queue.isEmpty()) {
             Case c = queue.poll();
-            neighs=getNeighbors(c);
+            neighs=labyrinthe.getEmptyNeighbors(c);
             for (Case n : neighs) {
                 if(distances[n.getLigne()][n.getColonne()]==-1){
                     distances[n.getLigne()][n.getColonne()]=distances[c.getLigne()][c.getColonne()]+1;

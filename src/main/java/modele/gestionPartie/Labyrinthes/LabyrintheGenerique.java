@@ -136,7 +136,7 @@ public abstract class LabyrintheGenerique {
      */
     private boolean movePlayer(int oldLigne, int oldColonne, int newLigne, int newColonne) {
         try {
-            this.canMoveFromTo(oldLigne,oldColonne,newLigne,newColonne);
+            this.checkMove(oldLigne,oldColonne,newLigne,newColonne);
             this.player.setCoords(newLigne,newColonne);
             this.pathTaken.add(new Case(newLigne,newColonne));
             this.notifyObserversMove(newLigne, newColonne);
@@ -153,14 +153,24 @@ public abstract class LabyrintheGenerique {
     }
 
     /**
-     * VÃ©rifie qu'une case soit : rÃ©elle, pas un mur, accessible (?)
+     * Vérifie pour le déplacement qu'une case : existe, n'est pas un mur et est adjacente. Cette méthode permet, au mouvement du joueur, de savoir ce qui a empeché le mouvement
      * @param oldLigne Ligne de l'ancienne case
      * @param oldColonne Colonne de l'ancienne case
-     * @param newLigne
-     * @param newColonne
-     * @throws MoveException
+     * @param newLigne Ligne de la nouvelle case
+     * @param newColonne Colonne de la nouvelle case
+     * @throws MoveException Renseigne sur ce qui empêche le mouvement d'avoir lieu
      */
-    public abstract boolean canMoveFromTo(int oldLigne, int oldColonne, int newLigne, int newColonne);
+    public abstract boolean checkMove(int oldLigne, int oldColonne, int newLigne, int newColonne) throws MoveException;
+
+    /**
+     * Regarde simplement si le mouvement est possible, sans s'intéresser à la cause
+     * @param oldLigne Ligne de l'ancienne case
+     * @param oldColonne Colonne de l'ancienne case
+     * @param newLigne Ligne de la nouvelle case
+     * @param newColonne Colonne de la nouvelle case
+     * @return True si le mouvement est possible
+     */
+    public abstract boolean canMoveFromTo(int oldLigne, int oldColonne,int newLigne, int newColonne);
 
 
     /**
@@ -195,23 +205,15 @@ public abstract class LabyrintheGenerique {
     };
 
 
-//    /**
-//     * Verifie si la case est un mur
-//     * @param ligne1 Ligne de la case initiale
-//     * @param colonne1 Colonne de la case initiale
-//     * @param ligne2 Ligne de la case destination
-//     * @param colonne2 Colonne de la case destination
-//     * @return True si mur, false sinon
-//     */
-//    public abstract boolean isWall(int ligne1, int colonne1, int ligne2, int colonne2);
-//
-//    public abstract boolean setWall(int ligne1, int colonne1, int ligne2, int colonne2);
+    /**
+     * Vide le labyrinthe de ses murs
+     */
+    public abstract void flushMaze();
 
     /**
-     * RÃ©initialise la structure du labyrinthe, affectant toutes ses cases Ã  une valeur de boolÃ©en donnÃ©e.
-     * @param fill true signifie que le tableau sera rempli de murs, false si on veut avoir un labyrinthe vide
+     * Remplis le labyrinthe de murs
      */
-    public abstract void flushMaze(boolean fill);
+    public abstract void fillMaze();
 
     /**
      * Verifie si la case est la sortie
@@ -271,7 +273,7 @@ public abstract class LabyrintheGenerique {
 
     public abstract boolean isNull();
 
-    public List<Case> getNeighbors(Case targetCell, LabyrintheGenerique maze){
+    public List<Case> getNeighbors(Case targetCell){
         int oldX=targetCell.getLigne();
         int oldY=targetCell.getColonne();
         int[][] coordVoisins={{oldX+1,oldY},{oldX-1,oldY},{oldX,oldY+1},{oldX,oldY-1}};
@@ -279,20 +281,20 @@ public abstract class LabyrintheGenerique {
 
         for (int[] coord:
                 coordVoisins) {
-            if(maze.isWithinMaze(coord[0],coord[1])){
+            if(this.isWithinMaze(coord[0],coord[1])){
                 realNeighbors.add(new Case(coord));
             }
         }
         return realNeighbors;
     }
 
-    public List<Case> getEmptyNeighbors(Case targetCell, LabyrintheGenerique maze){
-        List<Case> realNeighbors=maze.getNeighbors(targetCell,maze);
+    public List<Case> getEmptyNeighbors(Case targetCell){
+        List<Case> realNeighbors=this.getNeighbors(targetCell);
         List<Case> notWallsNeigbors=new ArrayList<>();
 
         for (Case neighbor:
                 realNeighbors) {
-            if(!maze.canMoveFromTo(targetCell.getLigne(), targetCell.getColonne(), neighbor.getLigne(), neighbor.getColonne())){
+            if(this.canMoveFromTo(targetCell.getLigne(), targetCell.getColonne(), neighbor.getLigne(), neighbor.getColonne())){
                 notWallsNeigbors.add(neighbor);
             }
         }

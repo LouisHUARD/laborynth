@@ -6,6 +6,11 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
+import javafx.stage.Stage;
+import modele.generationLabyrinthe.Generators.ImperfectGenerators.MazeGeneratorPathFirstWallsLast;
+import modele.generationLabyrinthe.SimpleMazeFactory;
+import modele.generationLabyrinthe.exceptions.TooFewCellsLeftException;
+import modele.gestionPartie.Difficulty;
 import modele.gestionPartie.Labyrinthes.LabyrintheGenerique;
 
 
@@ -94,14 +99,23 @@ public class VueLabyrintheTotale extends VueLabyrinthe {
 
         mazeLayer.getChildren().addAll(mazeContainer,bottomContainer);
 
-
-        this.redrawPlayer(modele.getPlayer().getLigne(),modele.getPlayer().getColonne());
+        try {
+            this.redrawPlayer(modele.getPlayer().getLigne(),modele.getPlayer().getColonne());
+        }catch (NullPointerException e){
+            System.err.println("LabyrintheNull !");
+        }
 
         return mazeLayer;
     }
 
     public Scene getMazeScene() {
         return mazeScene;
+    }
+
+    public static void main(String[] args) {
+        LabyrintheGenerique test=new SimpleMazeFactory().makeMaze(10,15, Difficulty.HARD,new MazeGeneratorPathFirstWallsLast());
+        Stage stage=new Stage();
+        stage.setScene(new VueLabyrintheTotale(test).getScene());
     }
 
 }
