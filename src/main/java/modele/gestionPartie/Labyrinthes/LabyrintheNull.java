@@ -16,8 +16,7 @@ public class LabyrintheNull extends LabyrintheGenerique {
     public void figureOutBestSteps() {}
 
     @Override
-    public boolean checkMove(int oldLigne, int oldColonne, int newLigne, int newColonne) throws MoveException {
-        return false;
+    public void checkMove(int oldLigne, int oldColonne, int newLigne, int newColonne) throws MoveException {
     }
 
     @Override

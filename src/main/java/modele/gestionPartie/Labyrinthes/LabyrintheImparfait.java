@@ -61,17 +61,11 @@ public class LabyrintheImparfait extends LabyrintheGenerique {
     }
 
     @Override
-    public boolean checkMove(int oldLigne, int oldColonne, int newLigne, int newColonne) throws MoveException{
-        if(!this.isWithinMaze(newLigne,newColonne)||!this.isWithinMaze(oldLigne,oldColonne)){
-            throw new MoveException("Coordonnes invalides");
-        }
+    public void checkMove(int oldLigne, int oldColonne, int newLigne, int newColonne) throws MoveException{
+        super.checkMove(oldLigne,oldColonne,newLigne,newColonne);
         if(this.isWall(newLigne,newColonne)){
             throw new MoveException("Déplacement dans un mur");
         }
-        if(!this.isAdjacent(oldLigne,oldColonne,newLigne,newColonne)){
-            throw new MoveException("Déplacement sur trop de cases");
-        }
-        return true;
     }
 
     @Override

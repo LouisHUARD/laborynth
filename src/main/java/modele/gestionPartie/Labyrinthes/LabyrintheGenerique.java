@@ -160,7 +160,14 @@ public abstract class LabyrintheGenerique {
      * @param newColonne Colonne de la nouvelle case
      * @throws MoveException Renseigne sur ce qui empêche le mouvement d'avoir lieu
      */
-    public abstract boolean checkMove(int oldLigne, int oldColonne, int newLigne, int newColonne) throws MoveException;
+    public void checkMove(int oldLigne, int oldColonne, int newLigne, int newColonne) throws MoveException{
+        if(!this.isWithinMaze(newLigne,newColonne)||!this.isWithinMaze(oldLigne,oldColonne)){
+            throw new MoveException("Coordonnes invalides");
+        }
+        if(!this.isAdjacent(oldLigne,oldColonne,newLigne,newColonne)){
+            throw new MoveException("Déplacement sur trop de cases");
+        }
+    };
 
     /**
      * Regarde simplement si le mouvement est possible, sans s'intéresser à la cause
