@@ -5,6 +5,8 @@ import modele.gestionPartie.Labyrinthes.LabyrintheImparfait;
 
 import org.junit.jupiter.api.*;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 
@@ -99,5 +101,34 @@ public class TestLabyrinthe {
 
         assertTrue(lab.mazeOver(),"Le joueur à l'arrivée à terminé le labyrinthe");
     }
+
+    //Test venant de ParcoursLargeurTest
+    @Test
+    @DisplayName("Vérifie le bon fonctionnement de getNeighbors()")
+    void testGetNeighbors() {
+
+        // Case (0,0) -> voisins (0,1) et (1,0)
+        List<Case> neighbors00 = lab.getNeighbors(new Case(0, 0));
+        assertTrue(neighbors00.contains(new Case(0, 1)));
+        assertTrue(neighbors00.contains(new Case(1, 0)));
+        assertEquals(2, neighbors00.size());
+
+        // Case (2,2) -> voisins (2,1), (3,2)
+        List<Case> neighbors22 = lab.getNeighbors(new Case(2, 2));
+        assertTrue(neighbors22.contains(new Case(2, 1)));
+        assertTrue(neighbors22.contains(new Case(3, 2)));
+        assertEquals(4, neighbors22.size()); // Changement de 2 par 4.
+    }
+
+    @Test
+    @DisplayName("Vérifie le bon fonctionnement de EmptyNeighbors")
+    void testGetEmptyNeighbors() {
+        List<Case> neighbors = lab.getEmptyNeighbors(new Case(2,2));
+
+        assertTrue(neighbors.contains(new Case(2,1))); // pas mur
+        assertTrue(neighbors.contains(new Case(3,2))); // pas mur
+        assertEquals(2, neighbors.size());
+    }
+
 
 }

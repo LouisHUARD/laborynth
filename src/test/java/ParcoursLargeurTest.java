@@ -87,23 +87,6 @@ public class ParcoursLargeurTest {
         assertThrows(UnreachablePlaceException.class,() ->bfs.getPathFromStart(new Case(0,4)));
     }
 
-    @Test
-    @DisplayName("Vérifie le bon fonctionnement de getNeighbors()")
-    void testGetNeighbors() {
-        ParcoursLargeur bfs = new ParcoursLargeur(lab, depart);
-
-        // Case (0,0) -> voisins (0,1) et (1,0)
-        ArrayList<Case> neighbors00 = bfs.getNeighbors(new Case(0, 0));
-        assertTrue(neighbors00.contains(new Case(0, 1)));
-        assertTrue(neighbors00.contains(new Case(1, 0)));
-        assertEquals(2, neighbors00.size());
-
-        // Case (2,2) -> voisins (2,1), (3,2)
-        ArrayList<Case> neighbors22 = bfs.getNeighbors(new Case(2, 2));
-        assertTrue(neighbors22.contains(new Case(2, 1)));
-        assertTrue(neighbors22.contains(new Case(3, 2)));
-        assertEquals(2, neighbors22.size());
-    }
 
 
 }
