@@ -1,0 +1,484 @@
+@startuml
+package game {
+  class GameManager {
+    - SMF : SimpleMazeFactory
+    - actuel : LabyrintheGenerique {static}
+    - defi : int
+    - etape : int
+    - gameManager : GameManager {static}
+    - joueur : Joueur
+    - modeProgression : boolean
+    + GameManager()
+    + attributeMedal(m : Medal)
+    + checkIfCanEtape(numEtape : int) : boolean
+    + createJoueur(nom : String)
+    + lancePartieLibre(l : int, h : int, d : Difficulty, generator : MazeGenerator) : LabyrintheGenerique
+    + lancerLabyrintheProgression(numeroEtape : int, numeroDefi : int, generator : MazeGenerator) : LabyrintheGenerique
+    + loadJoueur(nom : String)
+  }
+  class StageManager {
+    - currentScene : Scene
+    - formerScene : Scene
+    - primaryStage : Stage
+    - stageManager : StageManager {static}
+    + StageManager()
+    + changeScene(scene : Scene)
+    + goBack()
+  }
+}
+package modele.gestionJoueur {
+  class Etape {
+    - CHALLENGENUMBER : int
+    - resulats : Medal[]
+    + Etape()
+  }
+  class Joueur {
+    - NOM : String
+    - PATH : String {static}
+    - derniereConnection : LocalDate
+    - password : String
+    - progression : Progression
+    - serialVersionUID : long {static}
+    + Joueur(nom : String)
+    + Joueur(nom : String, password : String, progression : Progression)
+    + Load(nom : String) : Joueur {static}
+    + dispoEtape() : int
+    + majDate()
+    + save()
+  }
+  enum Medal {
+    + BRONZE {static}
+    + GOLD {static}
+    - LEVEL : int
+    + SILVER {static}
+    + valueOf(name : String) : Medal {static}
+    + values() : Medal[] {static}
+  }
+  class Progression {
+    - etapes : ArrayList<Etape>
+    + Progression()
+    + Progression(nb : int)
+    + iterator() : Iterator<Etape>
+    + length() : int
+  }
+}
+package modele.generationLabyrinthe {
+  abstract class MazeFactory {
+    + MazeFactory()
+    + makeMaze(int, int, Difficulty, MazeGenerator) : LabyrintheGenerique {abstract}
+  }
+  class SimpleMazeFactory {
+    + SimpleMazeFactory()
+    + makeMaze(height : int, width : int, difficulty : Difficulty, generator : MazeGenerator) : LabyrintheGenerique
+  }
+  class UseLabyrinthe {
+    + UseLabyrinthe()
+    + main(args : String[]) {static}
+  }
+}
+package modele.gestionPartie.Labyrinthes {
+  abstract class LabyrintheGenerique {
+    # ENTRANCE : Case
+    # EXIT : Case
+    # difficulty : Difficulty
+    # height : int
+    # medal : Medal
+    # observers : ArrayList<VueLabyrintheGenerique>
+    # oneBestPath : ArrayList<Case>
+    # pathTaken : Queue<Case>
+    # player : Case
+    # width : int
+    # LabyrintheGenerique()
+    # LabyrintheGenerique(width : int, height : int, ENTRANCE : Case, EXIT : Case, player : Case, difficulty : Difficulty)
+    + addObserver(o : VueLabyrintheGenerique) : boolean
+    + attributeMedal()
+    + canMoveFromTo(int, int, int, int) : boolean {abstract}
+    + checkMove(oldLigne : int, oldColonne : int, newLigne : int, newColonne : int)
+    + figureOutBestSteps()
+    + fillMaze() {abstract}
+    + flushMaze() {abstract}
+    + getEmptyNeighbors(targetCell : Case) : List<Case>
+    + getNeighbors(targetCell : Case) : List<Case>
+    + mazeOver() : boolean
+    + movePlayer(d : Direction) : boolean
+    - movePlayer(oldLigne : int, oldColonne : int, newLigne : int, newColonne : int) : boolean
+    + notifyObserversMove(ligne : int, colonne : int)
+    + notifyObserversWin()
+    + removeObserver(o : VueLabyrintheGenerique) : boolean
+  }
+  class LabyrintheImparfait {
+    - maze : boolean[][]
+    + LabyrintheImparfait(height : int, width : int, difficulty : Difficulty)
+    + LabyrintheImparfait(height : int, width : int, ligneEnt : int, colonneEnt : int, ligneExi : int, colonneExi : int, difficulty : Difficulty)
+    + canMoveFromTo(oldLigne : int, oldColonne : int, newLigne : int, newColonne : int) : boolean
+    + checkMove(oldLigne : int, oldColonne : int, newLigne : int, newColonne : int)
+    + fillMaze()
+    + flushMaze()
+    + toStringTerminal() : String
+  }
+  class LabyrintheNull {
+    + LabyrintheNull()
+    + addObserver(o : VueLabyrintheGenerique) : boolean
+    + canMoveFromTo(oldLigne : int, oldColonne : int, newLigne : int, newColonne : int) : boolean
+    + checkMove(oldLigne : int, oldColonne : int, newLigne : int, newColonne : int)
+    + figureOutBestSteps()
+    + fillMaze()
+    + flushMaze()
+    + mazeOver() : boolean
+    + movePlayer(d : Direction) : boolean
+    + notifyObserversMove(x : int, y : int)
+    + notifyObserversWin()
+    + removeObserver(o : VueLabyrintheGenerique) : boolean
+  }
+  class LabyrintheParfait {
+    - horizontalWalls : boolean[][]
+    - verticalWalls : boolean[][]
+    + LabyrintheParfait(height : int, width : int, difficulty : Difficulty)
+    + LabyrintheParfait(height : int, width : int, ligneEnt : int, colonneEnt : int, ligneExi : int, colonneExi : int, difficulty : Difficulty)
+    + bothWithinMaze(ligne1 : int, colonne1 : int, ligne2 : int, colonne2 : int) : boolean
+    + canMoveFromTo(oldLigne : int, oldColonne : int, newLigne : int, newColonne : int) : boolean
+    + checkMove(oldLigne : int, oldColonne : int, newLigne : int, newColonne : int)
+    + enleverMur(ligne1 : int, colonne1 : int, ligne2 : int, colonne2 : int)
+    - enleverMurHorizontal(colonne : int, ligne1 : int, ligne2 : int)
+    - enleverMurVertical(ligne : int, colonne1 : int, colonne2 : int)
+    + fillMaze()
+    + flushMaze()
+  }
+}
+package vue {
+  interface IVue {
+  }
+  enum TypeVue {
+    + CHARGER_PROFIL {static}
+    + CHOIX_DEFI {static}
+    + CHOIX_ETAPE {static}
+    + CREER_JOUEUR {static}
+    + MENU_LIBRE {static}
+    + MENU_PRINCIPAL {static}
+    + MULTIJOUEUR {static}
+    + OPTIONS {static}
+    + PARTIE_LABYRINTHE {static}
+    + valueOf(name : String) : TypeVue {static}
+    + values() : TypeVue[] {static}
+  }
+  class VueCreationJoueur {
+    - controller : CreationJoueurController
+    - scene : Scene
+    + VueCreationJoueur()
+    - creerVueCreationJoueur() : VBox
+  }
+  abstract class VueLabyrinthe {
+    # controlleur : MazeController
+    # joueur : Rectangle
+    # maze : Rectangle[][]
+    # mazeGrid : GridPane
+    # mazeScene : Scene
+    # mazeStack : StackPane
+    + VueLabyrinthe(modele : LabyrintheGenerique)
+    + drawAWall(modele : LabyrintheGenerique, ligne : int, colonne : int) : boolean
+    + drawMaze(modele : LabyrintheGenerique, cellSize : int)
+    + generateVictoryScene(modele : LabyrintheGenerique) : VBox
+    - getBackButton(modele : LabyrintheGenerique) : Button
+    + makeMazeLayer(LabyrintheGenerique) : VBox {abstract}
+    + updateMove(int, int, LabyrintheGenerique) {abstract}
+    + updateWin(modele : LabyrintheGenerique)
+  }
+  interface VueLabyrintheGenerique {
+    + updateMove(int, int, LabyrintheGenerique) {abstract}
+    + updateWin(LabyrintheGenerique) {abstract}
+  }
+  class VueLabyrinthePartielle {
+    - RANGE : int
+    - miniMap : Rectangle[][]
+    - miniMapGrid : GridPane
+    + VueLabyrinthePartielle(modele : LabyrintheGenerique)
+    + makeMazeLayer(modele : LabyrintheGenerique) : VBox
+    + makeMiniMap(cellSize : int)
+    + updateMiniMap(x : int, y : int, modele : LabyrintheGenerique)
+    + updateMove(x : int, y : int, modele : LabyrintheGenerique)
+  }
+  class VueLabyrintheTotale {
+    - affichagePas : Label
+    - buttons : GridPane
+    - steps : int
+    + VueLabyrintheTotale(modele : LabyrintheGenerique)
+    + main(args : String[]) {static}
+    + makeMazeLayer(modele : LabyrintheGenerique) : VBox
+    + makeMoveButtons()
+    + redrawPlayer(x : int, y : int)
+    + updateMove(x : int, y : int, modele : LabyrintheGenerique)
+  }
+  class VueMenuChargerProfil {
+    - controller : ChargementJoueursController
+    - scene : Scene
+    + VueMenuChargerProfil()
+    + creerVueMenuProfil() : VBox
+  }
+  class VueMenuLibre {
+    - controlleur : FreeModeController
+    - largeur : TextField
+    - longueur : TextField
+    - scene : Scene
+    + VueMenuLibre()
+    + creerDifficultyButtons() : List<Button>
+    + creerVueMenuLibre() : VBox
+  }
+  class VueMenuPrincipal {
+    - controller : MenuController
+    - scene : Scene
+    + VueMenuPrincipal()
+    + creerVueMenuPrincipal() : VBox
+  }
+  class VueOptions {
+    - controller : OptionController
+    - scene : Scene
+    + VueOptions()
+    + creerVueMenuOptions() : VBox
+  }
+  class VuePartieMultiJoueur {
+    - scene : Scene
+    + VuePartieMultiJoueur()
+  }
+  class VueSelectionDefi {
+    - controlleur : SelectChallController
+    - scene : Scene
+    + VueSelectionDefi()
+    + creerVueSelectionDefi() : VBox
+  }
+  class VueSelectionEtape {
+    - controller : SelectionEtapeController
+    - scene : Scene
+    + VueSelectionEtape(joueur : Joueur)
+    + creerVueMenuSelectionLaby(joueur : Joueur) : VBox
+  }
+}
+package modele.gestionPartie {
+  class Case {
+    - colonne : int
+    - ligne : int
+    + Case(coord : int[])
+    + Case(ligne : int, colonne : int)
+    + equals(o : Object) : boolean
+    + hashCode() : int
+    + pickOtherRandomCase(c : Case, height : int, width : int) : Case {static}
+    + toString() : String
+  }
+  enum Difficulty {
+    + EASY {static}
+    + HARD {static}
+    + MEDIUM {static}
+    - probabilityWall : double
+    + valueOf(name : String) : Difficulty {static}
+    + values() : Difficulty[] {static}
+  }
+  enum Direction {
+    + DOWN {static}
+    + LEFT {static}
+    + RIGHT {static}
+    + UP {static}
+    + valueOf(name : String) : Direction {static}
+    + values() : Direction[] {static}
+  }
+}
+package modele.generationLabyrinthe.Generators.PerfectGenerators {
+  class KruskalAlgorithm {
+    + KruskalAlgorithm()
+    + generateMaze(height : int, width : int, d : Difficulty) : LabyrintheGenerique
+    - getWalls(height : int, width : int) : List<PerfectWall>
+    + main(args : String[]) {static}
+    - pathFusingAlgorithm(height : int, width : int, d : Difficulty) : LabyrintheParfait
+  }
+  -class DisjointSetDataStructure {
+    - pathNumbers : int[]
+    + DisjointSetDataStructure(size : int)
+    + findParent(indexEvaluated : int) : int
+    + toString() : String
+    + union(groupIndex1 : int, groupIndex2 : int)
+  }
+  -class PerfectWall {
+    - CASE1 : Case
+    - CASE2 : Case
+    + PerfectWall(case1 : Case, case2 : Case)
+    + PerfectWall(ligne1 : int, colonne1 : int, ligne2 : int, colonne2 : int)
+  }
+}
+package modele.generationLabyrinthe.Generators {
+  interface MazeGenerator {
+    + generateMaze(int, int, Difficulty) : LabyrintheGenerique {abstract}
+  }
+}
+package modele.generationLabyrinthe.Generators.ImperfectGenerators {
+  class FullAleaGenerator {
+    + FullAleaGenerator()
+    + generateMaze(height : int, width : int, d : Difficulty) : LabyrintheGenerique
+    - generateNewMaze(labyrinthe : LabyrintheImparfait)
+    - setMaze(labyrinthe : LabyrintheImparfait, maze : boolean[][])
+  }
+  class MazeGeneratorPathFirstWallsLast {
+    + MazeGeneratorPathFirstWallsLast()
+    + fillWithWalls(lab : LabyrintheImparfait, path : List<Case>)
+    + generateMaze(height : int, width : int, d : Difficulty) : LabyrintheGenerique
+  }
+}
+package controleur {
+  class ChargementJoueursController {
+    - listFichiers : ListView<String>
+    + ChargementJoueursController()
+    + activateQuitButton()
+    + chargerProfilSelectionne()
+    + chargerProfils()
+    + confirmationChargementProfil(selection : String) : Alert
+    + supprimerProfilSelectionne()
+  }
+  -class PlayerProfile {
+    - fileDate : FileTime
+    - name : String
+    + PlayerProfile(file : File)
+    + PlayerProfile(pathfile : String)
+    + toString() : String
+  }
+  class CreationJoueurController {
+    - joueur : Joueur
+    + CreationJoueurController()
+    + activateQuitButton()
+    + createJoueur(txtF : TextField)
+  }
+  class FreeModeController {
+    + FreeModeController()
+    + activateDiffButton(copy : Difficulty, largeur : TextField, longueur : TextField)
+    + activateQuitButton()
+  }
+  class MazeController {
+    # modele : LabyrintheGenerique
+    + MazeController(modele : LabyrintheGenerique)
+    + movedDown()
+    + movedLeft()
+    + movedRight()
+    + movedUp()
+  }
+  class MenuController {
+    + MenuController()
+  }
+  class OptionController {
+    ~ imparfaitChoice : String
+    ~ parfaitChoice : String
+    + OptionController()
+    + activateQuitButton()
+  }
+  abstract class ParentController {
+    + ParentController()
+    + changeScene(typeScene : TypeVue)
+    + closeApp()
+    + genererBoutonQuitter(parentScene : TypeVue) : HBox
+    + popAlert(alert : Alert)
+    + popAlert(type : AlertType, title : String, headerText : String, contentText : String)
+    + returnAlert(type : AlertType, title : String, headerText : String, contentText : String) : Alert
+  }
+  class ProgressionModeController {
+    - difficultySelector : VueSelectionDefi
+    - levelSelector : VueSelectionEtape
+    + ProgressionModeController()
+  }
+  class SelectChallController {
+    + SelectChallController()
+    + genererBoutonQuitter() : HBox
+    + genererLabels() : List<Label>
+    + makeDiffButtons() : List<Button>
+  }
+  class SelectionDefiController {
+    + SelectionDefiController()
+    + genererBoutonQuitter() : HBox
+    + genererLabels() : List<Label>
+    + makeDiffButtons() : List<Button>
+  }
+  class SelectionEtapeController {
+    - joueur : Joueur
+    + SelectionEtapeController()
+    + genererBoutonQuitter() : HBox
+    + genererEtapesJoueur() : Collection<Button>
+    + genererScroll(buttons : HBox) : ScrollPane
+    + selectEtape(etape : int)
+  }
+}
+package vue.style {
+  class StyleEffects {
+    + StyleEffects()
+    + applyCSS(vue : IVue, scene : Scene, pathSheet : String) {static}
+    + rendreBoutonNerveux(button : Button) {static}
+  }
+}
+package modele.generationLabyrinthe.parcours {
+  class ParcoursLargeur {
+    ~ cols : int
+    ~ distances : int[][]
+    ~ labyrinthe : LabyrintheGenerique
+    ~ rows : int
+    + ParcoursLargeur(lab : LabyrintheGenerique, depart : Case)
+    + computeBFS()
+    + getPathFromStart(arrivee : Case) : ArrayList<Case>
+  }
+  class ParcoursProfondeur {
+    - markedMap : boolean[][]
+    + ParcoursProfondeur(height : int, width : int)
+    + ParcoursProfondeur(labyrinthe : LabyrintheGenerique)
+    + depthFirstSearch(maze : LabyrintheGenerique) : List<Case>
+    + getOneUnmarkedNeighbor(targetCell : Case, maze : LabyrintheGenerique) : Case
+    + getOneValidPath(laby : LabyrintheGenerique) : List<Case>
+    + getUnmarkedNeighbors(targetCell : Case, maze : LabyrintheGenerique) : List<Case>
+    + markCell(cell : Case)
+    + markCell(x : int, y : int)
+  }
+}
+VueSelectionEtape -->  "-controller" SelectionEtapeController
+Progression -->  "-etapes" Etape
+GameManager -->  "-gameManager" GameManager
+ProgressionModeController -->  "-levelSelector" VueSelectionEtape
+VueMenuLibre -->  "-controlleur" FreeModeController
+MazeController -->  "-modele" LabyrintheGenerique
+StageManager -->  "-stageManager" StageManager
+GameManager -->  "-SMF" SimpleMazeFactory
+ParcoursLargeur -->  "-labyrinthe" LabyrintheGenerique
+VueOptions -->  "-controller" OptionController
+PerfectWall -->  "-CASE1" Case
+VueMenuPrincipal -->  "-controller" MenuController
+Joueur -->  "-progression" Progression
+CreationJoueurController -->  "-joueur" Joueur
+LabyrintheGenerique -->  "-medal" Medal
+SelectionEtapeController -->  "-joueur" Joueur
+VueLabyrinthe -->  "-controlleur" MazeController
+VueCreationJoueur -->  "-controller" CreationJoueurController
+LabyrintheGenerique -->  "-difficulty" Difficulty
+GameManager -->  "-actuel" LabyrintheGenerique
+ProgressionModeController -->  "-difficultySelector" VueSelectionDefi
+VueSelectionDefi -->  "-controlleur" SelectChallController
+LabyrintheGenerique -->  "-observers" VueLabyrintheGenerique
+GameManager -->  "-joueur" Joueur
+VueMenuChargerProfil -->  "-controller" ChargementJoueursController
+LabyrintheGenerique -->  "-ENTRANCE" Case
+LabyrintheGenerique -->  "-player" Case
+ChargementJoueursController --|> ParentController 
+CreationJoueurController --|> ParentController 
+MenuController --|> ParentController 
+SelectChallController --|> ParentController 
+SelectionDefiController --|> ParentController 
+SelectionEtapeController --|> ParentController 
+FullAleaGenerator ..|> MazeGenerator 
+MazeGeneratorPathFirstWallsLast ..|> MazeGenerator 
+KruskalAlgorithm ..|> MazeGenerator 
+SimpleMazeFactory --|> MazeFactory 
+LabyrintheImparfait --|> LabyrintheGenerique 
+LabyrintheNull --|> LabyrintheGenerique 
+LabyrintheParfait --|> LabyrintheGenerique 
+VueCreationJoueur ..|> IVue 
+VueLabyrinthe ..|> VueLabyrintheGenerique 
+VueLabyrintheGenerique --|> IVue 
+VueLabyrinthePartielle --|> VueLabyrinthe 
+VueLabyrintheTotale --|> VueLabyrinthe 
+VueMenuChargerProfil ..|> IVue 
+VueMenuLibre ..|> IVue 
+VueMenuPrincipal ..|> IVue 
+VueOptions ..|> IVue 
+VuePartieMultiJoueur ..|> IVue 
+VueSelectionDefi ..|> IVue 
+VueSelectionEtape ..|> IVue 
+@enduml
