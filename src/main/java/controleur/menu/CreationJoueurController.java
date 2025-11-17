@@ -1,17 +1,18 @@
-package controleur;
+package controleur.menu;
 
+import controleur.ParentController;
 import game.StageManager;
 import javafx.scene.control.Alert;
 import javafx.scene.control.TextField;
 import modele.gestionJoueur.Joueur;
 import modele.gestionJoueur.Progression;
-import vue.VueMenuPrincipal;
+import vue.vues_menu.VueMenuPrincipal;
 import vue.TypeVue;
 
 import java.io.File;
 import java.util.Arrays;
 
-public class CreationJoueurController extends ParentController{
+public class CreationJoueurController extends ParentController {
     private Joueur joueur;
 
     public CreationJoueurController(){

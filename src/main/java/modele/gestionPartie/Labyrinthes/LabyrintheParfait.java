@@ -7,6 +7,7 @@ import modele.gestionPartie.exceptions.MoveException;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.LinkedList;
 
 public class LabyrintheParfait extends LabyrintheGenerique{
 
@@ -29,6 +30,22 @@ public class LabyrintheParfait extends LabyrintheGenerique{
 
     public LabyrintheParfait(int height, int width, Difficulty difficulty) {
         this(height,width,0,0,height-1,width-1,difficulty);
+    }
+
+    public LabyrintheParfait(boolean[][] verticalWalls, boolean[][] horizontalWalls) {
+        this.observers=new ArrayList<>();
+        this.player=new Case(1,1);
+        this.pathTaken = new LinkedList<>();
+
+
+        this.horizontalWalls=horizontalWalls;
+        this.verticalWalls=verticalWalls;
+
+        this.width=getWidth();
+        this.height=getHeight();
+
+
+        this.difficulty = Difficulty.EASY;
     }
 
 
@@ -133,6 +150,15 @@ public class LabyrintheParfait extends LabyrintheGenerique{
 
     public boolean bothWithinMaze(int ligne1, int colonne1, int ligne2, int colonne2) {
         return this.isWithinMaze(ligne1,colonne1)&&this.isWithinMaze(ligne2,colonne2);
+    }
+
+    @Override
+    public int getWidth() {
+        return this.horizontalWalls[0].length;
+    }
+    @Override
+    public int getHeight() {
+        return this.verticalWalls.length;
     }
 
 

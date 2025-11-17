@@ -1,5 +1,6 @@
-package controleur;
+package controleur.menu;
 
+import controleur.ParentController;
 import game.GameManager;
 import game.StageManager;
 import javafx.scene.control.Button;
@@ -12,14 +13,14 @@ import modele.gestionJoueur.Medal;
 import modele.gestionPartie.Difficulty;
 import modele.gestionPartie.Labyrinthes.LabyrintheGenerique;
 import vue.TypeVue;
-import vue.VueLabyrinthePartielle;
-import vue.VueLabyrintheTotale;
+import vue.maze.maze_rectangle.VueLabyrinthePartielle;
+import vue.maze.maze_rectangle.VueLabyrintheTotale;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class SelectionDefiController extends ParentController{
+public class SelectionDefiController extends ParentController {
     public SelectionDefiController(){
 
     }

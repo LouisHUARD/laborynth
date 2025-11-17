@@ -1,4 +1,4 @@
-package vue;
+package vue.maze.maze_rectangle;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -9,16 +9,12 @@ import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 import modele.generationLabyrinthe.Generators.ImperfectGenerators.MazeGeneratorPathFirstWallsLast;
 import modele.generationLabyrinthe.SimpleMazeFactory;
-import modele.generationLabyrinthe.exceptions.TooFewCellsLeftException;
 import modele.gestionPartie.Difficulty;
 import modele.gestionPartie.Labyrinthes.LabyrintheGenerique;
+import vue.maze.VueLabyrinthe;
 
 
 public class VueLabyrintheTotale extends VueLabyrinthe {
-
-    private GridPane buttons;
-    private Label affichagePas;
-    private int steps;
 
     public VueLabyrintheTotale(LabyrintheGenerique modele) {
         super(modele);
@@ -29,27 +25,8 @@ public class VueLabyrintheTotale extends VueLabyrinthe {
     @Override
     public void updateMove(int x, int y,LabyrintheGenerique modele) { //A chaque mouvement
         this.redrawPlayer(x,y);
-        int stepCount=Integer.parseInt(affichagePas.getText().split(" ")[0])+1;
-        this.affichagePas.setText(stepCount+" pas");
-    }
+        controlleur.updateStepCount();
 
-    public void makeMoveButtons(){
-        GridPane buttons=new GridPane();
-        Button up=new Button("Z");
-        up.setOnAction((e)->controlleur.movedUp());
-        Button left=new Button("Q");
-        left.setOnAction((e)->controlleur.movedLeft());
-        Button down=new Button("S");
-        down.setOnAction((e)->controlleur.movedDown());
-        Button right=new Button("D");
-        right.setOnAction((e)->controlleur.movedRight());
-        //Grid
-        buttons.add(up,1,0,1,1);
-        buttons.add(left,0,1,1,1);
-        buttons.add(down,1,1,1,1);
-        buttons.add(right,2,1,1,1);
-
-        this.buttons=buttons;
     }
 
     public void redrawPlayer(int x, int y){
@@ -88,14 +65,14 @@ public class VueLabyrintheTotale extends VueLabyrinthe {
         bottomContainer.setPadding(new Insets(10));
 
 
-        this.makeMoveButtons();
-        this.affichagePas=new Label(0 + " pas");
-        this.affichagePas.setStyle("-fx-font-size: 16px; -fx-font-weight: bold;");
+        GridPane moveButtons = controlleur.makeMoveButtons();
+        Label affichagePas=controlleur.makeStepCounter();
+        affichagePas.setStyle("-fx-font-size: 16px; -fx-font-weight: bold;");
 
-        HBox buttonsContainer=new HBox(this.buttons);
+        HBox buttonsContainer=new HBox(moveButtons);
         buttonsContainer.setAlignment(Pos.CENTER);
 
-        bottomContainer.getChildren().addAll(buttonsContainer,this.affichagePas);
+        bottomContainer.getChildren().addAll(buttonsContainer,affichagePas);
 
         mazeLayer.getChildren().addAll(mazeContainer,bottomContainer);
 
@@ -112,10 +89,5 @@ public class VueLabyrintheTotale extends VueLabyrinthe {
         return mazeScene;
     }
 
-    public static void main(String[] args) {
-        LabyrintheGenerique test=new SimpleMazeFactory().makeMaze(10,15, Difficulty.HARD,new MazeGeneratorPathFirstWallsLast());
-        Stage stage=new Stage();
-        stage.setScene(new VueLabyrintheTotale(test).getScene());
-    }
 
 }

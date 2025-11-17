@@ -1,20 +1,13 @@
-package vue;
+package vue.vues_menu;
 
-import javafx.scene.Scene;
-import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
-import javafx.util.converter.IntegerStringConverter;
-import modele.gestionPartie.Difficulty;
-import vue.style.StyleEffects;
+import vue.IVue;
 
-import java.util.ArrayList;
-import java.util.List;
+import controleur.menu.OptionController;
 
-import controleur.OptionController;
-
-public class VueOptions implements IVue{
+public class VueOptions implements IVue {
     private Scene scene;
     private OptionController controller;
 

@@ -1,15 +1,14 @@
-package controleur;
+package controleur.menu;
 
 import game.GameManager;
 import game.StageManager;
 import javafx.scene.control.Alert;
 import javafx.scene.control.TextField;
-import modele.generationLabyrinthe.Generators.ImperfectGenerators.FullAleaGenerator;
 import modele.generationLabyrinthe.Generators.ImperfectGenerators.MazeGeneratorPathFirstWallsLast;
 import modele.gestionPartie.Difficulty;
 import modele.gestionPartie.Labyrinthes.LabyrintheGenerique;
-import vue.VueMenuPrincipal;
-import vue.VueLabyrintheTotale;
+import vue.vues_menu.VueMenuPrincipal;
+import vue.maze.maze_rectangle.VueLabyrintheTotale;
 
 public class FreeModeController {
     
