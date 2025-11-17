@@ -19,14 +19,14 @@ public class FreeModeController {
     public void activateDiffButton(Difficulty copy, TextField largeur, TextField longueur){
             int width= Integer.parseInt(largeur.getText());
             int height= Integer.parseInt(longueur.getText());
-            if((width>0 && height>0)&&((width>1)||height>1)){
+            if(((width > 2) && height > 2)){
                     LabyrintheGenerique lab= GameManager.getInstance().lancePartieLibre(width,height,copy,new MazeGeneratorPathFirstWallsLast());
                     StageManager.getInstance().changeScene(new VueLabyrintheTotale(lab).getMazeScene());
             }else {
                 Alert alert = new Alert(Alert.AlertType.ERROR);
                 alert.setTitle("Erreur de paramètres");
                 alert.setHeaderText("Paramètres impossibles !");
-                alert.setContentText("Veuillez choisir des dimensions positives et avec au moins une supérieure à 1 !");
+                alert.setContentText("La largeur et la hauteur doivent être supérieurs à 2 !");
                 alert.showAndWait();
         }
     }

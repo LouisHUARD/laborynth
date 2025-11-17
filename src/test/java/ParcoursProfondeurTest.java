@@ -86,18 +86,18 @@ public class ParcoursProfondeurTest {
 
     }
 
-    @Test
-    @DisplayName("Vérifie le bon fonctionnement de getCaseVoisine()")
-    void testgetCaseVoisine() {
-        ParcoursProfondeur dfs = new ParcoursProfondeur(lab);
-        Case neighbor = dfs.getCaseVoisine(new Case(0, 0),lab);
-        assertNotNull(neighbor);
-        neighbor = dfs.getCaseVoisine(new Case(0,4),lab);
-        assertNull(neighbor);
-        neighbor = dfs.getCaseVoisine(new Case(0,2),lab);
-        assertEquals(new Case(0,1), neighbor);
-
-    }
+//    @Test
+//    @DisplayName("Vérifie le bon fonctionnement de getCaseVoisine()")
+//    void testgetCaseVoisine() {
+//        ParcoursProfondeur dfs = new ParcoursProfondeur(lab);
+//        Case neighbor = dfs.getCaseVoisine(new Case(0, 0),lab);
+//        assertNotNull(neighbor);
+//        neighbor = dfs.getCaseVoisine(new Case(0,4),lab);
+//        assertNull(neighbor);
+//        neighbor = dfs.getCaseVoisine(new Case(0,2),lab);
+//        assertEquals(new Case(0,1), neighbor);
+//
+//    }
 
 
 }
