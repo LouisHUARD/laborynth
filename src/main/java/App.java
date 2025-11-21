@@ -1,6 +1,7 @@
 import game.StageManager;
 import javafx.application.Application;
 import javafx.stage.Stage;
+import modele.generationLabyrinthe.Generators.PerfectGenerators.RecursiveDivision;
 import modele.gestionJoueur.Joueur;
 import vue.vues_menu.VueMenuPrincipal;
 

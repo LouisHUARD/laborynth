@@ -4,10 +4,7 @@ import modele.generationLabyrinthe.exceptions.UnreachablePlaceException;
 import modele.gestionPartie.Case;
 import modele.gestionPartie.Labyrinthes.LabyrintheGenerique;
 
-import java.util.ArrayList;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Queue;
+import java.util.*;
 
 public class ParcoursLargeur {
     /**
@@ -141,5 +138,20 @@ public class ParcoursLargeur {
 //        }
 //        return maze;
 //    }
+
+    public Case getADistantCell(int minDistance){
+        List<Case> potentialDistantCells=new ArrayList<>();
+        for(int x=0; x<this.distances.length;x++){
+            for(int y=0; y<this.distances[0].length;y++){
+                if(this.distances[x][y]>=minDistance){
+                    potentialDistantCells.add(new Case(x,y));
+                }
+            }
+        }
+        if(potentialDistantCells.isEmpty()){
+            return null;
+        }
+        return potentialDistantCells.get(new Random().nextInt(potentialDistantCells.size()));
+    }
 
 }
