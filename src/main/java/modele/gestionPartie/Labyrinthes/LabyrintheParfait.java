@@ -33,8 +33,9 @@ public class LabyrintheParfait extends LabyrintheGenerique{
     }
 
     public LabyrintheParfait(boolean[][] verticalWalls, boolean[][] horizontalWalls) {
+        this(horizontalWalls.length, verticalWalls.length, 0,0,2,2,Difficulty.EASY);
         this.observers=new ArrayList<>();
-        this.player=new Case(1,1);
+        this.player=new Case(0,0);
         this.pathTaken = new LinkedList<>();
 
 
@@ -154,11 +155,11 @@ public class LabyrintheParfait extends LabyrintheGenerique{
 
     @Override
     public int getWidth() {
-        return this.horizontalWalls[0].length;
+        return this.horizontalWalls[0].length-1;
     }
     @Override
     public int getHeight() {
-        return this.verticalWalls.length;
+        return this.verticalWalls.length-1;
     }
 
 

@@ -11,6 +11,9 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.util.Duration;
+import modele.generationLabyrinthe.Generators.PerfectGenerators.KruskalAlgorithm;
+import modele.generationLabyrinthe.MazeFactory;
+import modele.gestionPartie.Difficulty;
 import modele.gestionPartie.Labyrinthes.LabyrintheGenerique;
 import modele.gestionPartie.Labyrinthes.LabyrintheParfait;
 import vue.VueLabyrintheGenerique;
@@ -27,8 +30,39 @@ public class VuePartieLabyrintheParfait implements VueLabyrintheGenerique {
 //                {false,false,true,true},
 //                {true,true,true,true}
 //        };
+//        boolean[][] horizontal = {
+//                {true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true},
+//                {false,false,false,true,false,true,false,true,false,false,false,true,false,false,true,false,true,false,true,false,false,false,true,false,true,false,true,false,true,false,false,false,true,false,false,true,false,false,true,true},
+//                {true,false,true,false,false,true,false,false,true,false,false,false,false,true,true,false,false,true,false,true,true,true,false,true,false,true,false,true,false,true,true,false,false,false,true,false,false,true,false,true},
+//                {true,true,false,false,true,false,true,false,true,false,true,false,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,false,true,false,true,false,true,true,false,true,false,false},
+//                {true,false,true,false,false,true,false,true,true,false,false,true,true,false,true,false,true,false,true,false,false,false,true,false,true,false,true,false,true,false,false,false,true,false,false,true,false,true,true,false},
+//                {true,false,false,true,true,false,true,false,false,true,false,false,true,false,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,true,false,false,true,true,false,true,false,false,true},
+//                {true,false,true,false,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,true,false,false,true},
+//                {true,true,false,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,true,false,true,false,false,true},
+//                {true,false,true,false,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,false,false,true,false,true,true,false,true,true},
+//                {true,true,false,true,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true},
+//                {true,false,true,false,false,true,false,true,false,false,true,false,false,true,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,true,false,true,false,true,true},
+//                {true,true,false,true,true,false,true,false,true,false,true,false,true,false,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,true,false,false,true,false,false},
+//                {true,false,true,false,false,true,false,true,false,true,false,true,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,true,false,false,true,false},
+//                {true,true,false,true,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,true,false,false,true,true},
+//                {true,false,true,false,false,true,false,true,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,false,true,false,false,true,false,true,true,false,true,true},
+//                {true,true,false,true,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,true,false,false,true,false,true,true},
+//                {true,false,true,false,false,true,false,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,true,false,true,true},
+//                {true,true,false,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,false,false,true,true,false,false,true,true,false,false,true,false,true},
+//                {true,false,true,false,true,false,false,true,false,true,false,false,true,false,false,true,false,true,false,true,true,false,true,false,true,false,false,true,false,true,true,false,false,true,false,true,true,false,true,true},
+//                {true,false,false,false,false,true,true,false,true,false,true,false,false,true,true,false,true,false,true,false,true,false,true,false,false,true,true,false,true,false,true,false,true,false,true,false,true,false,false,true},
+//                {true,false,true,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,true,false,true,true},
+//                {true,false,false,true,false,false,true,false,false,true,false,true,false,true,true,false,true,false,true,false,true,false,true,false,false,true,true,false,true,false,true,false,true,false,true,false,true,false,false,true},
+//                {true,true,false,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,true,false},
+//                {true,false,true,false,false,true,false,true,false,true,false,true,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,false,true,true,false,true,false,true,false,true},
+//                {true,true,false,true,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,true,false,true,true},
+//                {true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,true,false,false,true,true,false,true,true,false,false,true,false},
+//                {true,true,false,true,true,false,true,false,true,false,true,false,true,false,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,true,false,true,false,true,true},
+//                {true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,true,false,false,true,true},
+//                {true,true,false,true,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,false,true,false,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true},
+//                {true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true}
+//        };
         boolean[][] horizontal = {
-                {true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true},
                 {false,false,false,true,false,true,false,true,false,false,false,true,false,false,true,false,true,false,true,false,false,false,true,false,true,false,true,false,true,false,false,false,true,false,false,true,false,false,true,true},
                 {true,false,true,false,false,true,false,false,true,false,false,false,false,true,true,false,false,true,false,true,true,true,false,true,false,true,false,true,false,true,true,false,false,false,true,false,false,true,false,true},
                 {true,true,false,false,true,false,true,false,true,false,true,false,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,false,true,false,true,false,true,true,false,true,false,false},
@@ -57,7 +91,6 @@ public class VuePartieLabyrintheParfait implements VueLabyrintheGenerique {
                 {true,true,false,true,true,false,true,false,true,false,true,false,true,false,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,true,false,true,false,true,true},
                 {true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,true,false,false,true,true},
                 {true,true,false,true,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,false,true,false,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true},
-                {true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true}
         };
 
 //        boolean[][] vertical = new boolean[][]{
@@ -65,44 +98,77 @@ public class VuePartieLabyrintheParfait implements VueLabyrintheGenerique {
 //                {true,true,false,true,true},
 //                {true,false,false,false,true}
 //        };
+//        boolean[][] vertical = {
+//                {true,false,false,false,true,false,false,true,true,false,true,false,true,false,false,true,true,false,true,false,false,true,true,false,true,false,true,true,false,true,false,true,true,false,true,false,false,true,true,true},
+//                {true,false,false,true,false,true,false,false,true,false,false,true,false,true,true,false,true,false,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,true,false,true,false,true,true},
+//                {true,false,false,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,false,true,true,false,true,false,true,false,true,false,true},
+//                {true,false,true,false,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,false,true,true,false,false,true},
+//                {true,true,false,true,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,true,false,true,false,true},
+//                {true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,false,true,true,false,true,true,false,false,true},
+//                {true,true,false,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,true,true,false,false,true},
+//                {true,false,true,false,true,false,false,true,false,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,true,false,false,true,false,true,true,false,false,true,false,true},
+//                {true,true,false,true,false,true,false,false,true,false,true,false,false,true,true,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,true},
+//                {true,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,false,false,true,true,false,false,true,true},
+//                {true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,true,false,true,true},
+//                {true,true,false,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,false,true,true,false,true,false,true,false,true,false,true},
+//                {true,false,true,false,false,true,false,true,false,true,false,true,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,false,true,true,false,false,true,false,true},
+//                {true,true,false,true,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,false,true,true,false,true,false,false,true,false,true,true},
+//                {true,false,true,false,false,true,false,true,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,true,false,false,true,true},
+//                {true,true,false,true,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,true,false,false,true,false,true,true},
+//                {true,false,true,false,true,false,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,true,false,false,true,true,false,true,true,false,false,true,true},
+//                {true,true,false,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,false,false,true,true,false,false,true,true,false,false,true,false,true},
+//                {true,false,true,false,true,false,false,true,false,true,false,false,true,false,false,true,false,true,false,true,true,false,true,false,true,false,false,true,false,true,true,false,false,true,false,true,true,false,true,true},
+//                {true,true,false,true,false,true,false,false,true,false,true,false,false,true,true,false,true,false,true,false,true,false,true,false,true,false,false,true,true,false,true,false,false,true,false,true,true,false,false,true},
+//                {true,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,true,false,true,true},
+//                {true,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,true,false,false,true,true,false,false,true,false,true},
+//                {true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,true,false,true,true},
+//                {true,true,false,true,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,true,false,true,true},
+//                {true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,true,false,false,true,true,false,true,true,false,false,true,true},
+//                {true,true,false,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,true,false,true,true,false,false,true,true},
+//                {true,false,true,false,false,true,false,true,false,true,false,true,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,true,false,false,true,true},
+//                {true,true,false,true,false,true,false,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,true,false,false,true,true},
+//                {true,false,true,false,false,true,false,true,false,true,false,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,true,false,true,true},
+//                {true,true,false,true,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,true}
+//        };
         boolean[][] vertical = {
-                {true,false,false,false,true,false,false,true,true,false,true,false,true,false,false,true,true,false,true,false,false,true,true,false,true,false,true,true,false,true,false,true,true,false,true,false,false,true,true,true},
-                {true,false,false,true,false,true,false,false,true,false,false,true,false,true,true,false,true,false,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,true,false,true,false,true,true},
-                {true,false,false,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,false,true,true,false,true,false,true,false,true,false,true},
-                {true,false,true,false,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,false,true,true,false,false,true},
-                {true,true,false,true,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,true,false,true,false,true},
-                {true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,false,true,true,false,true,true,false,false,true},
-                {true,true,false,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,true,true,false,false,true},
-                {true,false,true,false,true,false,false,true,false,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,true,false,false,true,false,true,true,false,false,true,false,true},
-                {true,true,false,true,false,true,false,false,true,false,true,false,false,true,true,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,false},
-                {true,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,false,false,true,true,false,false,true,false},
-                {true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,true,false,true,true},
-                {true,true,false,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,false,true,true,false,true,false,true,false,true,false,true},
-                {true,false,true,false,false,true,false,true,false,true,false,true,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,false,true,true,false,false,true,false,true},
-                {true,true,false,true,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,false,true,true,false,true,false,false,true,false,true,true},
-                {true,false,true,false,false,true,false,true,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,true,false,false,true,true},
-                {true,true,false,true,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,true,false,false,true,false,true,true},
-                {true,false,true,false,true,false,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,true,false,false,true,true,false,true,true,false,false,true,false},
-                {true,true,false,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,false,false,true,true,false,false,true,true,false,false,true,false,true},
-                {true,false,true,false,true,false,false,true,false,true,false,false,true,false,false,true,false,true,false,true,true,false,true,false,true,false,false,true,false,true,true,false,false,true,false,true,true,false,true,true},
-                {true,true,false,true,false,true,false,false,true,false,true,false,false,true,true,false,true,false,true,false,true,false,true,false,true,false,false,true,true,false,true,false,false,true,false,true,true,false,false,true},
-                {true,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,true,false,true,true},
-                {true,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,true,false,false,true,true,false,false,true,false,true},
-                {true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,true,false,true,true},
-                {true,true,false,true,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,true,false,true,true},
-                {true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,true,false,false,true,true,false,true,true,false,false,true,false},
-                {true,true,false,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,true,false,true,true,false,false,true,true},
-                {true,false,true,false,false,true,false,true,false,true,false,true,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,true,false,false,true,true},
-                {true,true,false,true,false,true,false,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,true,false,false,true,true},
-                {true,false,true,false,false,true,false,true,false,true,false,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,true,false,true,true},
-                {true,true,false,true,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,true}
+                {false,false,false,true,false,false,true,true,false,true,false,true,false,false,true,true,false,true,false,false,true,true,false,true,false,true,true,false,true,false,true,true,false,true,false,false,true,true},
+                {false,false,true,false,true,false,false,true,false,false,true,false,true,true,false,true,false,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,true,false,true,false,true},
+                {false,false,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,false,true,true,false,true,false,true,false,true,false},
+                {false,true,false,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,false,true,true,false,false},
+                {true,false,true,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,true,false,true,false},
+                {false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,false,true,true,false,true,true,false,false},
+                {true,false,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,true,true,false,false},
+                {false,true,false,true,false,false,true,false,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,true,false,false,true,false,true,true,false,false,true,false},
+                {true,false,true,false,true,false,false,true,false,true,false,false,true,true,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true},
+                {false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,false,false,true,true,false,false,true},
+                {false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,true,false,true},
+                {true,false,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,false,true,true,false,true,false,true,false,true,false},
+                {false,true,false,false,true,false,true,false,true,false,true,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,false,true,true,false,false,true,false},
+                {true,false,true,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,false,true,true,false,true,false,false,true,false,true},
+                {false,true,false,false,true,false,true,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,true,false,false,true},
+                {true,false,true,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,true,false,false,true,false,true},
+                {false,true,false,true,false,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,true,false,false,true,true,false,true,true,false,false,true},
+                {true,false,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,false,false,true,true,false,false,true,true,false,false,true,false},
+                {false,true,false,true,false,false,true,false,true,false,false,true,false,false,true,false,true,false,true,true,false,true,false,true,false,false,true,false,true,true,false,false,true,false,true,true,false,true},
+                {true,false,true,false,true,false,false,true,false,true,false,false,true,true,false,true,false,true,false,true,false,true,false,true,false,false,true,true,false,true,false,false,true,false,true,true,false,false},
+                {false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,true,false,true},
+                {true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,true,false,false,true,true,false,false,true,false},
+                {false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,true,false,true},
+                {true,false,true,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,true,false,true},
+                {false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,true,false,false,true,true,false,true,true,false,false,true},
+                {true,false,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,true,false,true,true,false,false,true},
+                {false,true,false,false,true,false,true,false,true,false,true,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,true,false,false,true},
+                {true,false,true,false,true,false,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,true,false,false,true},
+                {false,true,false,false,true,false,true,false,true,false,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,true,false,true},
+                {true,false,true,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true}
         };
 
 
-        LabyrintheParfait lab= new LabyrintheParfait(horizontal,vertical);
+        LabyrintheParfait lab= new LabyrintheParfait(vertical,horizontal);
         lab.addObserver(this);
-//        controller=new PerfectMazeController((LabyrintheParfait) modele);
-        controller=new PerfectMazeController(lab);
+        controller=new PerfectMazeController((LabyrintheParfait) lab);
+        controller.getCanvas().setViewToTotalMaze();
+
         
         VBox mazeContainer = new VBox();
         mazeContainer.setAlignment(Pos.CENTER);
@@ -141,9 +207,31 @@ public class VuePartieLabyrintheParfait implements VueLabyrintheGenerique {
         mazeContainer.getChildren().add(controller.getCanvas().getCanva());
 
         buttonsContainer.getChildren().addAll(controller.makeMoveButtons(), controller.getStepCounter(),controller.makeQuitButton());
-        
-        scene = new Scene(new VBox(mazeContainer,buttonsContainer), 1200, 800);
 
+        scene = new Scene(new VBox(mazeContainer,buttonsContainer), 1200, 800);
+        scene.setOnKeyPressed(event -> {
+            switch (event.getCode()) {
+                case UP:
+                case Z:
+                    controller.movedUp();
+                    break;
+                case DOWN:
+                case S:
+                    controller.movedDown();
+                    break;
+                case LEFT:
+                case Q:
+                    controller.movedLeft();
+                    break;
+                case RIGHT:
+                case D:
+                    controller.movedRight();
+                    break;
+                default:
+                    break;
+            }
+        });
+        this.scene.getRoot().requestFocus();
     }
 
     @Override
@@ -160,7 +248,7 @@ public class VuePartieLabyrintheParfait implements VueLabyrintheGenerique {
     @Override
     public void updateMove(int x, int y, LabyrintheGenerique modele) {
             controller.updateStepCount();
-            controller.getCanvas().draw();
+            controller.getCanvas().render();
     }
     public VBox generateVictoryScene(LabyrintheGenerique modele){
         VBox victoryLayer=new VBox();

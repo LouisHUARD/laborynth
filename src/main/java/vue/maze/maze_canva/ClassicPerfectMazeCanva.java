@@ -2,73 +2,105 @@ package vue.maze.maze_canva;
 
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.image.WritableImage;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
+import javafx.scene.paint.Paint;
+import javafx.scene.transform.Affine;
 import modele.gestionPartie.Case;
 import modele.gestionPartie.Labyrinthes.LabyrintheParfait;
 
 public class ClassicPerfectMazeCanva {
     private LabyrintheParfait lab;
-    private Canvas canvas;
+    private Canvas mazeCanvas;
+    private Canvas uiCanvas;
+    private WritableImage mazeImage;
 
-    //enlever static si Paramètres définis
+    private double caseDim;
+    private double wallWidth;
 
-    private int CASE_DIM;
-    private int WALL_WIDTH;
-
-    public ClassicPerfectMazeCanva(LabyrintheParfait lab, double canva_width, double canva_height) {
-        CASE_DIM=40;
-        WALL_WIDTH=5;
-
+    public ClassicPerfectMazeCanva(LabyrintheParfait lab) {
+        caseDim=40;
+        wallWidth=5;
         this.lab = lab;
-        this.canvas = new Canvas(canva_width,canva_height);
+
+        setMazeCanvaUp();
+
+        this.uiCanvas = new Canvas(700,500);
+        GraphicsContext uiGC = uiCanvas.getGraphicsContext2D();
+
+        
     }
-    public ClassicPerfectMazeCanva(VBox container, LabyrintheParfait lab) {
-        this(lab,600,600);
+
+    private void setMazeCanvaUp(){
+        this.mazeCanvas = new Canvas(lab.getWidth()*(caseDim+wallWidth)+wallWidth,lab.getHeight()*(caseDim+wallWidth)+wallWidth);
+        drawNodes();
+        drawHorizontalWalls();
+        drawVerticalWalls();
+        drawStart();
+        drawExit();
+        this.mazeImage = mazeCanvas.snapshot(null,null);
     }
 
     public Canvas getCanva(){
-        return this.canvas;
+        return this.uiCanvas;
     }
 
     public LabyrintheParfait getLabyrinthe(){
         return this.lab;
     }
 
-    public void draw(){
-        GraphicsContext gc = canvas.getGraphicsContext2D();
-        gc.clearRect(0, 0, canvas.getWidth(), canvas.getHeight());
-        drawNodes();
-        drawHorizontalWalls();
-        drawVerticalWalls();
-        drawPlayer();
+    public void render(){
+        GraphicsContext gc = uiCanvas.getGraphicsContext2D();
+
+        gc.setTransform(new Affine());
+        gc.clearRect(0, 0, uiCanvas.getWidth(), uiCanvas.getHeight());
+
+        gc.save();
+
+        Case cam = getDrawStart();
+        double camX=cam.getColonne()*(caseDim+wallWidth);
+        double camY=cam.getLigne()*(caseDim+wallWidth);
+
+
+
+
+        gc.translate(-camY,-camX);
+
+        gc.drawImage(mazeImage,0,0);
+
+        gc.restore();
+        drawPlayer(gc);
+        gc.strokeRect(0,0,uiCanvas.getWidth(), uiCanvas.getHeight());
+
     }
 
     private int maxColsToDraw(){
-        int maxCols = (int)(canvas.getWidth()/(CASE_DIM+WALL_WIDTH));
+        int maxCols = (int)(mazeCanvas.getWidth()/(caseDim+wallWidth));
         return (maxCols>lab.getWidth()?lab.getWidth():maxCols);
 
     }
     private int maxRowsToDraw(){
-        int maxRows = (int)(canvas.getHeight()/(CASE_DIM+WALL_WIDTH));
+        int maxRows = (int)(mazeCanvas.getHeight()/(caseDim+wallWidth));
         return (maxRows>lab.getHeight()?lab.getHeight():maxRows);
     }
     public void resize(double width, double height) {
-        canvas.setWidth(width);
-        canvas.setHeight(height);
+        mazeCanvas.setWidth(width);
+        mazeCanvas.setHeight(height);
 
 
-        draw();
+        render();
     }
 
     private void drawNodes(){
         int nColsNodes = (maxColsToDraw()>lab.getWidth()?lab.getWidth():maxColsToDraw());
         int nRowsNodes = (maxRowsToDraw()>lab.getHeight()?lab.getHeight():maxRowsToDraw());
 
-        GraphicsContext gc = canvas.getGraphicsContext2D();
+        GraphicsContext gc = mazeCanvas.getGraphicsContext2D();
 
         for(int x= 0;x<= nColsNodes;x++){
             for(int y= 0;y<= nRowsNodes;y++){
-                gc.strokeRect((CASE_DIM+WALL_WIDTH)*x,(CASE_DIM+WALL_WIDTH)*y,WALL_WIDTH,WALL_WIDTH);
+                gc.strokeRect((caseDim+wallWidth)*x,(caseDim+wallWidth)*y,wallWidth,wallWidth);
             }
         }
     }
@@ -85,10 +117,14 @@ public class ClassicPerfectMazeCanva {
         int playerX = lab.getPlayer().getColonne();
         int playerY = lab.getPlayer().getLigne();
 
+
+
+        int maxCols=maxColsToDraw();
+        int maxRows=maxRowsToDraw();
+
         //Cas général, joueur placé au centre du canva
         int startX = playerX - maxColsToDraw() / 2;
         int startY = playerY - maxRowsToDraw() / 2;
-
         //Cas limite bord gauche et haut
         if(startX<0)startX = 0;
         if(startY<0)startY = 0;
@@ -103,52 +139,79 @@ public class ClassicPerfectMazeCanva {
     }
 
     private void drawHorizontalWalls(){
-        Case originDrawPoint= getDrawStart();
-        int startX =  originDrawPoint.getColonne();
-        int startY =  originDrawPoint.getLigne();
-
         boolean[][] walls = lab.getHorizontalWalls();
 
-        GraphicsContext gc = canvas.getGraphicsContext2D();
-
-        for(int x= startX;x<startX+maxColsToDraw();x++){
-            for(int y= startY;y< startY+maxRowsToDraw();y++){
+        GraphicsContext gc = mazeCanvas.getGraphicsContext2D();
+        for(int line = 0; line <= lab.getWidth();line ++){
+            gc.fillRect(wallWidth+(caseDim+wallWidth)*(int)(line),(caseDim+wallWidth)*(int)(0),caseDim,wallWidth);
+            gc.fillRect(wallWidth+(caseDim+wallWidth)*(int)(line),(caseDim+wallWidth)*(int)(lab.getHeight()),caseDim,wallWidth);
+        }
+        for(int x= 0;x<= lab.getWidth()-1;x++){
+            for(int y= 0;y< lab.getHeight()-1;y++){
                 if(walls[y][x]){
-                    gc.fillRect(WALL_WIDTH+(CASE_DIM+WALL_WIDTH)*(int)(x - startX),(CASE_DIM+WALL_WIDTH)*(int)(y- startY),CASE_DIM,WALL_WIDTH);
+                    gc.fillRect(wallWidth+(caseDim+wallWidth)*(int)(x),(caseDim+wallWidth)*(int)(y+1),caseDim,wallWidth);
                 }
             }
         }
 
     }
     private void drawVerticalWalls(){
-        Case originDrawPoint= getDrawStart();
-        int startX =  originDrawPoint.getColonne();
-        int startY =  originDrawPoint.getLigne();
 
         boolean[][] walls = lab.getVerticalWalls();
 
-        GraphicsContext gc = canvas.getGraphicsContext2D();
-
-        for(int x= startX;x< startX+maxColsToDraw();x++){
-            for(int y= startY;y< startY+maxRowsToDraw();y++){
+        GraphicsContext gc = mazeCanvas.getGraphicsContext2D();
+        for(int row = 0; row <= lab.getHeight();row ++){
+            gc.fillRect((caseDim+wallWidth)*(int)(0),wallWidth+(caseDim+wallWidth)*(int)(row),wallWidth,caseDim);
+            gc.fillRect((caseDim+wallWidth)*(int)(lab.getWidth()),wallWidth+(caseDim+wallWidth)*(int)(row),wallWidth,caseDim);
+        }
+        for(int x= 0;x< lab.getWidth()-1;x++){
+            for(int y= 0;y<= lab.getHeight()-1;y++){
                 if(walls[y][x]){
-                    gc.fillRect((CASE_DIM+WALL_WIDTH)*(int)(x-startX),WALL_WIDTH+(CASE_DIM+WALL_WIDTH)*(int)(y-startY),WALL_WIDTH,CASE_DIM);
+                    gc.fillRect((caseDim+wallWidth)*(int)(x+1),wallWidth+(caseDim+wallWidth)*(int)(y),wallWidth,caseDim);
 
                 }
             }
         }
 
     }
-    private void drawPlayer(){
+    private void drawPlayer(GraphicsContext gc){
         Case drawStart= getDrawStart();
 
-        double posX = lab.getPlayer().getColonne()- drawStart.getColonne();
-        double posY = lab.getPlayer().getLigne()- drawStart.getLigne();
+        double posX = lab.getPlayer().getColonne()- drawStart.getLigne();
+        double posY = lab.getPlayer().getLigne()- drawStart.getColonne();
 
-        posX = (WALL_WIDTH+0.2*CASE_DIM)+posX*(CASE_DIM+WALL_WIDTH);
-        posY = (WALL_WIDTH+0.2*CASE_DIM)+posY*(CASE_DIM+WALL_WIDTH);
+        posX = (wallWidth+0.2*caseDim)+posX*(caseDim+wallWidth);
+        posY = (wallWidth+0.2*caseDim)+posY*(caseDim+wallWidth);
 
-        GraphicsContext gc = canvas.getGraphicsContext2D();
-        gc.fillOval(posX, posY, 0.6*CASE_DIM, 0.6*CASE_DIM);
+        gc.fillOval(posX, posY, 0.6*caseDim, 0.6*caseDim);
+    }
+    private void drawSpecialCase(Case c, Paint color){
+        double posX = c.getColonne()*(caseDim+wallWidth)+wallWidth;
+        double posY = c.getLigne()*(caseDim+wallWidth)+wallWidth;
+
+        GraphicsContext gc=mazeCanvas.getGraphicsContext2D();
+
+        gc.setFill(color);
+        gc.fillRect(posX,posY,caseDim,caseDim);
+    }
+    private void drawExit() {
+        drawSpecialCase(lab.getExit(),Color.RED);
+    }
+
+    private void drawStart() {
+        drawSpecialCase(lab.getEntrance(),Color.GREEN);
+    }
+
+    public void setViewToTotalMaze(){
+        double totalW = mazeCanvas.getWidth();
+        double totalH = mazeCanvas.getHeight();
+
+        double scaleX =  uiCanvas.getWidth()/ mazeCanvas.getWidth();
+        double scaleY = uiCanvas.getHeight() / mazeCanvas.getHeight();
+        double scale = (scaleX>scaleY) ? scaleY : scaleX;
+
+        caseDim *= scale;
+        wallWidth *= scale;
+        setMazeCanvaUp();
     }
 }

@@ -12,7 +12,7 @@ public class PerfectMazeController extends MazeController{
     public PerfectMazeController(LabyrintheParfait modele) {
         super(modele);
 
-        this.canva=new ClassicPerfectMazeCanva(modele,600,600);
+        this.canva=new ClassicPerfectMazeCanva(modele);
     }
     public ClassicPerfectMazeCanva getCanvas(){
         return this.canva;
