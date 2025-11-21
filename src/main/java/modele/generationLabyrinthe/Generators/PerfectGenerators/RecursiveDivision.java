@@ -73,7 +73,7 @@ public class RecursiveDivision implements MazeGenerator {
         int columnToOpen=c.getColonne()+rand.nextInt(c.getWidth());
         maze.enleverMur(rowToCut,columnToOpen,rowToCut+1,columnToOpen);
 
-        int topHeight=;
+        int topHeight;
         Chamber topChamber=new Chamber(c.getLigne(),c.getColonne(),c.getWidth(),rowToCut+1);
         int bottomHeight;
 

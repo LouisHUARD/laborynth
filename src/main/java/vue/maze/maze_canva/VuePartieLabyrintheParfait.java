@@ -165,9 +165,10 @@ public class VuePartieLabyrintheParfait implements VueLabyrintheGenerique {
 
 
         LabyrintheParfait lab= new LabyrintheParfait(vertical,horizontal);
+        //LabyrintheParfait lab= new SimpleMazeFactory().makeMaze(70,90,Difficulty.MEDIUM,new KruskalAlgorithm());
         lab.addObserver(this);
         controller=new PerfectMazeController((LabyrintheParfait) lab);
-        controller.getCanvas().setViewToTotalMaze();
+
 
         
         VBox mazeContainer = new VBox();

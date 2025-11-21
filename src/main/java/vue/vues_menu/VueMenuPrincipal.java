@@ -18,7 +18,9 @@ import modele.generationLabyrinthe.SimpleMazeFactory;
 import modele.gestionPartie.Difficulty;
 import vue.IVue;
 import vue.TypeVue;
+import vue.maze.maze_canva.VuePartieBrouillard;
 import vue.maze.maze_canva.VuePartieLabyrintheParfait;
+import vue.maze.maze_canva.VueTotaleLabyrintheParfait;
 import vue.style.StyleEffects;
 
 
@@ -75,7 +77,7 @@ public class VueMenuPrincipal implements IVue {
         });
         Button btnTest = new Button("Test Graphique Labyrinthe Parfait");
         btnTest.setOnAction(e -> {
-           StageManager.getInstance().changeScene(new VuePartieLabyrintheParfait().getScene());
+           StageManager.getInstance().changeScene(new VuePartieBrouillard().getScene());
         });
         Button btnMulti = new Button("Multijoueur");
         btnMulti.setOnAction(e -> {

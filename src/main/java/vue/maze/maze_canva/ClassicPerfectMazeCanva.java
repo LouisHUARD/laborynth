@@ -11,13 +11,13 @@ import modele.gestionPartie.Case;
 import modele.gestionPartie.Labyrinthes.LabyrintheParfait;
 
 public class ClassicPerfectMazeCanva {
-    private LabyrintheParfait lab;
-    private Canvas mazeCanvas;
-    private Canvas uiCanvas;
-    private WritableImage mazeImage;
+    protected LabyrintheParfait lab;
+    protected Canvas mazeCanvas;
+    protected Canvas uiCanvas;
+    protected WritableImage mazeImage;
 
-    private double caseDim;
-    private double wallWidth;
+    protected double caseDim;
+    protected double wallWidth;
 
     public ClassicPerfectMazeCanva(LabyrintheParfait lab) {
         caseDim=40;
@@ -109,7 +109,7 @@ public class ClassicPerfectMazeCanva {
      *
      * @return the origin point of the drawing, according to the player position.
      */
-    private Case getDrawStart(){
+    protected Case getDrawStart(){
 
         int mazeW = lab.getWidth();
         int mazeH = lab.getHeight();
@@ -213,5 +213,12 @@ public class ClassicPerfectMazeCanva {
         caseDim *= scale;
         wallWidth *= scale;
         setMazeCanvaUp();
+
+        /*double offsetX = (uiCanvas.getWidth()-scale*totalW)/2;
+        double offsetY = (uiCanvas.getHeight()-scale*totalH)/2;
+
+        this.*/
+
+
     }
 }
