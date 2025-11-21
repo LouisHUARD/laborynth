@@ -47,7 +47,7 @@ public class VueLabyrintheDecouverte extends VueLabyrinthe {
      */
     public VueLabyrintheDecouverte(LabyrintheGenerique modele, int range) {
         super(modele);
-        this.VISIBILITY_RADIUS = range;
+        this.VISIBILITY_RADIUS = 1;
         if (this.visitedCases == null) {
             this.visitedCases = new HashSet<>();
         }

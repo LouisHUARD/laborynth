@@ -24,8 +24,8 @@ public class GameManager {
     private int etape;
     private int defi;
 
-    private MazeGenerator perfectGenerator = new KruskalAlgorithm(); 
-    private MazeGenerator randomGenerator = new FullAleaGenerator(); 
+    private static MazeGenerator perfectGenerator = new KruskalAlgorithm();
+    private static MazeGenerator randomGenerator = new FullAleaGenerator();
 
     private boolean modeProgression;
 
@@ -172,18 +172,18 @@ public class GameManager {
     }
 
     public void setPerfectGenerator(MazeGenerator generator) {
-        this.perfectGenerator = generator;
+        perfectGenerator = generator;
     }
 
     public void setRandomGenerator(MazeGenerator generator) {
-        this.randomGenerator = generator;
+        randomGenerator = generator;
     }
 
-    public MazeGenerator getRandomGenerator() {
-        return this.randomGenerator;
+    public static MazeGenerator getRandomGenerator() {
+        return GameManager.randomGenerator;
     }
 
-    public MazeGenerator getPerfectGenerator() {
-        return this.perfectGenerator;
+    public static MazeGenerator getPerfectGenerator() {
+        return GameManager.perfectGenerator;
     }
 }

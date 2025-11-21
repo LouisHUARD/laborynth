@@ -13,12 +13,12 @@ import modele.gestionJoueur.Medal;
 import modele.gestionPartie.Difficulty;
 import modele.gestionPartie.Labyrinthes.LabyrintheGenerique;
 import vue.TypeVue;
-import vue.maze.maze_rectangle.VueLabyrinthePartielle;
-import vue.maze.maze_rectangle.VueLabyrintheTotale;
+import vue.maze.maze_rectangle.*;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+
 
 public class SelectionDefiController extends ParentController {
     public SelectionDefiController(){
@@ -36,26 +36,46 @@ public class SelectionDefiController extends ParentController {
                 GameManager.getInstance().setDefi(nDefi);
 
 
-                MazeGenerator generator;
-                switch (etape){
-                    case 0:
-                        generator=new FullAleaGenerator();
-                        break;
-                    case 1:
-                        generator=new MazeGeneratorPathFirstWallsLast();
-                        break;
-                    default:
-                        List<MazeGenerator> generators=new ArrayList<>(List.of(new MazeGeneratorPathFirstWallsLast(),new FullAleaGenerator()));
-                        Collections.shuffle(generators);
-                        generator=generators.get(0);
-                        break;
+                    MazeGenerator generator;
+
+                    /*
+                        switch (etape){
+                            case  0:
+                                generator=new FullAleaGenerator();
+                                break;
+                            case 1:
+                                generator=new MazeGeneratorPathFirstWallsLast();
+                                break;
+                            default:
+                                List<MazeGenerator> generators=new ArrayList<>(List.of(new MazeGeneratorPathFirstWallsLast(),new FullAleaGenerator()));
+                                Collections.shuffle(generators);
+                                generator=generators.get(0);
+                                break;
+                        }*/
+
+
+
+                if(etape < 3){
+                    generator = GameManager.getRandomGenerator();
+                }else {
+                    generator = GameManager.getPerfectGenerator();
                 }
+
+
+
+
                 LabyrintheGenerique lab=GameManager.getInstance().lancerLabyrintheProgression(etape,nDefi,generator);
 
-                if(GameManager.getInstance().getEtape()<2){
-                    StageManager.getInstance().changeScene(new VueLabyrintheTotale(lab).getScene());
-                }else {
-                    StageManager.getInstance().changeScene(new VueLabyrinthePartielle(lab).getScene());
+                switch (GameManager.getInstance().getEtape()){
+
+                    case 3 : StageManager.getInstance().changeScene(new VueLabyrintheNormal(lab).getScene()); System.out.println("3"); break;
+
+                    case 4 : StageManager.getInstance().changeScene(new VueLabyrintheDecouverte(lab).getScene()); System.out.println("4"); break;
+
+                    case 5,6 : StageManager.getInstance().changeScene(new VueLabyrintheBrouillard(lab).getScene()); System.out.println("5"); break;
+
+                    default : StageManager.getInstance().changeScene(new VueLabyrintheTotale(lab).getScene());
+
                 }
 
             });

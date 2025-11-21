@@ -1,5 +1,6 @@
 package vue.vues_menu;
 
+import controleur.menu.SelectionDefiController;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
@@ -11,15 +12,15 @@ import vue.style.StyleEffects;
 
 import java.util.List;
 import java.util.Objects;
-import controleur.menu.SelectChallController;
+
 
 public class VueSelectionDefi implements IVue {
          private Scene scene;
         // private game.StageManager stageManager;
-        private SelectChallController controlleur;
+        private SelectionDefiController controlleur;
 
         public VueSelectionDefi() {
-            controlleur = new SelectChallController();
+            controlleur = new SelectionDefiController();
 
             VBox conteneur = creerVueSelectionDefi();
             this.scene = new Scene(conteneur, 400, 400);
