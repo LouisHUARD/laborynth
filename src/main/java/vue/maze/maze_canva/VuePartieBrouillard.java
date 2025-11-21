@@ -188,12 +188,12 @@ public class VuePartieBrouillard implements VueLabyrintheGenerique {
         mapButton.setOnAction(e->{map.show(StageManager.getInstance().getPrimaryStage());});
 
 
-        mazeContainer.widthProperty().addListener((obs, oldV, newV) -> {
-            controller.getCanvas().resize(newV.doubleValue(), controller.getCanvas().getCanva().getHeight());
-        });
-        mazeContainer.heightProperty().addListener((obs, oldV, newV) -> {
-            controller.getCanvas().resize(controller.getCanvas().getCanva().getWidth(), newV.doubleValue());
-        });
+//        mazeContainer.widthProperty().addListener((obs, oldV, newV) -> {
+//            controller.getCanvas().resize(newV.doubleValue(), controller.getCanvas().getCanva().getHeight());
+//        });
+//        mazeContainer.heightProperty().addListener((obs, oldV, newV) -> {
+//            controller.getCanvas().resize(controller.getCanvas().getCanva().getWidth(), newV.doubleValue());
+//        });
 
 
         mazeContainer.getChildren().add(controller.getCanvas().getCanva());

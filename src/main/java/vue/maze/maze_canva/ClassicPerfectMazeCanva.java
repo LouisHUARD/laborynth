@@ -1,5 +1,6 @@
 package vue.maze.maze_canva;
 
+import game.GameManager;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.WritableImage;
@@ -7,29 +8,41 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.Paint;
 import javafx.scene.transform.Affine;
+import modele.gestionJoueur.ScreenSize;
 import modele.gestionPartie.Case;
 import modele.gestionPartie.Labyrinthes.LabyrintheParfait;
 
+//TODO des échanges bizarres entre ligne et colonnes qui rend le code peu compréhensible. Ca marche pour l'instant, à voir à la racine si y a pas eu des bourdes dans les classe LabParfait ou Case
 public class ClassicPerfectMazeCanva {
     protected LabyrintheParfait lab;
-    protected Canvas mazeCanvas;
-    protected Canvas uiCanvas;
-    protected WritableImage mazeImage;
+    protected Canvas mazeCanvas; //Canva d labyrinthe entier
+    protected Canvas uiCanvas; // canva type "Caméra"
+    protected WritableImage mazeImage; //Image du canva du labyrinthe, pour n'avoir à le tracer qu'une seule fois
 
     protected double caseDim;
     protected double wallWidth;
 
     public ClassicPerfectMazeCanva(LabyrintheParfait lab) {
-        caseDim=40;
-        wallWidth=5;
+
+        ScreenSize screen=(GameManager.getInstance().getJoueurActif()!=null)?GameManager.getInstance().getJoueurActif().getParametres().getScreenDim():ScreenSize.REDUCED;
+
+        caseDim=screen.getCaseDim();
+        wallWidth=screen.getWallWidth();
+        double canva_width = screen.getGameWidth();
+        double canva_height = screen.getGameHeight();
+
         this.lab = lab;
 
         setMazeCanvaUp();
 
-        this.uiCanvas = new Canvas(700,500);
+        this.uiCanvas = new Canvas(canva_width,canva_height);
         GraphicsContext uiGC = uiCanvas.getGraphicsContext2D();
+    }
+    //TODO constructeur pas abouti
+    public ClassicPerfectMazeCanva(LabyrintheParfait lab, int range){
+        this(lab);
+        setViewToScale(range,range);
 
-        
     }
 
     private void setMazeCanvaUp(){
@@ -49,7 +62,7 @@ public class ClassicPerfectMazeCanva {
     public LabyrintheParfait getLabyrinthe(){
         return this.lab;
     }
-
+    //TODO fonction de rafraichissement
     public void render(){
         GraphicsContext gc = uiCanvas.getGraphicsContext2D();
 
@@ -61,9 +74,6 @@ public class ClassicPerfectMazeCanva {
         Case cam = getDrawStart();
         double camX=cam.getColonne()*(caseDim+wallWidth);
         double camY=cam.getLigne()*(caseDim+wallWidth);
-
-
-
 
         gc.translate(-camY,-camX);
 
@@ -84,13 +94,11 @@ public class ClassicPerfectMazeCanva {
         int maxRows = (int)(mazeCanvas.getHeight()/(caseDim+wallWidth));
         return (maxRows>lab.getHeight()?lab.getHeight():maxRows);
     }
-    public void resize(double width, double height) {
-        mazeCanvas.setWidth(width);
-        mazeCanvas.setHeight(height);
-
-
-        render();
-    }
+//    public void resize(double width, double height) {
+//        mazeCanvas.setWidth(width);
+//        mazeCanvas.setHeight(height);
+//        render();
+//    }
 
     private void drawNodes(){
         int nColsNodes = (maxColsToDraw()>lab.getWidth()?lab.getWidth():maxColsToDraw());
@@ -116,8 +124,6 @@ public class ClassicPerfectMazeCanva {
 
         int playerX = lab.getPlayer().getColonne();
         int playerY = lab.getPlayer().getLigne();
-
-
 
         int maxCols=maxColsToDraw();
         int maxRows=maxRowsToDraw();
@@ -202,17 +208,18 @@ public class ClassicPerfectMazeCanva {
         drawSpecialCase(lab.getEntrance(),Color.GREEN);
     }
 
-    public void setViewToTotalMaze(){
-        double totalW = mazeCanvas.getWidth();
-        double totalH = mazeCanvas.getHeight();
+    //TODO le but est d'appliquer un effet d'échelle grossissant au mazeCanva, tout en réduisant la taille du uiCanvas pour faire un effet zomm tout en gardant la taille du cadre "caméra"
+    public void setViewToScale(int nCols,int nRows){
+//        double totalW = mazeCanvas.getWidth();
+//        double totalH = mazeCanvas.getHeight();
 
-        double scaleX =  uiCanvas.getWidth()/ mazeCanvas.getWidth();
-        double scaleY = uiCanvas.getHeight() / mazeCanvas.getHeight();
+        double scaleX =  nCols/uiCanvas.getWidth();
+        double scaleY = nRows/uiCanvas.getHeight();
         double scale = (scaleX>scaleY) ? scaleY : scaleX;
 
-        caseDim *= scale;
-        wallWidth *= scale;
-        setMazeCanvaUp();
+        mazeCanvas.getGraphicsContext2D().scale(scale,scale);
+
+
 
         /*double offsetX = (uiCanvas.getWidth()-scale*totalW)/2;
         double offsetY = (uiCanvas.getHeight()-scale*totalH)/2;
