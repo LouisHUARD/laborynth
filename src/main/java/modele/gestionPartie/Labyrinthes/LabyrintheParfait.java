@@ -22,8 +22,8 @@ public class LabyrintheParfait extends LabyrintheGenerique{
 
     public LabyrintheParfait(int height, int width, int ligneEnt, int colonneEnt, int ligneExi, int colonneExi, Difficulty difficulty){
         super(width,height,new Case(ligneEnt,colonneEnt),new Case(ligneExi,colonneExi),new Case(ligneEnt,colonneEnt),difficulty);
-        this.horizontalWalls=new boolean[height][width];
-        this.verticalWalls=new boolean[height][width];
+        this.verticalWalls=new boolean[height][width-1];
+        this.horizontalWalls=new boolean[height-1][width];
     }
 
 
@@ -47,6 +47,7 @@ public class LabyrintheParfait extends LabyrintheGenerique{
         }
         return true;
     }
+    //TODO isHorizontalWall(ligne,colonne,liogne,colonne) et isVerticalWall(ligne,colonne)
 
 
     public void enleverMur(int ligne1, int colonne1, int ligne2, int colonne2){
@@ -80,10 +81,10 @@ public class LabyrintheParfait extends LabyrintheGenerique{
 //    }
 
     public void setVerticalWall(int ligne,int colonne1,int colonne2){
-        this.verticalWalls[Integer.min(colonne1,colonne2)][ligne]=true;
+        this.verticalWalls[ligne][Integer.min(colonne1,colonne2)]=true;
     }
 
-    public void setHorizontalWall(int colonne,int ligne1,int ligne2){
+    public void setHorizontalWall(int ligne1,int ligne2, int colonne){
         this.horizontalWalls[Integer.min(ligne1,ligne2)][colonne]=true;
     }
 
@@ -105,8 +106,8 @@ public class LabyrintheParfait extends LabyrintheGenerique{
 
     @Override
     public void flushMaze() {
-        this.horizontalWalls=new boolean[super.getHeight()][super.getWidth()];
-        this.verticalWalls=new boolean[super.getHeight()][super.getWidth()];
+        this.horizontalWalls=new boolean[super.getHeight()][super.getWidth()-1];
+        this.verticalWalls=new boolean[super.getHeight()-1][super.getWidth()];
     }
 
     @Override
@@ -133,6 +134,42 @@ public class LabyrintheParfait extends LabyrintheGenerique{
 
     public boolean bothWithinMaze(int ligne1, int colonne1, int ligne2, int colonne2) {
         return this.isWithinMaze(ligne1,colonne1)&&this.isWithinMaze(ligne2,colonne2);
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        int h = super.getHeight();
+        int w = super.getWidth();
+
+        // Première ligne : murs du haut
+        sb.append(" ");
+        for (int x = 0; x < w; x++) {
+            sb.append(horizontalWalls[0][x] ? "──" : "  ");
+        }
+        sb.append("\n");
+
+        for (int y = 0; y < h; y++) {
+
+            // Ligne des cellules + murs verticaux
+            for (int x = 0; x < w; x++) {
+                sb.append(verticalWalls[y][Math.max(0, x-1)] ? "|" : " ");
+                sb.append(" ");
+            }
+            // Dernier mur vertical (bord droit)
+            sb.append("|\n");
+
+            // Ligne des murs horizontaux
+            if (y < h - 1) {
+                sb.append(" ");
+                for (int x = 0; x < w; x++) {
+                    sb.append(horizontalWalls[y][x] ? "──" : "  ");
+                }
+                sb.append("\n");
+            }
+        }
+
+        return sb.toString();
     }
 
 
