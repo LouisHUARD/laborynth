@@ -66,16 +66,10 @@ public class LabyrintheImparfait extends LabyrintheGenerique {
         if(this.isWall(newLigne,newColonne)){
             throw new MoveException("Déplacement dans un mur");
         }
+        if(this.isWall(oldLigne,oldColonne)){
+            throw new MoveException("Déplacement depuis un mur");
+        }
     }
-
-    @Override
-    public boolean canMoveFromTo(int oldLigne, int oldColonne, int newLigne, int newColonne) {
-        boolean withinMaze=this.isWithinMaze(newLigne,newColonne);
-        boolean oneWall=this.isWall(oldLigne,oldColonne)||this.isWall(newLigne,newColonne);
-        boolean adjacent=this.isAdjacent(oldLigne,oldColonne,newLigne,newColonne);
-        return withinMaze && !oneWall && adjacent;
-    }
-
 
     @Override
     public void flushMaze(){

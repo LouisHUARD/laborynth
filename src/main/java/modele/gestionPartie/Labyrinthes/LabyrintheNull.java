@@ -20,9 +20,6 @@ public class LabyrintheNull extends LabyrintheGenerique {
     }
 
     @Override
-    public boolean canMoveFromTo(int oldLigne, int oldColonne, int newLigne, int newColonne) {return false;}
-
-    @Override
     public boolean movePlayer(Direction d) {
         return false;
     }

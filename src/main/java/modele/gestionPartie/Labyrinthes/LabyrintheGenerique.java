@@ -177,7 +177,15 @@ public abstract class LabyrintheGenerique {
      * @param newColonne Colonne de la nouvelle case
      * @return True si le mouvement est possible
      */
-    public abstract boolean canMoveFromTo(int oldLigne, int oldColonne,int newLigne, int newColonne);
+    public boolean canMoveFromTo(int oldLigne, int oldColonne,int newLigne, int newColonne){
+        try {
+            checkMove(oldLigne,oldColonne,newLigne,newColonne);
+            return true;
+        }catch (MoveException e){
+            System.err.println(e.getMessage());
+            return false;
+        }
+    };
 
 
     /**

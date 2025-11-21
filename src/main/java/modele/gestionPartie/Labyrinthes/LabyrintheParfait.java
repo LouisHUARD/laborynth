@@ -23,8 +23,8 @@ public class LabyrintheParfait extends LabyrintheGenerique{
 
     public LabyrintheParfait(int height, int width, int ligneEnt, int colonneEnt, int ligneExi, int colonneExi, Difficulty difficulty){
         super(width,height,new Case(ligneEnt,colonneEnt),new Case(ligneExi,colonneExi),new Case(ligneEnt,colonneEnt),difficulty);
-        this.horizontalWalls=new boolean[height][width];
-        this.verticalWalls=new boolean[height][width];
+        this.horizontalWalls=new boolean[height-1][width];
+        this.verticalWalls=new boolean[height][width-1];
     }
 
 
@@ -33,7 +33,7 @@ public class LabyrintheParfait extends LabyrintheGenerique{
     }
 
     public LabyrintheParfait(boolean[][] verticalWalls, boolean[][] horizontalWalls) {
-        this(horizontalWalls.length, verticalWalls.length, 0,0,2,2,Difficulty.EASY);
+        this(horizontalWalls.length+1, verticalWalls.length, 0,0,2,2,Difficulty.EASY);
         this.observers=new ArrayList<>();
         this.player=new Case(0,0);
         this.pathTaken = new LinkedList<>();
@@ -84,21 +84,16 @@ public class LabyrintheParfait extends LabyrintheGenerique{
         this.verticalWalls[ligne][Integer.min(colonne1,colonne2)]=false;
     }
 
-//    public boolean setWall(int ligne1, int colonne1, int ligne2, int colonne2) {
-//        if(!this.isWall(ligne1,colonne1,ligne2,colonne2)){
-//            if(ligne1==ligne2){
-//                this.setVerticalWalls(ligne1,colonne1,colonne2);
-//            }else if(colonne1==colonne2){
-//                this.setHorizontalWalls(colonne1,ligne1,ligne2);
-//            }
-//            return true;
-//        }else {
-//            return false;
-//        }
-//    }
+    public void setWall(int ligne1, int colonne1, int ligne2, int colonne2) {
+            if(ligne1==ligne2){
+                this.setVerticalWall(ligne1,colonne1,colonne2);
+            }else if(colonne1==colonne2){
+                this.setHorizontalWall(colonne1,ligne1,ligne2);
+        }
+    }
 
     public void setVerticalWall(int ligne,int colonne1,int colonne2){
-        this.verticalWalls[Integer.min(colonne1,colonne2)][ligne]=true;
+        this.verticalWalls[ligne][Integer.min(colonne1,colonne2)]=true;
     }
 
     public void setHorizontalWall(int colonne,int ligne1,int ligne2){
@@ -114,17 +109,9 @@ public class LabyrintheParfait extends LabyrintheGenerique{
     }
 
     @Override
-    public boolean canMoveFromTo(int oldLigne, int oldColonne, int newLigne, int newColonne) {
-        boolean withinMaze=this.isWithinMaze(newLigne,newColonne);
-        boolean wallBetween=this.isWall(oldLigne,oldColonne,newLigne,newColonne);
-        boolean adjacent=this.isAdjacent(oldLigne,oldColonne,newLigne,newColonne);
-        return withinMaze && !wallBetween && adjacent;
-    }
-
-    @Override
     public void flushMaze() {
-        this.horizontalWalls=new boolean[super.getHeight()][super.getWidth()];
-        this.verticalWalls=new boolean[super.getHeight()][super.getWidth()];
+        this.horizontalWalls=new boolean[super.getHeight()-1][super.getWidth()];
+        this.verticalWalls=new boolean[super.getHeight()][super.getWidth()-1];
     }
 
     @Override
@@ -153,14 +140,59 @@ public class LabyrintheParfait extends LabyrintheGenerique{
         return this.isWithinMaze(ligne1,colonne1)&&this.isWithinMaze(ligne2,colonne2);
     }
 
-    @Override
-    public int getWidth() {
-        return this.horizontalWalls[0].length-1;
-    }
-    @Override
-    public int getHeight() {
-        return this.verticalWalls.length-1;
-    }
 
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        int H = getHeight();
+        int W = getWidth();
+
+        // Affichage bord supérieur
+        sb.append("+");
+        for (int col = 0; col < W; col++) {
+            sb.append("---+");
+        }
+        sb.append("\n");
+
+        for (int row = 0; row < H; row++) {
+            // Affichage murs verticaux et contenu des cellules
+            sb.append("|");  // Bord gauche toujours présent
+
+            for (int col = 0; col < W; col++) {
+                Case current = new Case(row, col);
+                String content = "   ";
+                if (current.equals(player)) content = " P ";
+                else if (current.equals(getEntrance())) content = " E ";
+                else if (current.equals(getExit())) content = " X ";
+                sb.append(content);
+
+                // Murs verticaux internes (entre col et col+1)
+                if (col < W - 1) {
+                    sb.append(verticalWalls[row][col] ? "|" : " ");
+                } else {
+                    sb.append("|"); // Bord droit
+                }
+            }
+            sb.append("\n");
+
+            // Affichage murs horizontaux (entre ligne row et row+1)
+            if (row < H - 1) {
+                sb.append("+");
+                for (int col = 0; col < W; col++) {
+                    sb.append(horizontalWalls[row][col] ? "---+" : "   +");
+                }
+                sb.append("\n");
+            }
+        }
+
+        // Bord inférieur
+        sb.append("+");
+        for (int col = 0; col < W; col++) {
+            sb.append("---+");
+        }
+        sb.append("\n");
+
+        return sb.toString();
+    }
 
 }
