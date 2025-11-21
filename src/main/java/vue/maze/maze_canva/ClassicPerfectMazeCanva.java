@@ -24,7 +24,7 @@ public class ClassicPerfectMazeCanva {
 
     public ClassicPerfectMazeCanva(LabyrintheParfait lab) {
 
-        ScreenSize screen=(GameManager.getInstance().getJoueurActif()!=null)?GameManager.getInstance().getJoueurActif().getParametres().getScreenDim():ScreenSize.REDUCED;
+        ScreenSize screen= ScreenSize.REDUCED;
 
         caseDim=screen.getCaseDim();
         wallWidth=screen.getWallWidth();

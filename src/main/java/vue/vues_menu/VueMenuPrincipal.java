@@ -32,7 +32,7 @@ public class VueMenuPrincipal implements IVue {
     public VueMenuPrincipal() {
         VBox conteneur = creerVueMenuPrincipal();
 
-        ScreenSize dim =(GameManager.getInstance().getJoueurActif()!=null) ? GameManager.getInstance().getJoueurActif().getParametres().getScreenDim() : ScreenSize.QUARTER_SCREEN;
+        ScreenSize dim = ScreenSize.QUARTER_SCREEN;
         this.scene = new Scene(conteneur, dim.getWindowWidth(), dim.getWindowHeight());
 
         this.controller= new MenuController();
