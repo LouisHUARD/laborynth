@@ -14,7 +14,7 @@ import vue.vues_menu.VueSelectionDefi;
 import java.util.Collection;
 import java.util.LinkedList;
 
-public class SelectionEtapeController extends ParentController {
+public class    SelectionEtapeController extends ParentController {
     private Joueur joueur;
     public SelectionEtapeController() {
         joueur = GameManager.getInstance().getJoueurActif();

@@ -17,15 +17,6 @@ public class StageManager {
         this.formerScene=currentScene;
         this.currentScene=scene;
         this.primaryStage.setScene(currentScene);
-        if(GameManager.getInstance().getJoueurActif()!=null){
-            Joueur j= GameManager.getInstance().getJoueurActif();
-            if(!this.screenSize.equals(j.getParametres().getScreenDim())){
-                setScreenSize(j.getParametres().getScreenDim());
-                primaryStage.setWidth(StageManager.screenSize.getWindowWidth());
-                primaryStage.setHeight(StageManager.screenSize.getWindowHeight());
-                primaryStage.setResizable(false);
-            }
-        }
     }
     public void goBack(){
         if(this.formerScene!=null){
