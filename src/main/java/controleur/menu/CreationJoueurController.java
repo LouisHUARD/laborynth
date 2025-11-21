@@ -25,7 +25,7 @@ public class CreationJoueurController extends ParentController {
         String pseudo = txtF.getText();
         Alert alert = isNameCorrect(pseudo);
         if(alert.getAlertType().equals(Alert.AlertType.INFORMATION)){
-            this.joueur=new Joueur(pseudo,"",new Progression(3));
+            this.joueur=new Joueur(pseudo,new Progression(3));
             joueur.save();
             changeScene(TypeVue.MENU_PRINCIPAL);
         }
