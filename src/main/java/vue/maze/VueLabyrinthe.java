@@ -1,6 +1,6 @@
-package vue;
+package vue.maze;
 
-import controleur.MazeController;
+import controleur.maze.MazeController;
 import game.GameManager;
 import game.StageManager;
 import javafx.animation.FadeTransition;
@@ -15,17 +15,16 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
-import javafx.stage.Stage;
 import javafx.util.Duration;
-import modele.generationLabyrinthe.Generators.ImperfectGenerators.MazeGeneratorPathFirstWallsLast;
-import modele.generationLabyrinthe.SimpleMazeFactory;
 import modele.gestionPartie.Case;
-import modele.gestionPartie.Difficulty;
 import modele.gestionPartie.Labyrinthes.LabyrintheGenerique;
+import vue.VueLabyrintheGenerique;
+import vue.vues_menu.VueMenuLibre;
+import vue.vues_menu.VueSelectionDefi;
 
 import java.util.List;
 
-public abstract class VueLabyrinthe implements VueLabyrintheGenerique{
+public abstract class VueLabyrinthe implements VueLabyrintheGenerique {
     protected Scene mazeScene;
 
     protected MazeController controlleur;

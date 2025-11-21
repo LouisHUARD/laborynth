@@ -1,12 +1,13 @@
-package controleur;
+package controleur.menu;
 
+import controleur.ParentController;
 import game.GameManager;
 import game.StageManager;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ListView;
 import modele.gestionJoueur.Joueur;
-import vue.VueMenuPrincipal;
+import vue.vues_menu.VueMenuPrincipal;
 import vue.TypeVue;
 
 import java.io.File;
@@ -18,7 +19,7 @@ import java.nio.file.Paths;
 import java.nio.file.attribute.FileTime;
 import java.util.stream.Collectors;
 
-public class ChargementJoueursController extends ParentController{
+public class ChargementJoueursController extends ParentController {
     private ListView<String> listFichiers;
 
     public ChargementJoueursController() {

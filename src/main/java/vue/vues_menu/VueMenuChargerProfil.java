@@ -1,11 +1,12 @@
-package vue;
+package vue.vues_menu;
 
-import controleur.ChargementJoueursController;
+import controleur.menu.ChargementJoueursController;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
+import vue.IVue;
 import vue.style.StyleEffects;
 
 public class VueMenuChargerProfil implements IVue {

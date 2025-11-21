@@ -2,7 +2,7 @@ import game.StageManager;
 import javafx.application.Application;
 import javafx.stage.Stage;
 import modele.gestionJoueur.Joueur;
-import vue.VueMenuPrincipal;
+import vue.vues_menu.VueMenuPrincipal;
 
 public class App extends Application {
 

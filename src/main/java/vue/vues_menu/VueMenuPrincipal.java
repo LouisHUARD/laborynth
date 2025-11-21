@@ -1,6 +1,6 @@
-package vue;
+package vue.vues_menu;
 
-import controleur.MenuController;
+import controleur.menu.MenuController;
 import game.GameManager;
 import game.StageManager;
 import javafx.geometry.Pos;
@@ -11,10 +11,18 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.*;
 
 
+import modele.generationLabyrinthe.Generators.MazeGenerator;
+import modele.generationLabyrinthe.Generators.PerfectGenerators.KruskalAlgorithm;
+import modele.generationLabyrinthe.MazeFactory;
+import modele.generationLabyrinthe.SimpleMazeFactory;
+import modele.gestionPartie.Difficulty;
+import vue.IVue;
+import vue.TypeVue;
+import vue.maze.maze_canva.VuePartieLabyrintheParfait;
 import vue.style.StyleEffects;
 
 
-public class VueMenuPrincipal implements IVue{
+public class VueMenuPrincipal implements IVue {
     private Scene scene;
     private MenuController controller;
 
@@ -67,7 +75,7 @@ public class VueMenuPrincipal implements IVue{
         });
         Button btnTest = new Button("Test Graphique Labyrinthe Parfait");
         btnTest.setOnAction(e -> {
-//            StageManager.getInstance().changeScene(new VuePartieLabyrintheParfait().getScene());
+           StageManager.getInstance().changeScene(new VuePartieLabyrintheParfait().getScene());
         });
         Button btnMulti = new Button("Multijoueur");
         btnMulti.setOnAction(e -> {

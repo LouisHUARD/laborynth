@@ -1,7 +1,7 @@
-package controleur;
+package controleur.menu;
 
-import vue.VueSelectionEtape;
-import vue.VueSelectionDefi;
+import vue.vues_menu.VueSelectionEtape;
+import vue.vues_menu.VueSelectionDefi;
 
 public class ProgressionModeController {
     private VueSelectionEtape levelSelector;

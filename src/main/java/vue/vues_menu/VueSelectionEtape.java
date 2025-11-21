@@ -1,10 +1,11 @@
-package vue;
+package vue.vues_menu;
 
-import controleur.SelectionEtapeController;
+import controleur.menu.SelectionEtapeController;
 import javafx.scene.Scene;
 import modele.gestionJoueur.Joueur;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.*;
+import vue.IVue;
 import vue.style.StyleEffects;
 
 public class VueSelectionEtape implements IVue {

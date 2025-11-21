@@ -171,11 +171,11 @@ public class KruskalAlgorithm implements MazeGenerator {
 
     }
 
-    public static void main(String[] args) {
-        System.out.println("Début");
-        KruskalAlgorithm kruskalAlgorithm=new KruskalAlgorithm();
-        LabyrintheParfait maze=kruskalAlgorithm.pathFusingAlgorithm(10,15,Difficulty.EASY);
-        System.out.println("maze:"+maze.toString());
-    }
+//    public static void main(String[] args) {
+//        System.out.println("Début");
+//        KruskalAlgorithm kruskalAlgorithm=new KruskalAlgorithm();
+//        LabyrintheParfait maze=kruskalAlgorithm.pathFusingAlgorithm(10,15,Difficulty.EASY);
+//        System.out.println("maze:"+maze.toString());
+//    }
 
 }

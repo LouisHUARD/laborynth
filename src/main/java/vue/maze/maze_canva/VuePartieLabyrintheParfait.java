@@ -1,0 +1,189 @@
+package vue.maze.maze_canva;
+
+import controleur.maze.PerfectMazeController;
+import javafx.animation.FadeTransition;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
+import javafx.util.Duration;
+import modele.gestionPartie.Labyrinthes.LabyrintheGenerique;
+import modele.gestionPartie.Labyrinthes.LabyrintheParfait;
+import vue.VueLabyrintheGenerique;
+
+public class VuePartieLabyrintheParfait implements VueLabyrintheGenerique {
+    protected Scene scene;
+    protected PerfectMazeController controller;
+
+    public VuePartieLabyrintheParfait() {
+
+//        boolean[][] horizontal = new boolean[][]{
+//                {true,true,true,true},
+//                {true,false,false,false},
+//                {false,false,true,true},
+//                {true,true,true,true}
+//        };
+        boolean[][] horizontal = {
+                {true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true},
+                {false,false,false,true,false,true,false,true,false,false,false,true,false,false,true,false,true,false,true,false,false,false,true,false,true,false,true,false,true,false,false,false,true,false,false,true,false,false,true,true},
+                {true,false,true,false,false,true,false,false,true,false,false,false,false,true,true,false,false,true,false,true,true,true,false,true,false,true,false,true,false,true,true,false,false,false,true,false,false,true,false,true},
+                {true,true,false,false,true,false,true,false,true,false,true,false,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,false,true,false,true,false,true,true,false,true,false,false},
+                {true,false,true,false,false,true,false,true,true,false,false,true,true,false,true,false,true,false,true,false,false,false,true,false,true,false,true,false,true,false,false,false,true,false,false,true,false,true,true,false},
+                {true,false,false,true,true,false,true,false,false,true,false,false,true,false,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,true,false,false,true,true,false,true,false,false,true},
+                {true,false,true,false,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,true,false,false,true},
+                {true,true,false,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,true,false,true,false,false,true},
+                {true,false,true,false,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,false,false,true,false,true,true,false,true,true},
+                {true,true,false,true,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true},
+                {true,false,true,false,false,true,false,true,false,false,true,false,false,true,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,true,false,true,false,true,true},
+                {true,true,false,true,true,false,true,false,true,false,true,false,true,false,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,true,false,false,true,false,false},
+                {true,false,true,false,false,true,false,true,false,true,false,true,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,true,false,false,true,false},
+                {true,true,false,true,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,true,false,false,true,true},
+                {true,false,true,false,false,true,false,true,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,false,true,false,false,true,false,true,true,false,true,true},
+                {true,true,false,true,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,true,false,false,true,false,true,true},
+                {true,false,true,false,false,true,false,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,true,false,true,true},
+                {true,true,false,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,false,false,true,true,false,false,true,true,false,false,true,false,true},
+                {true,false,true,false,true,false,false,true,false,true,false,false,true,false,false,true,false,true,false,true,true,false,true,false,true,false,false,true,false,true,true,false,false,true,false,true,true,false,true,true},
+                {true,false,false,false,false,true,true,false,true,false,true,false,false,true,true,false,true,false,true,false,true,false,true,false,false,true,true,false,true,false,true,false,true,false,true,false,true,false,false,true},
+                {true,false,true,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,true,false,true,true},
+                {true,false,false,true,false,false,true,false,false,true,false,true,false,true,true,false,true,false,true,false,true,false,true,false,false,true,true,false,true,false,true,false,true,false,true,false,true,false,false,true},
+                {true,true,false,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,true,false},
+                {true,false,true,false,false,true,false,true,false,true,false,true,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,false,true,true,false,true,false,true,false,true},
+                {true,true,false,true,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,true,false,true,true},
+                {true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,true,false,false,true,true,false,true,true,false,false,true,false},
+                {true,true,false,true,true,false,true,false,true,false,true,false,true,false,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,true,false,true,false,true,true},
+                {true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,true,false,false,true,true},
+                {true,true,false,true,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,false,true,false,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true},
+                {true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true}
+        };
+
+//        boolean[][] vertical = new boolean[][]{
+//                {true,false,true,false,true},
+//                {true,true,false,true,true},
+//                {true,false,false,false,true}
+//        };
+        boolean[][] vertical = {
+                {true,false,false,false,true,false,false,true,true,false,true,false,true,false,false,true,true,false,true,false,false,true,true,false,true,false,true,true,false,true,false,true,true,false,true,false,false,true,true,true},
+                {true,false,false,true,false,true,false,false,true,false,false,true,false,true,true,false,true,false,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,true,false,true,false,true,true},
+                {true,false,false,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,false,true,true,false,true,false,true,false,true,false,true},
+                {true,false,true,false,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,false,true,true,false,false,true},
+                {true,true,false,true,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,true,false,true,false,true},
+                {true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,false,true,true,false,true,true,false,false,true},
+                {true,true,false,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,true,true,false,false,true},
+                {true,false,true,false,true,false,false,true,false,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,true,false,false,true,false,true,true,false,false,true,false,true},
+                {true,true,false,true,false,true,false,false,true,false,true,false,false,true,true,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,false},
+                {true,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,false,false,true,true,false,false,true,false},
+                {true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,true,false,true,true},
+                {true,true,false,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,false,true,true,false,true,false,true,false,true,false,true},
+                {true,false,true,false,false,true,false,true,false,true,false,true,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,false,true,true,false,false,true,false,true},
+                {true,true,false,true,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,false,true,true,false,true,false,false,true,false,true,true},
+                {true,false,true,false,false,true,false,true,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,true,false,false,true,true},
+                {true,true,false,true,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,true,false,false,true,false,true,true},
+                {true,false,true,false,true,false,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,true,false,false,true,true,false,true,true,false,false,true,false},
+                {true,true,false,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,false,false,true,true,false,false,true,true,false,false,true,false,true},
+                {true,false,true,false,true,false,false,true,false,true,false,false,true,false,false,true,false,true,false,true,true,false,true,false,true,false,false,true,false,true,true,false,false,true,false,true,true,false,true,true},
+                {true,true,false,true,false,true,false,false,true,false,true,false,false,true,true,false,true,false,true,false,true,false,true,false,true,false,false,true,true,false,true,false,false,true,false,true,true,false,false,true},
+                {true,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,true,false,true,true},
+                {true,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,true,false,false,true,true,false,false,true,false,true},
+                {true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,true,false,true,true},
+                {true,true,false,true,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,true,false,true,true},
+                {true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,true,false,false,true,true,false,true,true,false,false,true,false},
+                {true,true,false,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,true,false,true,true,false,false,true,true},
+                {true,false,true,false,false,true,false,true,false,true,false,true,true,false,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,true,false,false,true,true},
+                {true,true,false,true,false,true,false,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,false,true,false,true,false,false,true,true,false,false,true,true},
+                {true,false,true,false,false,true,false,true,false,true,false,false,true,false,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,true,false,true,true},
+                {true,true,false,true,true,false,true,false,true,false,false,true,false,true,false,true,false,true,false,false,true,false,true,false,false,true,false,true,false,true,false,true,false,true,false,false,true,false,true,true}
+        };
+
+
+        LabyrintheParfait lab= new LabyrintheParfait(horizontal,vertical);
+        lab.addObserver(this);
+//        controller=new PerfectMazeController((LabyrintheParfait) modele);
+        controller=new PerfectMazeController(lab);
+        
+        VBox mazeContainer = new VBox();
+        mazeContainer.setAlignment(Pos.CENTER);
+        mazeContainer.setSpacing(10);
+        mazeContainer.setPrefSize(1000, 500);
+        
+        HBox buttonsContainer = new HBox();
+        buttonsContainer.setAlignment(Pos.CENTER);
+        buttonsContainer.setSpacing(10);
+        buttonsContainer.setPrefSize(1000, 200);
+        
+        /*canva.getCanva().setFocusTraversable(true);
+        canva.getCanva().requestFocus();
+
+        canva.getCanva().setOnKeyPressed(event -> {
+            switch(event.getCode()){
+                case UP:
+                case Z: controller.movedUp(); break;
+                case DOWN:
+                case S: controller.movedDown(); break;
+                case LEFT:
+                case Q: controller.movedLeft(); break;
+                case RIGHT:
+                case D: controller.movedRight(); break;
+            }
+        });*/
+
+        mazeContainer.widthProperty().addListener((obs, oldV, newV) -> {
+            controller.getCanvas().resize(newV.doubleValue(), controller.getCanvas().getCanva().getHeight());
+        });
+        mazeContainer.heightProperty().addListener((obs, oldV, newV) -> {
+            controller.getCanvas().resize(controller.getCanvas().getCanva().getWidth(), newV.doubleValue());
+        });
+        
+
+        mazeContainer.getChildren().add(controller.getCanvas().getCanva());
+
+        buttonsContainer.getChildren().addAll(controller.makeMoveButtons(), controller.getStepCounter(),controller.makeQuitButton());
+        
+        scene = new Scene(new VBox(mazeContainer,buttonsContainer), 1200, 800);
+
+    }
+
+    @Override
+    public Scene getScene() {
+        return scene;
+    }
+
+    @Override
+    public void updateWin(LabyrintheGenerique modele) {
+        this.controller.getCanvas().getCanva().setOnKeyPressed(null);
+        this.scene.getRoot().getChildrenUnmodifiable().add(this.generateVictoryScene(modele));
+    }
+
+    @Override
+    public void updateMove(int x, int y, LabyrintheGenerique modele) {
+            controller.updateStepCount();
+            controller.getCanvas().draw();
+    }
+    public VBox generateVictoryScene(LabyrintheGenerique modele){
+        VBox victoryLayer=new VBox();
+
+        victoryLayer.setAlignment(Pos.CENTER);
+        victoryLayer.setSpacing(20);
+        victoryLayer.setPadding(new Insets(20));
+        victoryLayer.setMaxSize(Double.MAX_VALUE,Double.MAX_VALUE);
+        victoryLayer.setStyle("-fx-background-color: rgba(0, 0, 0, 0.6);");
+
+        Label victoryLabel=new Label("Victoire");
+        victoryLabel.setTextFill(Color.WHITE);
+        victoryLabel.setStyle(" -fx-font-size: 80px; -fx-font-weight: bold; -fx-text-alignment: center;");
+
+        Label stepsDescr=new Label("Vous avez réussi en "+modele.getSteps()+" pas");
+        stepsDescr.setTextFill(Color.WHITE);
+        victoryLabel.setStyle("-fx-font-size : 40px; -fx-text-alignment: center;");
+        HBox backButton = controller.makeQuitButton();
+        victoryLayer.getChildren().addAll(victoryLabel,stepsDescr,backButton);
+        FadeTransition fadeIn = new FadeTransition(Duration.seconds(0.5), victoryLayer);
+        fadeIn.setFromValue(0);
+        fadeIn.setToValue(1);
+        fadeIn.play();
+        return victoryLayer;
+    }
+}

@@ -7,6 +7,7 @@ import modele.gestionPartie.exceptions.MoveException;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.LinkedList;
 
 public class LabyrintheParfait extends LabyrintheGenerique{
 
@@ -29,6 +30,22 @@ public class LabyrintheParfait extends LabyrintheGenerique{
 
     public LabyrintheParfait(int height, int width, Difficulty difficulty) {
         this(height,width,0,0,height-1,width-1,difficulty);
+    }
+
+    public LabyrintheParfait(boolean[][] verticalWalls, boolean[][] horizontalWalls) {
+        this.observers=new ArrayList<>();
+        this.player=new Case(1,1);
+        this.pathTaken = new LinkedList<>();
+
+
+        this.horizontalWalls=horizontalWalls;
+        this.verticalWalls=verticalWalls;
+
+        this.width=getWidth();
+        this.height=getHeight();
+
+
+        this.difficulty = Difficulty.EASY;
     }
 
 
@@ -137,39 +154,12 @@ public class LabyrintheParfait extends LabyrintheGenerique{
     }
 
     @Override
-    public String toString() {
-        StringBuilder sb = new StringBuilder();
-        int h = super.getHeight();
-        int w = super.getWidth();
-
-        // Première ligne : murs du haut
-        sb.append(" ");
-        for (int x = 0; x < w; x++) {
-            sb.append(horizontalWalls[0][x] ? "──" : "  ");
-        }
-        sb.append("\n");
-
-        for (int y = 0; y < h; y++) {
-
-            // Ligne des cellules + murs verticaux
-            for (int x = 0; x < w; x++) {
-                sb.append(verticalWalls[y][Math.max(0, x-1)] ? "|" : " ");
-                sb.append(" ");
-            }
-            // Dernier mur vertical (bord droit)
-            sb.append("|\n");
-
-            // Ligne des murs horizontaux
-            if (y < h - 1) {
-                sb.append(" ");
-                for (int x = 0; x < w; x++) {
-                    sb.append(horizontalWalls[y][x] ? "──" : "  ");
-                }
-                sb.append("\n");
-            }
-        }
-
-        return sb.toString();
+    public int getWidth() {
+        return this.horizontalWalls[0].length;
+    }
+    @Override
+    public int getHeight() {
+        return this.verticalWalls.length;
     }
 
 

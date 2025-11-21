@@ -1,7 +1,7 @@
-package controleur;
+package controleur.menu;
 
 import game.StageManager;
-import vue.VueMenuPrincipal;
+import vue.vues_menu.VueMenuPrincipal;
 
 public class OptionController {
 

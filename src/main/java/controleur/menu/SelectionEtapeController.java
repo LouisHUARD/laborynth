@@ -1,5 +1,6 @@
-package controleur;
+package controleur.menu;
 
+import controleur.ParentController;
 import game.GameManager;
 import game.StageManager;
 import javafx.geometry.Pos;
@@ -8,12 +9,12 @@ import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.HBox;
 import modele.gestionJoueur.Joueur;
 import vue.TypeVue;
-import vue.VueSelectionDefi;
+import vue.vues_menu.VueSelectionDefi;
 
 import java.util.Collection;
 import java.util.LinkedList;
 
-public class SelectionEtapeController extends ParentController{
+public class SelectionEtapeController extends ParentController {
     private Joueur joueur;
     public SelectionEtapeController() {
         joueur = GameManager.getInstance().getJoueurActif();

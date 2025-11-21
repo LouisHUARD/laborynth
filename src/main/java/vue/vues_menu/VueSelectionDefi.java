@@ -1,4 +1,4 @@
-package vue;
+package vue.vues_menu;
 
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -6,11 +6,12 @@ import javafx.scene.image.Image;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.*;
+import vue.IVue;
 import vue.style.StyleEffects;
 
 import java.util.List;
 import java.util.Objects;
-import controleur.SelectChallController;
+import controleur.menu.SelectChallController;
 
 public class VueSelectionDefi implements IVue {
          private Scene scene;

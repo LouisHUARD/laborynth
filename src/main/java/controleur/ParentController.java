@@ -7,6 +7,8 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.layout.HBox;
 import vue.*;
+import vue.maze.maze_canva.VuePartieMultiJoueur;
+import vue.vues_menu.*;
 
 public abstract class ParentController {
 

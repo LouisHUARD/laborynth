@@ -1,4 +1,4 @@
-package vue;
+package vue.maze.maze_rectangle;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -11,8 +11,9 @@ import javafx.scene.paint.Color;
 import modele.gestionPartie.Labyrinthes.LabyrintheGenerique;
 
 import javafx.scene.shape.Rectangle;
+import vue.maze.VueLabyrinthe;
 
-public class VueLabyrinthePartielle extends VueLabyrinthe{
+public class VueLabyrinthePartielle extends VueLabyrinthe {
 
     private final int RANGE=2;
     private Rectangle[][] miniMap;
