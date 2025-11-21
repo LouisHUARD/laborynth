@@ -79,12 +79,12 @@ public class ParcoursProfondeur {
 
         List<Case> finalPath=new ArrayList<>();
 
-        Case entrance=new Case(laby.getEntrance().getLigne(),laby.getEntrance().getColonne());
+        Case entrance=laby.getEntrance();
         path.add(entrance);
         this.markCell(entrance);
         Case cell=entrance;
 
-        while( ( !path.isEmpty() ) && ( !laby.isExit( cell.getLigne(),cell.getColonne() ) ) ){
+        while( ( !path.isEmpty() ) && ( !cell.equals(laby.getExit()))){
             cell=path.peek();
 
             if(cell.equals(laby.getExit())){
@@ -101,9 +101,8 @@ public class ParcoursProfondeur {
                 path.pop();
             }
         }
-        if(laby.isExit(cell.getLigne(),cell.getColonne())){
-            finalPath.addAll(path);
-        }
+
+
         return finalPath;
     }
 
