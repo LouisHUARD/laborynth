@@ -83,17 +83,19 @@ public class VueMenuPrincipal implements IVue {
         btnTest.setOnAction(e -> {
            StageManager.getInstance().changeScene(new VueTotaleLabyrintheParfait().getScene());
         });
-        Button btnMulti = new Button("Multijoueur");
-        btnMulti.setOnAction(e -> {
-            controller.changeScene(TypeVue.MULTIJOUEUR);
+
+        Button btnMazeMaker = new Button("Maze Maker");
+        btnMazeMaker.setOnAction(e -> {
+            StageManager.getInstance().changeScene(new VueMenuMazeMaker().getScene());
         });
+
         Button btnOptions = new Button("Options");
         btnOptions.setOnAction(e -> {
             controller.changeScene(TypeVue.OPTIONS);
         });
 
         container.setAlignment(Pos.CENTER);
-        container.getChildren().addAll(titre,btnLibre,btnProgression,labelProfil,btnCharge,btnCreer,btnTest,btnMulti,btnOptions);
+        container.getChildren().addAll(titre,btnLibre,btnProgression,labelProfil,btnCharge,btnCreer,btnMazeMaker,btnOptions);
 
 //        StyleEffects.rendreBoutonNerveux(btnLibre);
 //        StyleEffects.rendreBoutonNerveux(btnProgression);

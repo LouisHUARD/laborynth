@@ -20,6 +20,7 @@ import modele.gestionPartie.Case;
 import modele.gestionPartie.Labyrinthes.LabyrintheGenerique;
 import vue.VueLabyrintheGenerique;
 import vue.vues_menu.VueMenuLibre;
+import vue.vues_menu.VueMenuPrincipal;
 import vue.vues_menu.VueSelectionDefi;
 
 import java.util.List;
@@ -210,7 +211,7 @@ public abstract class VueLabyrinthe implements VueLabyrintheGenerique {
                 GameManager.getInstance().getJoueurActif().save();
                 StageManager.getInstance().changeScene(new VueSelectionDefi().getScene());
             }else {
-                StageManager.getInstance().changeScene(new VueMenuLibre().getScene());
+                StageManager.getInstance().changeScene(new VueMenuPrincipal().getScene());
             }
         });
         backButton.setTextFill(Color.WHITE);

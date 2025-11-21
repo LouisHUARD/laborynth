@@ -7,6 +7,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.layout.HBox;
 import vue.*;
+import vue.maze.VueMazeMakerEditor;
 import vue.maze.maze_canva.VuePartieMultiJoueur;
 import vue.vues_menu.*;
 
@@ -32,7 +33,7 @@ public abstract class ParentController {
         return res;
     }
 
-    public void changeScene(TypeVue typeScene) {
+        public void changeScene(TypeVue typeScene) {
         Scene newScene = switch (typeScene) {
 
             case CREER_JOUEUR -> new VueCreationJoueur().getScene();
@@ -41,6 +42,8 @@ public abstract class ParentController {
             //case CHOIX_ETAPE -> new VueSelectionEtape().getScene();
             case CHOIX_DEFI -> new VueSelectionDefi().getScene();
             case MULTIJOUEUR -> new VuePartieMultiJoueur().getScene();
+            case MAZEMAKERMENU -> new VueMenuMazeMaker().getScene();
+            case MAZEMAKEREDITOR -> new VueMazeMakerEditor().getScene();
 //            case OPTIONS -> new VueOptions().getScene();
             //case PARTIE_LABYRINTHE -> new VueLabyrintheTotale().getMazeScene();
             default -> new VueMenuPrincipal().getScene();
