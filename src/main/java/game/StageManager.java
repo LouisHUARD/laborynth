@@ -2,6 +2,8 @@ package game;
 
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import modele.gestionJoueur.Joueur;
+import modele.gestionJoueur.ScreenSize;
 
 public class StageManager {
     private static StageManager stageManager;
@@ -10,10 +12,20 @@ public class StageManager {
     private Scene currentScene;
     private Scene formerScene;
 
+    private static ScreenSize screenSize = ScreenSize.HALF_SCREEN;
     public void changeScene(Scene scene){
         this.formerScene=currentScene;
         this.currentScene=scene;
         this.primaryStage.setScene(currentScene);
+        if(GameManager.getInstance().getJoueurActif()!=null){
+            Joueur j= GameManager.getInstance().getJoueurActif();
+            if(!this.screenSize.equals(j.getParametres().getScreenDim())){
+                setScreenSize(j.getParametres().getScreenDim());
+                primaryStage.setWidth(StageManager.screenSize.getWindowWidth());
+                primaryStage.setHeight(StageManager.screenSize.getWindowHeight());
+                primaryStage.setResizable(false);
+            }
+        }
     }
     public void goBack(){
         if(this.formerScene!=null){
@@ -41,6 +53,9 @@ public class StageManager {
             stageManager=new StageManager();
         }
         stageManager.primaryStage=primaryStage;
+    }
+    public void setScreenSize(ScreenSize size){
+        this.screenSize=size;
     }
     public static StageManager getInstance() {
         if(stageManager==null){

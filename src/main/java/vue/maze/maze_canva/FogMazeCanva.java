@@ -13,13 +13,13 @@ import java.util.Set;
 public class FogMazeCanva extends ClassicPerfectMazeCanva {
     private Set<Case> revealedCases;
     private int range;
-    private Canvas fogCanvas;
+    private Canvas fogCanvas;//canva masque
     public FogMazeCanva(LabyrintheParfait lab,int range){
 
         super(lab);
         revealedCases= new HashSet<>();
         this.range=range;
-        setViewToTotalMaze();
+        setViewToScale(range,range);
         this.fogCanvas=new Canvas(uiCanvas.getWidth(),uiCanvas.getHeight());
         GraphicsContext fogGC=fogCanvas.getGraphicsContext2D();
         fogGC.setFill(Color.DARKGRAY);
@@ -42,7 +42,7 @@ public class FogMazeCanva extends ClassicPerfectMazeCanva {
 
         for(int x=startX;x<=endX;x++){
             for(int y=startY;y<=endY;y++){
-                if(this.revealedCases.add(new Case(x,y)))list.add(new Case(x,y));
+                if(!this.revealedCases.add(new Case(x,y)))list.add(new Case(x,y));
             }
         }
         return list;

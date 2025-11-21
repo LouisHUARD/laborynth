@@ -1,9 +1,10 @@
 package modele.gestionPartie;
 
+import java.io.Serializable;
 import java.util.Objects;
 import java.util.Random;
 
-public class Case {
+public class Case implements Serializable {
     private int ligne,colonne;
 
     public Case(int ligne, int colonne){

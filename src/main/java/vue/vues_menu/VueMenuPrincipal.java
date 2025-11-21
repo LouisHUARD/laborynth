@@ -15,6 +15,7 @@ import modele.generationLabyrinthe.Generators.MazeGenerator;
 import modele.generationLabyrinthe.Generators.PerfectGenerators.KruskalAlgorithm;
 import modele.generationLabyrinthe.MazeFactory;
 import modele.generationLabyrinthe.SimpleMazeFactory;
+import modele.gestionJoueur.ScreenSize;
 import modele.gestionPartie.Difficulty;
 import vue.IVue;
 import vue.TypeVue;
@@ -30,7 +31,10 @@ public class VueMenuPrincipal implements IVue {
 
     public VueMenuPrincipal() {
         VBox conteneur = creerVueMenuPrincipal();
-        this.scene = new Scene(conteneur, 500, 500);
+
+        ScreenSize dim =(GameManager.getInstance().getJoueurActif()!=null) ? GameManager.getInstance().getJoueurActif().getParametres().getScreenDim() : ScreenSize.QUARTER_SCREEN;
+        this.scene = new Scene(conteneur, dim.getWindowWidth(), dim.getWindowHeight());
+
         this.controller= new MenuController();
         StyleEffects.applyCSS(this,scene,"/style.css");
     }
@@ -77,19 +81,21 @@ public class VueMenuPrincipal implements IVue {
         });
         Button btnTest = new Button("Test Graphique Labyrinthe Parfait");
         btnTest.setOnAction(e -> {
-           StageManager.getInstance().changeScene(new VuePartieBrouillard().getScene());
+           StageManager.getInstance().changeScene(new VueTotaleLabyrintheParfait().getScene());
         });
-        Button btnMulti = new Button("Multijoueur");
-        btnMulti.setOnAction(e -> {
-            controller.changeScene(TypeVue.MULTIJOUEUR);
+
+        Button btnMazeMaker = new Button("Maze Maker");
+        btnMazeMaker.setOnAction(e -> {
+            StageManager.getInstance().changeScene(new VueMenuMazeMaker().getScene());
         });
+
         Button btnOptions = new Button("Options");
         btnOptions.setOnAction(e -> {
             controller.changeScene(TypeVue.OPTIONS);
         });
 
         container.setAlignment(Pos.CENTER);
-        container.getChildren().addAll(titre,btnLibre,btnProgression,labelProfil,btnCharge,btnCreer,btnTest,btnMulti,btnOptions);
+        container.getChildren().addAll(titre,btnLibre,btnProgression,labelProfil,btnCharge,btnCreer,btnMazeMaker,btnOptions);
 
 //        StyleEffects.rendreBoutonNerveux(btnLibre);
 //        StyleEffects.rendreBoutonNerveux(btnProgression);
@@ -104,8 +110,6 @@ public class VueMenuPrincipal implements IVue {
         });
         quitButtonBox.getChildren().add(quitButton);
         container.getChildren().add(quitButtonBox);
-
-
 
         return container;
     }

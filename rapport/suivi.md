@@ -53,7 +53,7 @@ SAUVE Jérôme
 LECLERCQ Enzo
 * A fait : Tests de labyrinthe, CSS pour les vues, gestion des profils. Fin de la vue des profils.
 
-## Semaine 4 ( 25 - 31 Octoobre )
+## Semaine 4 ( 25 - 31 Octobre )
 
 HUARD Louis : Congé pédagogique
 
@@ -69,26 +69,26 @@ HUARD Louis : X
 
 HOYLAERTS Noah : X
 
-SAUVE Jérôme : Ajout de la date lors du dernier accès de la sauvegarde, ventilation de vue
+SAUVE Jérôme : Ajout de la date lors du dernier accès de la sauvegarde, ventilation des vues
 
 LECLERCQ Enzo : X
 
 ## Semaine 6 ( 8 - 14 Novembre )
 
-HUARD Louis  : Création du modèle pour le Labyrinthe Parfait, refacto de LabyrintheGenerique, Refacto de nombreuse différentes méthodes
+HUARD Louis  : Création du modèle pour le Labyrinthe Parfait, refacto de LabyrintheGenerique, refacto de nombreuses différentes méthodes
 
-HOYLAERTS Noah : Ajout de contrôleur, harmonisation des noms de vues et nettoyage du code, correction d'un bug sur une vue, Amélioration de quelque point dans l'interface pour le confort utilisateur
+HOYLAERTS Noah : Ajout de contrôleurs, harmonisation des noms de vues et nettoyage du code, correction d'un bug sur une vue, amélioration de quelques points dans l'interface pour le confort utilisateur
 
-SAUVE Jérôme : ventilation des vues, Ajout d'une enumération pour le changement de vues, création de controlleurs, Interface pour les vues, correction d'un bug sur une vue
+SAUVE Jérôme : Ventilation des vues, ajout d'une énumération pour le changement de vues, création de contrôleurs, interface pour les vues, correction d'un bug sur une vue
 
-LECLERCQ Enzo : Correction d'un bug, création des différentes classe pour les futurs vues 
+LECLERCQ Enzo : Correction d'un bug, création des différentes classes pour les futures vues 
 
 ## Semaine 7 ( 15 - 21 Novembre )
 
-HUARD Louis : modification de code pour fonctionner avec le déplacement, Implémentation de l'algorithme de Kruskat
+HUARD Louis : Modification de code pour fonctionner avec le déplacement, implémentation de l'algorithme de Kruskal
 
-HOYLAERTS Noah : Création du controlleur et de la vue pour le munu des options, clean code
+HOYLAERTS Noah : Création des contrôleurs et de la vue pour le menu des options, clean code
 
-SAUVE Jérôme : Création de la vue pour le labyrinthe parfait, Réorganisation de package pour du clean code
+SAUVE Jérôme : Création de la vue pour le labyrinthe parfait, réorganisation de packages pour du clean code
 
-LECLERCQ Enzo : Création de test, UML complet 
+LECLERCQ Enzo : Création de tests, UML complet 

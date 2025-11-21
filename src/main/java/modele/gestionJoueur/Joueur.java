@@ -1,5 +1,7 @@
 package modele.gestionJoueur;
 
+import javafx.scene.paint.Color;
+
 import java.io.*;
 import java.time.LocalDate;
 
@@ -9,6 +11,7 @@ public class Joueur implements Serializable{
     private String password;
     private LocalDate derniereConnection;
     private Progression progression;
+        private Parametres parametres = new Parametres(ScreenSize.FULL_SCREEN, Color.ORANGE);
 
     private static final long serialVersionUID = 1L;
 
@@ -35,6 +38,7 @@ public class Joueur implements Serializable{
     public static String getPath(){return PATH;}
     public Progression getProgression(){return progression;}
 
+    public Parametres getParametres(){return parametres;}
 
     /**
      * @return un tableaux des trois médailles de l'étape

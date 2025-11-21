@@ -7,6 +7,8 @@ public enum TypeVue {
     MENU_LIBRE,
     CHOIX_ETAPE,
     CHOIX_DEFI,
+    MAZEMAKERMENU,
+    MAZEMAKEREDITOR,
 
     OPTIONS,
     MULTIJOUEUR,

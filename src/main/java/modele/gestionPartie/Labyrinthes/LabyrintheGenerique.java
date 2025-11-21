@@ -8,12 +8,13 @@ import modele.gestionPartie.Direction;
 import modele.gestionPartie.exceptions.MoveException;
 import vue.VueLabyrintheGenerique;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Queue;
 
-public abstract class LabyrintheGenerique {
+public abstract class LabyrintheGenerique implements Serializable {
 
     /**
      * La largeur du labyrinthe, cond correspond au nombre de colonnes, le y
@@ -26,7 +27,7 @@ public abstract class LabyrintheGenerique {
     /**
      * Les positions de l'entrÃ©e et de la sortie. Il faut atteindre la sortie pour finir le labyrinthe.
      */
-    protected final Case ENTRANCE, EXIT;
+    protected Case ENTRANCE, EXIT;
     /**
      * CoordonnÃ©es de la position du joueur.
      */
