@@ -28,7 +28,7 @@ public class KruskalAlgorithm implements MazeGenerator {
 
         List<PerfectWall> allWalls=this.getWalls(height,width);
 
-        System.out.println("Nombre de murs : "+allWalls.size());
+//        System.out.println("Nombre de murs : "+allWalls.size());
 
         Collections.shuffle(allWalls);
 
@@ -43,8 +43,6 @@ public class KruskalAlgorithm implements MazeGenerator {
 
             int firstIndex=case1.getLigne()*width+case1.getColonne();
             int secondIndex=case2.getLigne()*width+case2.getColonne();
-            System.out.println("Case 1 : "+case1+", Index : "+firstIndex);
-            System.out.println("Case 2 : "+case2+" , Index : "+secondIndex);
 
             if(disjointSet.findParent(firstIndex)!=disjointSet.findParent(secondIndex)){
                 maze.enleverMur(case1.getLigne(),case1.getColonne(),case2.getLigne(),case2.getColonne());
@@ -174,11 +172,11 @@ public class KruskalAlgorithm implements MazeGenerator {
 
     }
 
-//    public static void main(String[] args) {
+    public static void main(String[] args) {
 //        System.out.println("Début");
-//        KruskalAlgorithm kruskalAlgorithm=new KruskalAlgorithm();
-//        LabyrintheParfait maze=kruskalAlgorithm.pathFusingAlgorithm(10,15,Difficulty.EASY);
-//        System.out.println("maze:"+maze.toString());
-//    }
+        KruskalAlgorithm kruskalAlgorithm=new KruskalAlgorithm();
+        LabyrintheParfait maze=kruskalAlgorithm.pathFusingAlgorithm(7,10,Difficulty.EASY);
+        System.out.println(maze.toString());
+    }
 
 }

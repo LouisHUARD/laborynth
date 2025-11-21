@@ -14,7 +14,7 @@ public class RecursiveDivision implements MazeGenerator {
 
     @Override
     public LabyrintheGenerique generateMaze(int height, int width, Difficulty d) {
-        return null;
+        return this.buildWithrecursiveDivision(height,width,d);
     }
 
     public LabyrintheParfait buildWithrecursiveDivision(int height, int width, Difficulty d) {
@@ -54,10 +54,10 @@ public class RecursiveDivision implements MazeGenerator {
         int lineToOpen=c.getLigne()+rand.nextInt(c.getHeight());
         maze.enleverMur(lineToOpen,columnToCut,lineToOpen,columnToCut+1);
 
-//        int leftWidth=;
-        Chamber leftChamber=new Chamber(c.getLigne(),c.getColonne(),columnToCut+1,c.getHeight());
-//        int rightWidth=;
-        Chamber rightChamber=new Chamber(c.getLigne(),c.getColonne()+columnToCut+1,c.getWidth()-(columnToCut+1),c.getHeight());
+        int leftWidth=(columnToCut - c.getColonne() + 1);
+        Chamber leftChamber=new Chamber(c.getLigne(),c.getColonne(),leftWidth,c.getHeight());
+        int rightWidth=c.getWidth()-leftWidth;
+        Chamber rightChamber=new Chamber(c.getLigne(),c.getColonne()+leftWidth,rightWidth,c.getHeight());
 
         return  new Chamber[]{leftChamber,rightChamber};
     }
@@ -73,17 +73,16 @@ public class RecursiveDivision implements MazeGenerator {
         int columnToOpen=c.getColonne()+rand.nextInt(c.getWidth());
         maze.enleverMur(rowToCut,columnToOpen,rowToCut+1,columnToOpen);
 
-        int topHeight;
-        Chamber topChamber=new Chamber(c.getLigne(),c.getColonne(),c.getWidth(),rowToCut+1);
-        int bottomHeight;
-
-        Chamber bottomChamber=new Chamber(c.getLigne()+rowToCut+1,c.getColonne(),c.getWidth(),c.getHeight()-(rowToCut+1));
+        int topHeight=(rowToCut - c.getLigne() + 1);
+        Chamber topChamber=new Chamber(c.getLigne(),c.getColonne(),c.getWidth(),topHeight);
+        int bottomHeight=c.getHeight() - topHeight;
+        Chamber bottomChamber=new Chamber(c.getLigne()+topHeight,c.getColonne(),c.getWidth(),bottomHeight);
         return  new Chamber[]{topChamber,bottomChamber};
     }
 
     public void addLongHorizontalWall(Chamber c, LabyrintheParfait maze, int ligne) {
-        for (int colonne = c.getColonne(); colonne <c.colonne+c.getWidth(); colonne++) {
-            maze.setHorizontalWall(ligne, ligne + 1,colonne);
+        for (int colonne = c.getColonne(); colonne <c.getColonne()+c.getWidth(); colonne++) {
+            maze.setHorizontalWall(colonne, ligne,ligne+1);
         }
     }
 
@@ -122,6 +121,8 @@ public class RecursiveDivision implements MazeGenerator {
 
     public static void main(String[] args) {
         RecursiveDivision rd=new RecursiveDivision();
-        System.out.println(rd.buildWithrecursiveDivision(10,15,Difficulty.EASY));
+        LabyrintheParfait maze=(rd.buildWithrecursiveDivision(7,10,Difficulty.EASY));
+        System.out.println(maze);
     }
+
 }
