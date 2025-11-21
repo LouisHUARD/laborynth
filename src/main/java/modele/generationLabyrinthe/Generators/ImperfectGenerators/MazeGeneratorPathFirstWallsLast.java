@@ -84,4 +84,10 @@ public class MazeGeneratorPathFirstWallsLast implements MazeGenerator {
     public boolean changesExitLocation() {
         return false;
     }
+
+    public static void main(String[] args) {
+        MazeGeneratorPathFirstWallsLast mgpfwl=new MazeGeneratorPathFirstWallsLast();
+        LabyrintheGenerique maze=mgpfwl.generateMaze(10,15,Difficulty.HARD);
+        System.out.println(maze);
+    }
 }

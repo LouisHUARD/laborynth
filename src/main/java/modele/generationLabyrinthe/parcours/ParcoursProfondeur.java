@@ -86,6 +86,13 @@ public class ParcoursProfondeur {
 
         while( ( !path.isEmpty() ) && ( !laby.isExit( cell.getLigne(),cell.getColonne() ) ) ){
             cell=path.peek();
+
+            if(cell.equals(laby.getExit())){
+                System.out.println("Ding");
+                finalPath.addAll(path);
+                return  finalPath;
+            }
+
             Case voisin=this.getOneUnmarkedNeighbor(cell,laby);
             if(!(voisin==null)){
                 this.markCell(voisin);
