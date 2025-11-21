@@ -119,6 +119,11 @@ public class RecursiveDivision implements MazeGenerator {
         }
     }
 
+    @Override
+    public boolean changesExitLocation() {
+        return true;
+    }
+
     public static void main(String[] args) {
         RecursiveDivision rd=new RecursiveDivision();
         LabyrintheParfait maze=(rd.buildWithrecursiveDivision(7,10,Difficulty.EASY));

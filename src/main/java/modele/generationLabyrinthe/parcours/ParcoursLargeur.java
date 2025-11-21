@@ -50,9 +50,6 @@ public class ParcoursLargeur {
     public boolean isCaseReachable(Case c){
         return getDistance(c)!=-1;
     }
-//    public boolean isInBounds(int x, int y){
-//        return x>=0 && y>=0 && x<rows && y<cols;
-//    }
 
     /**
      *
@@ -95,7 +92,14 @@ public class ParcoursLargeur {
      */
     public void computeBFS(){
         Case depart=new Case(labyrinthe.getEntrance().getLigne(),labyrinthe.getEntrance().getColonne());
-        Case arrivee=new Case(labyrinthe.getExit().getLigne(),labyrinthe.getExit().getColonne());
+
+        if (!labyrinthe.isWithinMaze(depart.getLigne(), depart.getColonne())) {
+            throw new IllegalArgumentException("Depart hors bornes: " + depart);
+        }
+        if(labyrinthe.getEmptyNeighbors(depart).isEmpty()){
+            throw new IllegalArgumentException("Depart est entoure de murs : " + depart);
+        }
+
         distances=new int[rows][cols];
 
         for(int i=0;i<rows;i++){
@@ -103,15 +107,7 @@ public class ParcoursLargeur {
                 distances[i][j]=-1;
             }
         }
-        if (!labyrinthe.isWithinMaze(depart.getLigne(), depart.getColonne())) {
-            throw new IllegalArgumentException("Depart hors bornes: " + depart);
-        }
-//        if(labyrinthe.isWall(depart.getLigne(),depart.getColonne(),depart.getLigne(),depart.getColonne())){
-//            throw new IllegalArgumentException("Depart est un mur: " + depart);
-//        } TODO Méthode entranceAndWallAreCorrect() ?
-        if(labyrinthe.getEmptyNeighbors(depart).isEmpty()){
-            throw new IllegalArgumentException("Depart est entoure de murs : " + depart);
-        }
+
         distances[depart.getLigne()][depart.getColonne()]=0;
 
         Queue<Case> queue = new LinkedList<>();
@@ -128,16 +124,6 @@ public class ParcoursLargeur {
             }
         }
     }
-
-//    public boolean[][] getMaze(){
-//        boolean[][] maze=new boolean[rows][cols];
-//        for(int i=0;i<rows;i++){
-//            for(int j=0;j<cols;j++){
-//                maze[i][j]= labyrinthe.isWall(i,j);
-//            }
-//        }
-//        return maze;
-//    }
 
     public Case getADistantCell(int minDistance){
         List<Case> potentialDistantCells=new ArrayList<>();

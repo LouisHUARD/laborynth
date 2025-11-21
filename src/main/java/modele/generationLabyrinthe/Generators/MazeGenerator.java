@@ -5,5 +5,7 @@ import modele.gestionPartie.Labyrinthes.LabyrintheGenerique;
 import modele.gestionPartie.exceptions.MoveException;
 
 public interface MazeGenerator {
-    public LabyrintheGenerique generateMaze(int height, int width, Difficulty d) throws GenerationException;
+    public LabyrintheGenerique generateMaze(int height, int width, Difficulty d);
+
+    public boolean changesExitLocation();
 }

@@ -88,7 +88,7 @@ public class LabyrintheImparfait extends LabyrintheGenerique {
         return false;
     }
 
-    public String toStringTerminal(){
+    public String toString(){
         String res="";
         for(int x=0; x<maze.length;x++){
             for(int y=0;y<maze[0].length;y++){

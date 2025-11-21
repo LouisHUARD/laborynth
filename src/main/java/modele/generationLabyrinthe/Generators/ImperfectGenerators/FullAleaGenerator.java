@@ -22,7 +22,7 @@ public class FullAleaGenerator implements MazeGenerator {
         do{
             dfs = new ParcoursProfondeur(labyrinthe);
 
-            System.out.println("Tentative");
+//            System.out.println(labyrinthe.toString());
             labyrinthe.flushMaze();
             generateNewMaze(labyrinthe);
         }while(dfs.getOneValidPath(labyrinthe).isEmpty());
@@ -39,7 +39,6 @@ public class FullAleaGenerator implements MazeGenerator {
         Case c;
         Case depart= new Case(labyrinthe.getEntrance().getLigne(),labyrinthe.getEntrance().getColonne());
         Case arrivee = new Case(labyrinthe.getExit().getLigne(), labyrinthe.getExit().getColonne());
-
         for(int x=0;x< rows;x++){
             for(int y=0;y<cols;y++){
                 c = new Case(x,y);
@@ -57,6 +56,11 @@ public class FullAleaGenerator implements MazeGenerator {
                 if(maze[x][y]){labyrinthe.setWall(x,y);}
             }
         }
+    }
+
+    @Override
+    public boolean changesExitLocation() {
+        return false;
     }
 }
 

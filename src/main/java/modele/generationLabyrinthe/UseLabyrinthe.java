@@ -25,7 +25,7 @@ public class UseLabyrinthe {
         String rep;
         int step = 0;
         while(!lab.mazeOver()){
-            System.out.println(lab.toStringTerminal());
+            System.out.println(lab);
             System.out.println("Choisissez direction Z(UP) Q(LEFT) S(DOWN) D(RIGHT) /"+lab.getBestSteps()+"pas nécessaires");
             rep = sc.next();
             switch(rep.toLowerCase()){

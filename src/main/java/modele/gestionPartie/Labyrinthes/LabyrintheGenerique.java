@@ -183,7 +183,7 @@ public abstract class LabyrintheGenerique implements Serializable {
             checkMove(oldLigne,oldColonne,newLigne,newColonne);
             return true;
         }catch (MoveException e){
-            System.err.println(e.getMessage());
+//            System.err.println(e.getMessage());
             return false;
         }
     };
@@ -317,4 +317,7 @@ public abstract class LabyrintheGenerique implements Serializable {
         return notWallsNeigbors;
     }
 
+    public void setEXIT(Case EXIT) {
+        this.EXIT = EXIT;
+    }
 }

@@ -71,6 +71,10 @@ public class KruskalAlgorithm implements MazeGenerator {
         return walls;
     }
 
+    @Override
+    public boolean changesExitLocation() {
+        return true;
+    }
 
     /**
      * Le but de cette classe interne est de simplifier la gestion des indices des chemins.

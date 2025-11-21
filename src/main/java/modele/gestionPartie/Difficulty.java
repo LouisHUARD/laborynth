@@ -1,7 +1,7 @@
 package modele.gestionPartie;
 
 public enum Difficulty {
-    EASY(0.2,0.4),MEDIUM(0.3,0.6),HARD(0.5,0.8);
+    EASY(0.2,0.8),MEDIUM(0.3,1.0),HARD(0.5,1.2);
 
     private double probabilityWall;
     private double distancePercentage;
@@ -18,6 +18,6 @@ public enum Difficulty {
     }
 
     public int getAMinimumDistance(int height, int width){
-        return (int)(Math.max(height,width)*distancePercentage);
+        return (int)(Math.min(height,width)*(distancePercentage));
     }
 }

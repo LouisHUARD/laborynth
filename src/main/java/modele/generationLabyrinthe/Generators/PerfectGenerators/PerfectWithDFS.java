@@ -16,15 +16,8 @@ import java.util.Stack;
 public class PerfectWithDFS implements MazeGenerator{
 
     @Override
-    public LabyrintheGenerique generateMaze(int height, int width, Difficulty d) {
-        LabyrintheParfait maze=this.perfectWithDFSAlgorithm(height,width,d);
-        ParcoursLargeur bfs=new ParcoursLargeur(maze,maze.getEntrance());
-        int distanceMin=d.getAMinimumDistance(maze.getHeight(),maze.getWidth());
-        Case correctExit=bfs.getADistantCell(distanceMin);
-//        if(correctExit==null){
-//            throw new GenerationException("Pas de chemin de minimum "+distanceMin+"");
-//        }
-        return maze;
+    public LabyrintheGenerique generateMaze(int height, int width, Difficulty d){
+        return this.perfectWithDFSAlgorithm(height,width,d);
     }
 
     public LabyrintheParfait perfectWithDFSAlgorithm(int height, int width, Difficulty d){
@@ -69,9 +62,13 @@ public class PerfectWithDFS implements MazeGenerator{
 
     public static void main(String[] args) {
         PerfectWithDFS pa=new PerfectWithDFS();
-        LabyrintheParfait mazeTest=pa.perfectWithDFSAlgorithm(10,15,Difficulty.EASY);
-        System.out.println(mazeTest);
+//        LabyrintheParfait mazeTest=pa.perfectWithDFSAlgorithm(10,15,Difficulty.EASY);
+        LabyrintheGenerique mazeTest2=pa.generateMaze(7,10,Difficulty.HARD);
+        System.out.println(mazeTest2);
     }
 
-
+    @Override
+    public boolean changesExitLocation() {
+        return true;
+    }
 }

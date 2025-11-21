@@ -25,7 +25,7 @@ public class MazeGeneratorPathFirstWallsLast implements MazeGenerator {
         LabyrintheImparfait labyrinthe=new LabyrintheImparfait(height,width,d);
         while (!valide) {
             try {
-                ParcoursProfondeur parcoursProfondeur=new ParcoursProfondeur(labyrinthe);
+                ParcoursProfondeur parcoursProfondeur=new ParcoursProfondeur(labyrinthe);//Ici pour réinitialiser sa carte des marqués
                 List<Case> path = parcoursProfondeur.getOneValidPath(labyrinthe);
                 if(path.isEmpty()){
                     throw new SearchException("La parcours en profondeur n'a rien donné");
@@ -78,5 +78,10 @@ public class MazeGeneratorPathFirstWallsLast implements MazeGenerator {
             lab.setWall(wall.getLigne(),wall.getColonne());
             wallsPlaced++;
         }
+    }
+
+    @Override
+    public boolean changesExitLocation() {
+        return false;
     }
 }
