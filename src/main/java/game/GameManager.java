@@ -4,6 +4,8 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 
 import modele.generationLabyrinthe.Generators.MazeGenerator;
+import modele.generationLabyrinthe.Generators.ImperfectGenerators.FullAleaGenerator;
+import modele.generationLabyrinthe.Generators.PerfectGenerators.KruskalAlgorithm;
 import modele.generationLabyrinthe.SimpleMazeFactory;
 import modele.gestionPartie.*;
 import modele.gestionJoueur.*;
@@ -21,6 +23,9 @@ public class GameManager {
 
     private int etape;
     private int defi;
+
+    private MazeGenerator perfectGenerator = new KruskalAlgorithm(); 
+    private MazeGenerator randomGenerator = new FullAleaGenerator(); 
 
     private boolean modeProgression;
 
@@ -41,7 +46,7 @@ public class GameManager {
     public LabyrintheGenerique lancePartieLibre(int l, int h, Difficulty d, MazeGenerator generator){
 
         this.modeProgression=false;
-        return SMF.makeMaze(h,l,d,generator);
+        return SMF.makeMaze(h, l, d, this.randomGenerator);
 //        return new Labyrinthe(h, l, new Case(0, 0), new Case(l, h), 1, d);
 
     }
@@ -166,4 +171,19 @@ public class GameManager {
         return gameManager;
     }
 
+    public void setPerfectGenerator(MazeGenerator generator) {
+        this.perfectGenerator = generator;
+    }
+
+    public void setRandomGenerator(MazeGenerator generator) {
+        this.randomGenerator = generator;
+    }
+
+    public MazeGenerator getRandomGenerator() {
+        return this.randomGenerator;
+    }
+
+    public MazeGenerator getPerfectGenerator() {
+        return this.perfectGenerator;
+    }
 }

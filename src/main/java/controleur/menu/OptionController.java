@@ -1,52 +1,50 @@
 package controleur.menu;
 
+import game.GameManager;
 import game.StageManager;
+import modele.generationLabyrinthe.Generators.ImperfectGenerators.FullAleaGenerator;
+import modele.generationLabyrinthe.Generators.ImperfectGenerators.MazeGeneratorPathFirstWallsLast;
+import modele.generationLabyrinthe.Generators.PerfectGenerators.KruskalAlgorithm;
+import modele.generationLabyrinthe.Generators.PerfectGenerators.PerfectWithDFS;
+import modele.generationLabyrinthe.Generators.PerfectGenerators.RecursiveDivision;
 import vue.vues_menu.VueMenuPrincipal;
+import javafx.scene.control.Alert;
 
 public class OptionController {
-
-    String imparfaitChoice;
-    String parfaitChoice;
 
     public void activateQuitButton(){
         StageManager.getInstance().changeScene(new VueMenuPrincipal().getScene());
     }
 
-    public String getImparfaitChoice(String choice){
-        switch (choice){
-            case "Parcours Largeur":
-                return "Parcours Largeur";
-            case "Parcours Profondeur":
-                return "Parcours Profondeur";
-            default:
-                return "Parcours Largeur";
+    public void setOptions(String algoImparfait, String algoParfait) {
+        GameManager gm = GameManager.getInstance();
+
+        if ("Full Alea Generator".equals(algoImparfait)) {
+            gm.setRandomGenerator(new FullAleaGenerator());
+        } else {
+            gm.setRandomGenerator(new MazeGeneratorPathFirstWallsLast());
         }
-    }
-    public String getParfaitChoice(String choice){
-        switch (choice){
-            case "Algo 1":
-                return "Algo 1";
-            case "Algo 2":
-                return "Algo 2";
+
+        switch (algoParfait) {
+            case "Perfect With DFS":
+                gm.setPerfectGenerator(new PerfectWithDFS());
+                break;
+            case "Recursive Division":
+                gm.setPerfectGenerator(new RecursiveDivision());
+                break;
+            case "Kruskal":
             default:
-                return "Algo 1";
+                gm.setPerfectGenerator(new KruskalAlgorithm());
+                break;
         }
-    }
 
-    public String getImparfaitChoice() {
-        return imparfaitChoice;
-    }
 
-    public String getParfaitChoice() {
-        return parfaitChoice;
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Options");
+        alert.setHeaderText(null);
+        alert.setContentText("Options appliquées au jeu en cours !");
+        alert.showAndWait();
+        
+        activateQuitButton();
     }
-
-    public void setImparfaitChoice(String imparfaitChoice) {
-        this.imparfaitChoice = imparfaitChoice;
-    }
-
-    public void setParfaitChoice(String parfaitChoice) {
-        this.parfaitChoice = parfaitChoice;
-    }
-
 }

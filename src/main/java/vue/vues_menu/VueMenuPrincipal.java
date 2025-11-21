@@ -91,7 +91,7 @@ public class VueMenuPrincipal implements IVue {
 
         Button btnOptions = new Button("Options");
         btnOptions.setOnAction(e -> {
-            controller.changeScene(TypeVue.OPTIONS);
+                        StageManager.getInstance().changeScene(new VueOptions().getScene());
         });
 
         container.setAlignment(Pos.CENTER);

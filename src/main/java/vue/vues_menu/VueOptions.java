@@ -32,14 +32,13 @@ public class VueOptions implements IVue {
         Button btnSauvegarder = new Button("Sauvegarder les options");
         btnQuitter.setOnAction(e -> controller.activateQuitButton());
         btnSauvegarder.setOnAction(e -> {
-            controller.setParfaitChoice(choiceParfait.getValue());
-            controller.setImparfaitChoice(choiceImparfait.getValue());
+            controller.setOptions(choiceImparfait.getValue(), choiceParfait.getValue());
         });
 
-        choiceImparfait.getItems().addAll("Parcours Largeur", "Parcours Profondeur");
-        choiceParfait.getItems().addAll("Algo 1", "Algo 2");
-        choiceImparfait.setValue("Parcours Largeur");
-        choiceParfait.setValue("Algo 1");
+        choiceImparfait.getItems().addAll("Full Alea Generator", "Maze Generator Path First Walls Last");
+        choiceParfait.getItems().addAll("Kruskal", "Perfect With DFS", "Recursive Division");
+        choiceImparfait.setValue("Full Alea Generator");
+        choiceParfait.setValue("Kruskal");
         hBoxImparfait.getChildren().addAll(labelImparfait, choiceImparfait);
         hBoxParfait.getChildren().addAll(labelParfait, choiceParfait);
         vboxPrinci.getChildren().addAll(hBoxImparfait, hBoxParfait);
