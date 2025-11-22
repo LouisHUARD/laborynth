@@ -68,13 +68,13 @@ public class SelectionDefiController extends ParentController {
 
                 switch (GameManager.getInstance().getEtape()){
 
-                    case 3 : StageManager.getInstance().changeScene(new VueLabyrintheNormal(lab).getScene()); System.out.println("3"); break;
+                    case 2 : StageManager.getInstance().changeScene(new VueLabyrintheNormal(lab).getScene()); System.out.println("3"); break;
 
-                    case 4 : StageManager.getInstance().changeScene(new VueLabyrintheDecouverte(lab).getScene()); System.out.println("4"); break;
+                    case 4 : StageManager.getInstance().changeScene(new VueLabyrintheBrouillard(lab).getScene()); System.out.println("5"); break;
 
-                    case 5,6 : StageManager.getInstance().changeScene(new VueLabyrintheBrouillard(lab).getScene()); System.out.println("5"); break;
+                    case 5 : StageManager.getInstance().changeScene(new VueLabyrintheDecouverte(lab).getScene()); System.out.println("4"); break;
 
-                    default : StageManager.getInstance().changeScene(new VueLabyrintheTotale(lab).getScene());
+                    default : StageManager.getInstance().changeScene(new VueLabyrintheJoueur(lab).getScene());
 
                 }
 

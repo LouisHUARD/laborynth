@@ -75,15 +75,19 @@ public class GameManager {
         int largeur;
         switch (numeroEtape){
             case 0:
-                hauteur=10;
-                largeur=15;
-                break;
-            case 1:
                 hauteur=15;
                 largeur=20;
                 break;
+            case 1:
+                hauteur=20;
+                largeur=25;
+                break;
+            case 2:
+                hauteur=25;
+                largeur=30;
+                break;
             default:
-                hauteur=10;
+                hauteur=7;
                 largeur=10;
                 break;
         }
