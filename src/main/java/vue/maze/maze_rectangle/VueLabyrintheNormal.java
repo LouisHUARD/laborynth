@@ -17,18 +17,11 @@ import modele.gestionPartie.Labyrinthes.LabyrintheGenerique;
 import vue.maze.VueLabyrinthe;
 
 public class VueLabyrintheNormal extends VueLabyrinthe {
-
-    // --- Composants Graphiques ---
-    private Canvas mainViewCanvas;  // Vue globale (Tout le labyrinthe SANS le joueur)
-    private Canvas miniMapCanvas;   // Vue locale (Zoom AVEC le joueur)
-    
-    // --- Cache & Dimensions ---
+    private Canvas mainViewCanvas; 
+    private Canvas miniMapCanvas; 
     private WritableImage cachedMazeImage; 
-    
     private double realMazeWidth;
     private double realMazeHeight;
-    
-    // Constantes HD
     private final double HD_CASE_DIM = 20.0; 
     private final double HD_WALL_WIDTH = 2.0;
 
@@ -42,37 +35,26 @@ public class VueLabyrintheNormal extends VueLabyrinthe {
         mazeLayer.setAlignment(Pos.CENTER);
         mazeLayer.setSpacing(15);
         mazeLayer.setPadding(new Insets(15));
-
         if (modele.isNull() || modele.getWidth() == 0) {
             mazeLayer.getChildren().add(new Label("Erreur : Labyrinthe vide."));
             return mazeLayer;
         }
-
-        // 1. Cache et Dimensions
         this.realMazeWidth = modele.getWidth() * (HD_CASE_DIM + HD_WALL_WIDTH) + HD_WALL_WIDTH;
         this.realMazeHeight = modele.getHeight() * (HD_CASE_DIM + HD_WALL_WIDTH) + HD_WALL_WIDTH;
         
         genererImageCache(modele);
-
-        // 2. Grande Vue (Haut)
         double mainViewW = 800;
         double mainViewH = 400;
         
         this.mainViewCanvas = new Canvas(mainViewW, mainViewH);
         StackPane mainViewContainer = new StackPane(this.mainViewCanvas);
-        // Style gris foncé pour bien délimiter
         mainViewContainer.setStyle("-fx-border-color: #333; -fx-border-width: 2px; -fx-background-color: #ddd;");
         VBox.setVgrow(mainViewContainer, Priority.ALWAYS);
-
-        // 3. Mini-Map (Bas)
         double miniMapSize = 200;
         this.miniMapCanvas = new Canvas(miniMapSize, miniMapSize);
         StackPane miniMapContainer = new StackPane(this.miniMapCanvas);
-        // Style blanc pour la mini-map active
         miniMapContainer.setStyle("-fx-border-color: #666; -fx-border-width: 3px; -fx-background-color: white;");
         miniMapContainer.setMaxSize(miniMapSize, miniMapSize);
-
-        // 4. Contrôles
         HBox bottomControls = new HBox(30);
         bottomControls.setAlignment(Pos.CENTER);
         
@@ -89,9 +71,6 @@ public class VueLabyrintheNormal extends VueLabyrinthe {
         return mazeLayer;
     }
 
-    /**
-     * Génère l'image du labyrinthe (Murs + Sol)
-     */
     private void genererImageCache(LabyrintheGenerique modele) {
         Canvas tempCanvas = new Canvas(realMazeWidth, realMazeHeight);
         GraphicsContext gc = tempCanvas.getGraphicsContext2D();
@@ -107,8 +86,6 @@ public class VueLabyrintheNormal extends VueLabyrinthe {
             for (int x = 0; x <= w; x++) {
                 double px = HD_WALL_WIDTH + x * (HD_CASE_DIM + HD_WALL_WIDTH);
                 double py = HD_WALL_WIDTH + y * (HD_CASE_DIM + HD_WALL_WIDTH);
-
-                // Murs Horizontaux
                 if (x < w) {
                     boolean isBorder = (y == 0 || y == h);
                     boolean isWall = isBorder;
@@ -117,8 +94,6 @@ public class VueLabyrintheNormal extends VueLabyrinthe {
 
                     if (isWall) gc.fillRect(px, y * (HD_CASE_DIM + HD_WALL_WIDTH), HD_CASE_DIM, HD_WALL_WIDTH);
                 }
-
-                // Murs Verticaux
                 if (y < h) {
                     boolean isBorder = (x == 0 || x == w);
                     boolean isWall = isBorder;
@@ -127,8 +102,6 @@ public class VueLabyrintheNormal extends VueLabyrinthe {
 
                     if (isWall) gc.fillRect(x * (HD_CASE_DIM + HD_WALL_WIDTH), py, HD_WALL_WIDTH, HD_CASE_DIM);
                 }
-                
-                // Coins
                 if (x < w + 1 && y < h + 1) {
                      gc.fillRect(x * (HD_CASE_DIM + HD_WALL_WIDTH), y * (HD_CASE_DIM + HD_WALL_WIDTH), HD_WALL_WIDTH, HD_WALL_WIDTH);
                 }
@@ -146,53 +119,31 @@ public class VueLabyrintheNormal extends VueLabyrinthe {
         dessinerMiniMap(modele);
     }
 
-    /**
-     * Dessine uniquement le labyrinthe complet, SANS LE JOUEUR.
-     */
     private void dessinerGrandeVue(LabyrintheGenerique modele) {
         GraphicsContext gc = mainViewCanvas.getGraphicsContext2D();
         double w = mainViewCanvas.getWidth();
         double h = mainViewCanvas.getHeight();
-        
         gc.clearRect(0, 0, w, h);
-        
-        // On dessine l'image du labyrinthe étirée pour remplir la vue
         gc.drawImage(cachedMazeImage, 0, 0, realMazeWidth, realMazeHeight, 0, 0, w, h);
-        
-        // PAS DE DESSIN DU JOUEUR ICI (Conformément à la demande)
     }
 
-    /**
-     * Dessine la mini-map centrée sur le joueur, AVEC LE JOUEUR.
-     */
     private void dessinerMiniMap(LabyrintheGenerique modele) {
         GraphicsContext gc = miniMapCanvas.getGraphicsContext2D();
         double w = miniMapCanvas.getWidth();
         double h = miniMapCanvas.getHeight();
-        
         gc.clearRect(0, 0, w, h);
-        
-        // Position réelle HD du joueur
         double playerX = HD_WALL_WIDTH + modele.getPlayer().getColonne() * (HD_CASE_DIM + HD_WALL_WIDTH) + HD_CASE_DIM/2;
         double playerY = HD_WALL_WIDTH + modele.getPlayer().getLigne() * (HD_CASE_DIM + HD_WALL_WIDTH) + HD_CASE_DIM/2;
-
-        // Zoom sur le joueur (Crop)
-        double zoomFactor = 1.0; // 1.0 = Taille réelle
+        double zoomFactor = 1.0;
         double srcW = w * zoomFactor;
         double srcH = h * zoomFactor;
         double srcX = playerX - srcW / 2;
         double srcY = playerY - srcH / 2;
-
-        // Dessin du décor
         gc.drawImage(cachedMazeImage, srcX, srcY, srcW, srcH, 0, 0, w, h);
-        
-        // Dessin du joueur (Visible ici uniquement)
         gc.setFill(Color.RED);
         double pSize = HD_CASE_DIM * 0.6;
         gc.fillOval(w/2 - pSize/2, h/2 - pSize/2, pSize, pSize);
     }
-
-    // --- Utilitaires ---
 
     private void colorierCaseHD(GraphicsContext gc, Case c, Color color) {
         if (c == null) return;
@@ -210,8 +161,6 @@ public class VueLabyrintheNormal extends VueLabyrinthe {
 
     @Override
     public void updateMove(int x, int y, LabyrintheGenerique modele) {
-        // On met à jour la mini-map (pour suivre le joueur)
-        // La grande vue ne change pas (statique), mais on la redessine au cas où la fenêtre changerait
         updateView(modele); 
         this.controlleur.updateStepCount();
     }
@@ -219,8 +168,6 @@ public class VueLabyrintheNormal extends VueLabyrinthe {
     @Override
     public void updateWin(LabyrintheGenerique modele) {
         this.mazeScene.setOnKeyPressed(null);
-        
-        // Lors de la victoire, on affiche le joueur en OR sur la mini-map
         GraphicsContext gc = miniMapCanvas.getGraphicsContext2D();
         gc.setFill(Color.GOLD);
         double pSize = HD_CASE_DIM * 0.6;

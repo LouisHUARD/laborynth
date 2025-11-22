@@ -20,31 +20,18 @@ import java.util.HashSet;
 import java.util.Set;
 
 public class VueLabyrintheDecouverte extends VueLabyrinthe {
-
-    // --- Composants Graphiques ---
     private Canvas mainViewCanvas;
     private Canvas miniMapCanvas;
-
-    // --- Données & Cache ---
     private WritableImage cachedMazeImage;
     private Canvas memoryCanvas;
-
     private double hdTotalWidth;
     private double hdTotalHeight;
     private double scaleFactor;
-
     private Set<Case> visitedCases;
-
-    // --- Constantes ---
     private final double HD_CASE_DIM = 20.0;
     private final double HD_WALL_WIDTH = 2.0;
-
-    // Variable d'instance pour la portée (non final pour être modifiable via le constructeur)
     private int VISIBILITY_RADIUS;
 
-    /**
-     * Constructeur principal avec paramètre de portée (range)
-     */
     public VueLabyrintheDecouverte(LabyrintheGenerique modele, int range) {
         super(modele);
         this.VISIBILITY_RADIUS = 1;
@@ -53,16 +40,12 @@ public class VueLabyrintheDecouverte extends VueLabyrinthe {
         }
     }
 
-    /**
-     * Constructeur par défaut (compatibilité)
-     */
     public VueLabyrintheDecouverte(LabyrintheGenerique modele) {
-        this(modele, 2); // Valeur par défaut = 2
+        this(modele, 2);
     }
 
     @Override
     public VBox makeMazeLayer(LabyrintheGenerique modele) {
-        // Initialisation de sécurité (appel super)
         if (this.visitedCases == null) {
             this.visitedCases = new HashSet<>();
         }
@@ -77,20 +60,16 @@ public class VueLabyrintheDecouverte extends VueLabyrinthe {
             return mazeLayer;
         }
 
-        // 1. Dimensions HD
         this.hdTotalWidth = modele.getWidth() * (HD_CASE_DIM + HD_WALL_WIDTH) + HD_WALL_WIDTH;
         this.hdTotalHeight = modele.getHeight() * (HD_CASE_DIM + HD_WALL_WIDTH) + HD_WALL_WIDTH;
 
-        // 2. Génération du Cache
         genererImageCache(modele);
 
-        // 3. Initialisation du Canvas "Mémoire"
         this.memoryCanvas = new Canvas(hdTotalWidth, hdTotalHeight);
         GraphicsContext memGc = this.memoryCanvas.getGraphicsContext2D();
         memGc.setFill(Color.BLACK);
         memGc.fillRect(0, 0, hdTotalWidth, hdTotalHeight);
 
-        // 4. Grande Vue (Carte)
         double targetViewW = 800;
         double targetViewH = 400;
 
@@ -106,11 +85,8 @@ public class VueLabyrintheDecouverte extends VueLabyrinthe {
         mainViewContainer.setStyle("-fx-border-color: #444; -fx-border-width: 2px; -fx-background-color: black;");
         VBox.setVgrow(mainViewContainer, Priority.ALWAYS);
 
-        // 5. Mini-Map (Zoom)
-        // On utilise la variable d'instance VISIBILITY_RADIUS configurée dans le constructeur
-        int rayonMiniMap = this.VISIBILITY_RADIUS;
+        int rayonMiniMap = 1;
 
-        // Calcul automatique de la taille en pixels pour afficher exactement le rayon choisi
         int casesVisibles = 1 + 2 * rayonMiniMap;
         double miniMapSize = casesVisibles * (HD_CASE_DIM + HD_WALL_WIDTH) + HD_WALL_WIDTH;
 
@@ -119,7 +95,6 @@ public class VueLabyrintheDecouverte extends VueLabyrinthe {
         miniMapContainer.setStyle("-fx-border-color: #888; -fx-border-width: 3px; -fx-background-color: white;");
         miniMapContainer.setMaxSize(miniMapSize, miniMapSize);
 
-        // 6. Contrôles
         HBox bottomControls = new HBox(30);
         bottomControls.setAlignment(Pos.CENTER);
 
@@ -131,7 +106,6 @@ public class VueLabyrintheDecouverte extends VueLabyrinthe {
 
         mazeLayer.getChildren().addAll(mainViewContainer, bottomControls);
 
-        // Découverte initiale
         revelerZone(modele);
         updateViews(modele);
 
@@ -169,7 +143,6 @@ public class VueLabyrintheDecouverte extends VueLabyrinthe {
                         if (isBorder && isStartOrExit(modele, y, (x==0?0:w-1))) isWall = false;
                         if (isWall) gc.fillRect(x * (HD_CASE_DIM + HD_WALL_WIDTH), py, HD_WALL_WIDTH, HD_CASE_DIM);
                     }
-                    // Coins
                     if (x < w + 1 && y < h + 1) {
                         gc.fillRect(x * (HD_CASE_DIM + HD_WALL_WIDTH), y * (HD_CASE_DIM + HD_WALL_WIDTH), HD_WALL_WIDTH, HD_WALL_WIDTH);
                     }
@@ -190,7 +163,6 @@ public class VueLabyrintheDecouverte extends VueLabyrinthe {
         int pCol = modele.getPlayer().getColonne();
         int pLig = modele.getPlayer().getLigne();
 
-        // On utilise VISIBILITY_RADIUS
         for (int y = pLig - VISIBILITY_RADIUS; y <= pLig + VISIBILITY_RADIUS; y++) {
             for (int x = pCol - VISIBILITY_RADIUS; x <= pCol + VISIBILITY_RADIUS; x++) {
                 if (modele.isWithinMaze(y, x)) {
@@ -210,14 +182,12 @@ public class VueLabyrintheDecouverte extends VueLabyrinthe {
     }
 
     private void updateViews(LabyrintheGenerique modele) {
-        // 1. Grande Carte
         GraphicsContext mainGc = mainViewCanvas.getGraphicsContext2D();
         mainGc.clearRect(0, 0, mainViewCanvas.getWidth(), mainViewCanvas.getHeight());
         WritableImage currentMemory = memoryCanvas.snapshot(null, null);
         mainGc.drawImage(currentMemory, 0, 0, hdTotalWidth, hdTotalHeight,
                 0, 0, mainViewCanvas.getWidth(), mainViewCanvas.getHeight());
 
-        // 2. Mini-Map
         GraphicsContext miniGc = miniMapCanvas.getGraphicsContext2D();
         double mw = miniMapCanvas.getWidth();
         double mh = miniMapCanvas.getHeight();
@@ -235,7 +205,6 @@ public class VueLabyrintheDecouverte extends VueLabyrinthe {
         miniGc.fillOval(mw/2 - pSize/2, mh/2 - pSize/2, pSize, pSize);
     }
 
-    // Utilitaires
     private boolean isStartOrExit(LabyrintheGenerique m, int l, int c) {
         if (m.getEntrance() != null && m.getEntrance().getLigne() == l && m.getEntrance().getColonne() == c) return true;
         if (m.getExit() != null && m.getExit().getLigne() == l && m.getExit().getColonne() == c) return true;

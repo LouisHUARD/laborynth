@@ -4,7 +4,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import vue.IVue;
-
+import vue.style.StyleEffects;
 import controleur.menu.OptionController;
 
 public class VueOptions implements IVue {
@@ -15,7 +15,7 @@ public class VueOptions implements IVue {
         this.controller= new OptionController();
         VBox conteneur = creerVueMenuOptions();
         this.scene = new Scene(conteneur, 500, 500);
-        //StyleEffects.applyCSS(this,scene,"/style.css");
+        StyleEffects.applyCSS(this,scene,"/style.css");
     }
 
     public VBox creerVueMenuOptions() {
