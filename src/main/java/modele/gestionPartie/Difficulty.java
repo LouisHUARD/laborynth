@@ -18,6 +18,6 @@ public enum Difficulty {
     }
 
     public int getAMinimumDistance(int height, int width){
-        return (int)(Math.min(height,width)*(distancePercentage));
+        return (int)(Math.max(height,width)*(distancePercentage));
     }
 }
